@@ -1042,27 +1042,34 @@
 
   <!-- Book Log Modal -->
   <div id="bookLogModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'bookLogModal')">
-    <div class="soft-card max-w-md w-full p-6 bg-card max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-lg font-semibold text-ink">Chapter & Book Log</h3>
+    <div class="soft-card max-w-lg w-full p-5 sm:p-6 bg-card max-h-[88vh] flex flex-col overflow-y-auto">
+      <div class="flex items-center justify-between mb-2 shrink-0">
+        <div>
+          <h3 class="text-lg font-semibold text-ink">My Cozy Library</h3>
+          <p class="text-xs text-muted mt-0.5">Tap any book on the shelf to update your chapter or notes.</p>
+        </div>
         <button onclick="closeModal('bookLogModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
       </div>
-      <p class="text-xs text-muted mb-4">Track books you're rotating through. Saved under <code>softdays_book_log_v1</code>.</p>
 
-      <div class="space-y-2 mb-4">
-        <input id="newBookTitle" type="text" placeholder="Book title"
-          class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderSoft text-sm focus:outline-none focus:ring-2 focus:ring-lavender" />
+      <!-- Visual Bookshelves -->
+      <div id="libraryShelves" class="my-3 overflow-y-auto pr-1 space-y-5 min-h-[120px] max-h-[42vh]"></div>
+
+      <!-- Selected Book Quick Chapter Editor -->
+      <div id="selectedBookPanel" class="hidden mb-3 p-3.5 rounded-2xl bg-cream border border-borderSoft space-y-2.5 shrink-0"></div>
+
+      <!-- Add New Book -->
+      <div class="pt-3 border-t border-borderSoft/70 space-y-2 shrink-0">
+        <input id="newBookTitle" type="text" placeholder="Add a book title to your shelf..."
+          class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderSoft text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-lavender" />
         <div class="flex gap-2">
-          <input id="newBookChapter" type="text" placeholder="Current chapter / note (optional)"
+          <input id="newBookChapter" type="text" placeholder="Current chapter (optional, e.g., Ch. 1)"
             onkeydown="if(event.key==='Enter') addBook()"
-            class="flex-1 px-3.5 py-2 rounded-xl bg-cream border border-borderSoft text-sm focus:outline-none focus:ring-2 focus:ring-lavender" />
-          <button onclick="addBook()" class="px-4 py-2 rounded-xl bg-lavender text-lavenderDark text-sm font-medium hover:opacity-90 transition">Add</button>
+            class="flex-1 px-3.5 py-2 rounded-xl bg-cream border border-borderSoft text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-lavender" />
+          <button onclick="addBook()" class="px-4 py-2 rounded-xl bg-lavender text-lavenderDark text-sm font-medium hover:opacity-90 transition">Shelve</button>
         </div>
       </div>
 
-      <div id="bookLogList" class="space-y-2.5 overflow-y-auto pr-1 flex-1"></div>
-
-      <button onclick="closeModal('bookLogModal')" class="mt-5 w-full py-2.5 rounded-full bg-sand text-ink font-medium text-sm hover:bg-borderSoft transition">
+      <button onclick="closeModal('bookLogModal')" class="mt-4 w-full py-2.5 rounded-full bg-sand text-ink font-medium text-sm hover:bg-borderSoft transition shrink-0">
         Done
       </button>
     </div>
@@ -2067,6 +2074,18 @@
       if (id === 'habitsModal') renderHabitsEditor();
       if (id === 'summaryModal') prepareSummary();
       document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+      if (id === 'breathingModal') stopBreathing();
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target && e.target.id === id) {
+        closeModal(id);
+      }
     }
 
     function getCompanionDisplayName(id) {
@@ -3083,139 +3102,153 @@
 
           document.body.appendChild(el);
           roamingEntities[c.id] = { el, inner, anim, x: startX, y: startY, timer: null, stolenBtn: null };
-          roamingEntities[c.id].timer = setTimeout(() => moveRoamingPet(c.id), 800 + Math.random() * 1400);
+          moveRoamingPet(c.id);
         }
       });
     }
 
-    function revokeCompanionDay(type) {
-      state.companionDays = state.companionDays || { kitten: [], owl: [], koi: [], fox: [], puppy: [] };
-      const days = Array.isArray(state.companionDays[type]) ? state.companionDays[type] : [];
-      const idx = days.indexOf(selectedDateKey);
-      if (idx === -1) return;
+    let selectedBookId = null;
+    const SPINE_COLORS = [
+      { bg: '#4E3B46', accent: '#E5B8C8', text: '#F7EBF0' },
+      { bg: '#32423A', accent: '#9CCBA7', text: '#EAF5EC' },
+      { bg: '#36324A', accent: '#C4B5E6', text: '#F0ECFA' },
+      { bg: '#4D382B', accent: '#E8B396', text: '#F8EDE6' },
+      { bg: '#2C3B47', accent: '#A8C0D6', text: '#EBF2F7' },
+      { bg: '#4A4128', accent: '#F5DF98', text: '#FAF4E0' },
+    ];
 
-      days.splice(idx, 1);
-      state.companionDays[type] = days;
-
-      // Update unlock & variation flags if total days drop below thresholds
-      const count = days.length;
-      if (state.companions && state.companions[type] && count < 7) {
-        state.companions[type] = false;
-      }
-      if (state.companionVariations && state.companionVariations[type] && count < 14) {
-        state.companionVariations[type] = false;
-        if (state.activeVariant) state.activeVariant[type] = 'base';
-      }
-
-      saveState();
-      updateCompanionBadge();
-      renderCompanionCorner();
-      const modal = document.getElementById('companionsModal');
-      if (modal && !modal.classList.contains('hidden')) renderCompanionsModal();
+    function getBookColor(id) {
+      let hash = 0;
+      const str = String(id || '');
+      for (let i = 0; i < str.length; i++) hash = (hash * 31 + str.charCodeAt(i)) % 997;
+      return SPINE_COLORS[hash % SPINE_COLORS.length];
     }
 
-    function showAnimalReward(type) {
-      state.companions = state.companions || {};
-      state.companionVariations = state.companionVariations || {};
-      state.companionDays = state.companionDays || { kitten: [], owl: [], koi: [], fox: [], puppy: [] };
-      const days = Array.isArray(state.companionDays[type]) ? state.companionDays[type] : [];
-      if (!days.includes(selectedDateKey)) {
-        days.push(selectedDateKey);
-        state.companionDays[type] = days;
-      }
-
-      const count = days.length;
-      const alreadyUnlocked = Boolean(state.companions[type]);
-      let justUnlocked = false;
-      let justUnlockedVar = false;
-      if (!alreadyUnlocked && count >= 7) {
-        state.companions[type] = true;
-        justUnlocked = true;
-      }
-      if (count >= 14 && !state.companionVariations[type]) {
-        state.companionVariations[type] = true;
-        state.activeVariant = state.activeVariant || {};
-        state.activeVariant[type] = 'variant';
-        justUnlockedVar = true;
-      }
-
-      saveState();
-      updateCompanionBadge();
-      renderCompanionCorner();
-
-      const meta = COMPANION_META.find(c => c.id === type) || { name: 'Friend', variantName: 'Special Friend', reaction: 'Hello!' };
-      const existing = document.getElementById('animalRewardBanner');
-      if (existing) existing.remove();
-
-      const titleText = justUnlockedVar
-        ? `${meta.variantName} variation unlocked!`
-        : justUnlocked
-          ? `${meta.name} moved in forever!`
-          : alreadyUnlocked
-            ? `${meta.name} stopped by (${count}/14 for ${meta.variantName})`
-            : `${meta.name} is visiting today! (${count}/7 days)`;
-      const subText = justUnlockedVar
-        ? 'You can switch between classic & variation in Companions!'
-        : justUnlocked
-          ? 'Unlocked permanently · now roaming your page!'
-          : alreadyUnlocked
-            ? 'Tap to pet or visit in Companion Corner'
-            : `Roaming for today · ${Math.max(0, 7 - count)} more day${7 - count === 1 ? '' : 's'} to earn them forever`;
-
-      const wrap = document.createElement('div');
-      wrap.id = 'animalRewardBanner';
-      wrap.className = 'animal-toast soft-card px-4 py-3 flex items-center gap-3 max-w-sm w-[92vw]';
-      wrap.innerHTML = `
-        <div class="shrink-0">${getCompanionSvg(type, 82)}</div>
-        <div class="min-w-0">
-          <p class="text-sm font-semibold text-ink">${titleText}</p>
-          <p class="text-xs text-muted mt-0.5">${subText}</p>
-        </div>
-      `;
-
-      document.body.appendChild(wrap);
-      setTimeout(() => wrap.remove(), 4600);
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-      if (id === 'breathingModal') stopBreathing();
-    }
-
-    function closeOnBackdrop(e, id) {
-      if (e.target.id === id) closeModal(id);
+    function selectLibraryBook(id) {
+      selectedBookId = selectedBookId === id ? null : id;
+      renderBookLog();
     }
 
     function renderBookLog() {
-      const el = document.getElementById('bookLogList');
+      const shelvesEl = document.getElementById('libraryShelves');
+      const panelEl = document.getElementById('selectedBookPanel');
+      if (!shelvesEl || !panelEl) return;
+
       if (!bookLog.length) {
-        el.innerHTML = '<p class="text-xs text-muted italic">No books in your log yet.</p>';
+        shelvesEl.innerHTML = `
+          <div class="py-8 px-4 rounded-2xl bg-cream/60 border border-dashed border-borderSoft text-center text-xs text-muted">
+            Your library shelves are waiting! Add a book below to place it on your shelf.
+          </div>
+        `;
+        panelEl.classList.add('hidden');
         return;
       }
-      el.innerHTML = bookLog.map(b => `
-        <div class="p-3 rounded-2xl bg-cream border border-borderSoft space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <input type="text" value="${escapeHtml(b.title)}" oninput="editBook('${b.id}','title',this.value)"
-              class="flex-1 bg-transparent text-sm font-medium text-ink focus:outline-none" />
-            <button onclick="toggleBookStatus('${b.id}')" class="text-[11px] px-2.5 py-1 rounded-full ${b.status === 'finished' ? 'bg-sage text-sageDark' : 'bg-lavender text-lavenderDark'}">
-              ${b.status === 'finished' ? 'Finished' : 'Reading'}
-            </button>
-            <button onclick="deleteBook('${b.id}')" class="text-xs text-muted hover:text-peachDark px-1">✕</button>
+
+      if (selectedBookId && !bookLog.some(b => b.id === selectedBookId)) {
+        selectedBookId = null;
+      }
+
+      const readingBooks = bookLog.filter(b => b.status !== 'finished');
+      const finishedBooks = bookLog.filter(b => b.status === 'finished');
+
+      const renderShelf = (title, books, emptyText) => `
+        <div>
+          <div class="flex items-center justify-between mb-1 px-1">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-muted">${title}</span>
+            <span class="text-[11px] text-muted">${books.length}</span>
           </div>
-          <input type="text" value="${escapeHtml(b.chapter || '')}" placeholder="Chapter / notes..." oninput="editBook('${b.id}','chapter',this.value)"
-            class="w-full bg-white px-2.5 py-1.5 rounded-xl border border-borderSoft text-xs text-ink focus:outline-none" />
+          <div class="relative pt-1">
+            <div class="flex items-end gap-1.5 min-h-[104px] pt-5 px-3 pb-0 overflow-x-auto overflow-y-visible">
+              ${books.length ? books.map((b, idx) => {
+                const col = getBookColor(b.id);
+                const isSelected = b.id === selectedBookId;
+                const baseH = idx % 3 === 0 ? 'h-[76px]' : idx % 3 === 1 ? 'h-[84px]' : 'h-[72px]';
+                const selH = idx % 3 === 0 ? 'h-[84px]' : idx % 3 === 1 ? 'h-[92px]' : 'h-[80px]';
+                return `
+                  <button type="button" onclick="selectLibraryBook('${b.id}')"
+                    class="group relative flex flex-col justify-between px-1.5 py-2 rounded-t-lg border-t-2 border-x text-left transition-all duration-200 shrink-0 w-[56px] ${isSelected ? `${selH} -translate-y-2 ring-2 ring-ink/70 shadow-lg` : `${baseH} hover:-translate-y-1.5 hover:shadow-md`}"
+                    style="background:linear-gradient(135deg, ${col.bg} 0%, rgba(16,17,22,0.55) 100%);border-color:${col.accent};color:${col.text};"
+                    title="${escapeHtml(b.title)}${b.chapter ? ' · ' + escapeHtml(b.chapter) : ''}">
+                    <!-- Cute tiny spine band & ribbon -->
+                    <span class="block w-full h-1 rounded-full opacity-80" style="background:${col.accent};"></span>
+                    <span class="text-[9.5px] font-semibold leading-[1.15] line-clamp-3 break-words my-auto py-0.5">${escapeHtml(b.title)}</span>
+                    <span class="text-[8.5px] font-medium truncate opacity-90 pt-0.5 border-t border-white/10" style="color:${col.accent};">${escapeHtml(b.chapter || (b.status === 'finished' ? 'Done ✓' : 'Ch. ?'))}</span>
+                    ${isSelected ? `<span class="absolute -bottom-1 right-2 w-1.5 h-3 rounded-b-sm shadow-sm" style="background:${col.accent};"></span>` : ''}
+                  </button>
+                `;
+              }).join('') : `<p class="text-xs text-muted/70 italic pb-3">${emptyText}</p>`}
+              <span class="ml-auto pl-2 pb-1 text-base select-none opacity-80 shrink-0" aria-hidden="true">${title === 'Currently Reading' ? '🪴' : '🕯️'}</span>
+            </div>
+            <!-- Cozy wooden shelf plank -->
+            <div class="h-3.5 w-full rounded-full bg-gradient-to-b from-[#6B503E] via-[#543E30] to-[#3A2A20] border border-[#80624E]/45 shadow-md"></div>
+          </div>
         </div>
-      `).join('');
+      `;
+
+      shelvesEl.innerHTML =
+        renderShelf('Currently Reading', readingBooks, 'Nothing on this shelf yet.') +
+        renderShelf('Finished Shelf', finishedBooks, 'Finished books will rest here.');
+
+      const active = bookLog.find(b => b.id === selectedBookId);
+      if (!active) {
+        panelEl.classList.add('hidden');
+        return;
+      }
+
+      panelEl.classList.remove('hidden');
+      panelEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <input type="text" value="${escapeHtml(active.title)}" oninput="editBook('${active.id}','title',this.value)"
+            class="flex-1 bg-transparent text-sm font-semibold text-ink focus:outline-none min-w-0" />
+          <button type="button" onclick="toggleBookStatus('${active.id}')" class="text-[11px] px-2.5 py-1 rounded-full shrink-0 ${active.status === 'finished' ? 'bg-sage text-sageDark' : 'bg-lavender text-lavenderDark'}">
+            ${active.status === 'finished' ? 'Finished ✓' : 'Mark finished'}
+          </button>
+          <button type="button" onclick="deleteBook('${active.id}')" class="text-xs text-muted hover:text-peachDark px-1.5" title="Remove book">✕</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="text-[11px] text-muted shrink-0">Chapter / Note:</label>
+          <input type="text" value="${escapeHtml(active.chapter || '')}" placeholder="e.g., Ch. 4, p. 82..." oninput="editBook('${active.id}','chapter',this.value)"
+            class="flex-1 bg-card px-3 py-1.5 rounded-xl border border-borderSoft text-xs text-ink focus:outline-none focus:ring-1 focus:ring-lavender min-w-0" />
+        </div>
+      `;
     }
 
     function addBook() {
       const t = document.getElementById('newBookTitle');
       const c = document.getElementById('newBookChapter');
       if (!t.value.trim()) return;
-      bookLog.unshift({ id: 'b_' + Date.now(), title: t.value.trim(), chapter: c.value.trim(), status: 'reading' });
+      const newBook = { id: 'b_' + Date.now(), title: t.value.trim(), chapter: c.value.trim(), status: 'reading' };
+      bookLog.unshift(newBook);
+      selectedBookId = newBook.id;
       t.value = '';
       c.value = '';
+      saveBookLog();
+      renderBookLog();
+    }
+
+    function editBook(id, field, val) {
+      const b = bookLog.find(x => x.id === id);
+      if (b) {
+        b[field] = val;
+        saveBookLog();
+        // Keep the shelf spine label in sync without losing input focus
+        const btn = document.querySelector(`#libraryShelves button[onclick="selectLibraryBook('${id}')"]`);
+        if (btn) {
+          const spans = btn.querySelectorAll('span');
+          if (field === 'title' && spans[1]) spans[1].textContent = val;
+          if (field === 'chapter' && spans[2]) spans[2].textContent = val || (b.status === 'finished' ? 'Done ✓' : 'Ch. ?');
+        }
+      }
+    }
+
+    function toggleBookStatus(id) {
+      const b = bookLog.find(x => x.id === id);
+      if (b) { b.status = b.status === 'finished' ? 'reading' : 'finished'; saveBookLog(); renderBookLog(); }
+    }
+
+    function deleteBook(id) {
+      bookLog = bookLog.filter(x => x.id !== id);
+      if (selectedBookId === id) selectedBookId = null;
       saveBookLog();
       renderBookLog();
     }
