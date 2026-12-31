@@ -171,9 +171,413 @@
       transform-origin: 34px 54px;
       animation: foxTail 2s ease-in-out infinite;
     }
+
+    @keyframes mothFlutter {
+      0%, 100% { transform: scaleX(1) translateY(0); }
+      50% { transform: scaleX(0.86) translateY(-3px); }
+    }
+    .moth-wings {
+      transform-origin: 70px 68px;
+      animation: mothFlutter 1.1s ease-in-out infinite;
+    }
+    .pet-bounce {
+      animation: petBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes tailWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(6deg); }
+    }
+    .refined-tail {
+      transform-origin: 48px 104px;
+      animation: tailWave 3.4s ease-in-out infinite;
+    }
+    .kitten-walk-toast {
+      position: fixed;
+      left: 0;
+      bottom: 0.9rem;
+      width: 220px;
+      z-index: 65;
+      pointer-events: none;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      animation: kittenWalkAcross 11.5s ease-in-out forwards;
+    }
+
+    @keyframes kittenLegStepA {
+      0%, 100% { transform: rotate(6deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    @keyframes kittenLegStepB {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(8deg); }
+    }
+    .kitten-leg-a {
+      transform-origin: center top;
+      animation: kittenLegStepA 1.3s ease-in-out infinite;
+    }
+    .kitten-leg-b {
+      transform-origin: center top;
+      animation: kittenLegStepB 1.3s ease-in-out infinite;
+    }
+    @keyframes kittenTailSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(5deg); }
+    }
+    .kitten-tail-sway {
+      transform-origin: 58px 72px;
+      animation: kittenTailSway 2.8s ease-in-out infinite;
+    }
+
+    .roaming-pet {
+      position: absolute;
+      z-index: 45;
+      left: 0;
+      top: 0;
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 3.8s linear;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+    .roaming-pet-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      transition: transform 0.25s ease;
+    }
+    .roaming-bubble {
+      position: absolute;
+      z-index: 46;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(35, 37, 44, 0.94);
+      border: 1px solid #32353F;
+      color: #EDEBE6;
+      font-size: 11px;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes petWalkBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    .pet-walking {
+      animation: petWalkBob 0.55s ease-in-out infinite;
+    }
+
+    @keyframes petActionStretch {
+      0%, 100% { transform: scale(1, 1) translateY(0); }
+      35% { transform: scale(1.26, 0.74) translateY(6px); }
+      70% { transform: scale(0.88, 1.18) translateY(-6px); }
+    }
+    .pet-action-stretch {
+      transform-origin: center bottom;
+      animation: petActionStretch 1.4s ease-in-out 1;
+    }
+
+    @keyframes petActionScratch {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-8px) rotate(-14deg); }
+      40% { transform: translateX(8px) rotate(14deg); }
+      60% { transform: translateX(-7px) rotate(-12deg); }
+      80% { transform: translateX(7px) rotate(12deg); }
+    }
+    .pet-action-scratch {
+      animation: petActionScratch 0.65s ease-in-out 2;
+    }
+
+    @keyframes petActionKnock {
+      0% { transform: rotate(0deg) translateX(0); }
+      30% { transform: rotate(-18deg) translateX(-10px); }
+      55% { transform: rotate(28deg) translateX(14px); }
+      80% { transform: rotate(10deg) translateX(4px); }
+      100% { transform: rotate(0deg) translateX(0); }
+    }
+    .pet-action-knock {
+      animation: petActionKnock 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1;
+    }
+    .pet-action-stretch {
+      transform-origin: center bottom;
+      animation: petActionStretch 1.4s ease-in-out 1;
+    }
+
+    @keyframes petActionScratch {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-4px) rotate(-8deg); }
+      40% { transform: translateX(4px) rotate(8deg); }
+      60% { transform: translateX(-4px) rotate(-6deg); }
+      80% { transform: translateX(3px) rotate(6deg); }
+    }
+    .pet-action-scratch {
+      animation: petActionScratch 0.7s ease-in-out 2;
+    }
+
+    @keyframes petActionKnock {
+      0% { transform: rotate(0deg) translateX(0); }
+      30% { transform: rotate(-14deg) translateX(-6px); }
+      55% { transform: rotate(24deg) translateX(10px); }
+      80% { transform: rotate(8deg) translateX(2px); }
+      100% { transform: rotate(0deg) translateX(0); }
+    }
+    .pet-action-knock {
+      animation: petActionKnock 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1;
+    }
+
+    @keyframes petActionFlap {
+      0%, 100% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-10px) scale(1.06, 0.94); }
+      50% { transform: translateY(-2px) scale(0.96, 1.04); }
+      75% { transform: translateY(-12px) scale(1.06, 0.94); }
+    }
+    .pet-action-flap {
+      animation: petActionFlap 1.2s ease-in-out 1;
+    }
+
+    @keyframes petActionSplash {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      25% { transform: rotate(-12deg) translateY(-8px); }
+      50% { transform: rotate(12deg) translateY(2px); }
+      75% { transform: rotate(-8deg) translateY(-5px); }
+    }
+    .pet-action-splash {
+      animation: petActionSplash 1.1s ease-in-out 1;
+    }
+
+    @keyframes petActionNap {
+      0%, 100% { transform: scale(1, 0.92); opacity: 0.95; }
+      50% { transform: scale(1.05, 0.86); opacity: 0.88; }
+    }
+    .pet-action-nap {
+      transform-origin: center bottom;
+      animation: petActionNap 2.6s ease-in-out 2;
+    }
+
+    @keyframes iconBat {
+      0% { transform: rotate(0deg) translate(0, 0); }
+      25% { transform: rotate(-18deg) translate(-4px, -5px); }
+      55% { transform: rotate(22deg) translate(6px, 2px); }
+      80% { transform: rotate(-8deg) translate(-2px, 0); }
+      100% { transform: rotate(0deg) translate(0, 0); }
+    }
+    .icon-batted {
+      animation: iconBat 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1;
+    }
+
+    @keyframes scratchFade {
+      0% { opacity: 0; transform: scale(0.8); }
+      15% { opacity: 0.9; transform: scale(1); }
+      75% { opacity: 0.85; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.04); }
+    }
+    .cat-scratch-mark {
+      position: absolute;
+      z-index: 39;
+      pointer-events: none;
+      animation: scratchFade 5.2s ease-out forwards;
+    }
+
+    .icon-knocked {
+      transform: rotate(18deg) translateY(6px) !important;
+      outline: 2px solid rgba(245, 223, 152, 0.85) !important;
+      outline-offset: 2px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45) !important;
+      position: relative;
+      z-index: 15;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .icon-stolen {
+      opacity: 0.25 !important;
+      transform: scale(0.82) !important;
+      filter: grayscale(1) !important;
+      outline: 2px dashed rgba(245, 223, 152, 0.85) !important;
+      outline-offset: 2px;
+      transition: opacity 0.35s ease, transform 0.35s ease !important;
+    }
+
+    @keyframes comfortRunIn {
+      0% { transform: scale(0.18) translateY(65vh); opacity: 0; }
+      55% { transform: scale(1.12) translateY(2vh); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes screenLick {
+      0% { transform: translateY(-100vh) scaleX(0.95); opacity: 0; }
+      18% { transform: translateY(-20vh) scaleX(1.05); opacity: 0.92; }
+      45% { transform: translateY(6vh) scaleX(1.02); opacity: 0.96; }
+      72% { transform: translateY(-10vh) scaleX(1); opacity: 0.9; }
+      100% { transform: translateY(-100vh) scaleX(0.95); opacity: 0; }
+    }
+    @keyframes mouthOpenLick {
+      0%, 100% { transform: scaleY(0.2); opacity: 0; }
+      18%, 78% { transform: scaleY(1); opacity: 1; }
+    }
+    .full-screen-tongue {
+      position: fixed;
+      inset: 0;
+      z-index: 72;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      animation: screenLick 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.75s 1 forwards;
+      opacity: 0;
+    }
+    .full-screen-tongue-shape {
+      width: 96vw;
+      max-width: 760px;
+      height: 112vh;
+      border-radius: 18% 18% 50% 50% / 10% 10% 38% 38%;
+      background: linear-gradient(0deg, #F5A3B7 0%, #EC869F 55%, #D96B88 100%);
+      box-shadow: inset 0 24px 60px rgba(130, 35, 62, 0.25), 0 10px 40px rgba(245, 163, 183, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .full-screen-tongue-shape::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 8%;
+      bottom: 10%;
+      width: 10px;
+      transform: translateX(-50%);
+      border-radius: 9999px;
+      background: rgba(190, 72, 102, 0.38);
+    }
+    @keyframes mouthOpenLick {
+      0%, 100% { transform: scaleY(0.2); opacity: 0; }
+      18%, 78% { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes faceNuzzle {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-8px, 6px) rotate(-2deg); }
+      50% { transform: translate(8px, -6px) rotate(2deg); }
+      75% { transform: translate(-4px, 4px) rotate(-1deg); }
+    }
+    .comfort-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: transparent;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .comfort-face-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: comfortRunIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .comfort-face-nuzzle {
+      animation: faceNuzzle 2.2s ease-in-out 0.65s infinite;
+    }
+    .comfort-svg-tongue {
+      transform-box: fill-box;
+      transform-origin: center top;
+      opacity: 0;
+      animation: screenLick 1.15s ease-in-out 0.85s 2;
+    }
+    .comfort-svg-mouth-open {
+      transform-box: fill-box;
+      transform-origin: center top;
+      opacity: 0;
+      animation: mouthOpenLick 1.45s ease-in-out 0.75s 1 forwards;
+    }
+    @keyframes owlBeakBoop {
+      0%, 100% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.22) translateY(6px); }
+      55% { transform: scale(0.95) translateY(-2px); }
+      75% { transform: scale(1.18) translateY(4px); }
+    }
+    .owl-beak-boop-anim {
+      animation: owlBeakBoop 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s 1 forwards;
+    }
+    @keyframes boopRing {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+      30% { opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+    }
+    .owl-boop-ring {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 90px;
+      height: 90px;
+      border-radius: 9999px;
+      border: 3px solid rgba(245, 223, 152, 0.85);
+      pointer-events: none;
+      z-index: 73;
+      opacity: 0;
+      animation: boopRing 0.9s ease-out 0.95s 1 forwards;
+    }
+    @keyframes puppyHappyJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      20% { transform: translateY(-22px) scale(1.06, 0.95) rotate(-4deg); }
+      40% { transform: translateY(0) scale(1.04, 0.96) rotate(4deg); }
+      60% { transform: translateY(-16px) scale(1.05) rotate(-3deg); }
+      80% { transform: translateY(0) scale(1) rotate(2deg); }
+    }
+    .puppy-happy-jump {
+      animation: puppyHappyJump 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s 2;
+    }
+    @keyframes koiRippleWave {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
+      25% { opacity: 0.75; }
+      100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+    }
+    .koi-ripple-ring {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 110px;
+      height: 110px;
+      border-radius: 9999px;
+      border: 3px solid rgba(142, 178, 196, 0.75);
+      pointer-events: none;
+      z-index: 73;
+      opacity: 0;
+      animation: koiRippleWave 1.8s ease-out 0.55s 2 forwards;
+    }
+    @keyframes foxTailWrap {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.08) rotate(-4deg); }
+      70% { transform: scale(1.06) rotate(4deg); }
+    }
+    .fox-tail-wrap {
+      animation: foxTailWrap 2.4s ease-in-out 0.4s infinite;
+    }
+    .comfort-quote-pill {
+      margin-top: -12px;
+      max-width: 22rem;
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      background: rgba(28, 29, 35, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
   </style>
 </head>
-<body class="min-h-screen pb-16">
+<body class="min-h-screen pb-16 relative">
 
   <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
 
@@ -200,9 +604,30 @@
           <span id="lowEnergyLabel">Low Energy Mode</span>
         </button>
 
+        <button id="windDownBtn" onclick="toggleWindDownMode()" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-card text-ink hover:bg-sand transition flex items-center gap-1.5 shadow-sm">
+          <span>🌙</span>
+          <span id="windDownLabel">Wind-Down</span>
+        </button>
+
+        <button id="soundscapeBtn" onclick="openModal('soundscapeModal')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-card text-ink hover:bg-sand transition flex items-center gap-1.5 shadow-sm">
+          <span id="soundscapeIcon">🎧</span>
+          <span id="soundscapeLabel">Sounds</span>
+        </button>
+
+        <button onclick="openModal('monthModal')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-card text-ink hover:bg-sand transition flex items-center gap-1.5 shadow-sm">
+          <span>🗓️</span>
+          <span>Month</span>
+        </button>
+
         <button onclick="openModal('bookLogModal')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-card text-ink hover:bg-sand transition flex items-center gap-1.5 shadow-sm">
           <span>📖</span>
           <span>Book Log</span>
+        </button>
+
+        <button onclick="openModal('companionsModal')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-card text-ink hover:bg-sand transition flex items-center gap-1.5 shadow-sm">
+          <span>🐾</span>
+          <span>Companions</span>
+          <span id="companionCountBadge" class="text-[11px] bg-sage/70 text-sageDark px-1.5 py-0.5 rounded-full leading-none">0/5</span>
         </button>
 
         <button onclick="openModal('breathingModal')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-card text-ink hover:bg-sand transition flex items-center gap-1.5 shadow-sm">
@@ -229,13 +654,22 @@
       <button onclick="toggleLowEnergyMode()" class="text-xs underline underline-offset-2 hover:opacity-75">Show all</button>
     </div>
 
-    <!-- Week Strip & Weather Mosaic -->
+    <!-- Evening Wind-Down Banner -->
+    <div id="windDownBanner" class="hidden mb-5 px-4 py-3 rounded-2xl bg-slateSoft/80 border border-slateDark/20 text-slateDark text-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span>🌙</span>
+        <span><strong>Evening Wind-Down is on.</strong> Showing just Reading, Sleep, Brain Dump, and your companions.</span>
+      </div>
+      <button onclick="toggleWindDownMode()" class="text-xs underline underline-offset-2 hover:opacity-75">Show all</button>
+    </div>
+
+    <!-- Week Strip & Weekly Weather Mosaic -->
     <section class="soft-card p-4 sm:p-5 mb-6">
-      <div class="flex items-center justify-between mb-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
-          <button onclick="shiftWeek(-1)" class="p-1.5 rounded-full hover:bg-sand text-muted transition" aria-label="Previous week">‹</button>
-          <span id="weekRangeLabel" class="text-xs sm:text-sm font-medium text-ink">This Week</span>
-          <button onclick="shiftWeek(1)" class="p-1.5 rounded-full hover:bg-sand text-muted transition" aria-label="Next week">›</button>
+          <button onclick="shiftWeek(-1)" class="p-1.5 rounded-full hover:bg-sand text-muted hover:text-ink transition" aria-label="Previous week">‹</button>
+          <span id="weekRangeLabel" class="text-sm font-medium text-ink min-w-[130px] text-center">Dec 28 – Jan 3</span>
+          <button onclick="shiftWeek(1)" class="p-1.5 rounded-full hover:bg-sand text-muted hover:text-ink transition" aria-label="Next week">›</button>
         </div>
         <div class="flex items-center gap-3 text-[11px] text-muted hidden sm:flex">
           <span class="inline-flex items-center gap-1">📖 Reading</span>
@@ -265,10 +699,11 @@
           <h2 id="selectedDateLabel" class="text-xl sm:text-2xl font-semibold text-ink">December 31, 2026</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-        <span id="weatherBadgePill" class="hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"></span>
-        <button onclick="openModal('clearDayModal')" class="text-xs text-muted hover:text-ink px-2.5 py-1.5 rounded-full hover:bg-sand transition">
-          Clear today
-        </button>
+          <span id="weatherBadgePill" class="hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"></span>
+          <button onclick="openModal('clearDayModal')" class="text-xs text-muted hover:text-ink px-2.5 py-1.5 rounded-full hover:bg-sand transition">
+            Clear today
+          </button>
+        </div>
       </div>
     </div>
 
@@ -489,12 +924,97 @@
 
     </main>
 
+    <!-- Interactive Companion Corner (Bottom of Page) -->
+    <section id="companionCorner" class="soft-card p-5 sm:p-6 mt-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="text-base font-semibold text-ink">Companion Corner</h3>
+          <p id="companionMoodLine" class="text-xs text-muted mt-0.5">Visit for 7 days to invite each friend home forever.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-peachDark bg-peach/80 px-3 py-1.5 rounded-full">
+            <span id="treatCountBadge">0</span> treats
+          </span>
+          <button id="roamToggleBtn" onclick="toggleRoamingPets()" class="text-xs font-medium text-lavenderDark bg-lavender/70 hover:bg-lavender px-3 py-1.5 rounded-full transition">
+            Roaming: On
+          </button>
+          <button onclick="openModal('companionsModal')" class="text-xs font-medium text-sageDark bg-sage/65 hover:bg-sage px-3 py-1.5 rounded-full transition">
+            Collection
+          </button>
+        </div>
+      </div>
+      <div id="homeCompanionsRow" class="flex flex-wrap items-center gap-3 min-h-[96px]"></div>
+    </section>
+
     <footer class="mt-10 text-center text-xs text-muted/80 space-y-1">
       <p>Saved privately in your browser's local storage. Come back whenever you're ready.</p>
     </footer>
   </div>
 
   <!-- ==================== MODALS ==================== -->
+
+  <!-- Companions Modal -->
+  <div id="companionsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'companionsModal')">
+    <div class="soft-card max-w-md w-full p-6 bg-card max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-semibold text-ink">Cozy Companions</h3>
+        <button onclick="closeModal('companionsModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
+      </div>
+      <p class="text-xs text-muted mb-4">Complete daily check-ins to welcome friends into your planner. Tap any unlocked companion to pet them or give them a nickname.</p>
+      <div id="companionsGrid" class="grid grid-cols-2 gap-3 overflow-y-auto pr-1 flex-1"></div>
+      <button onclick="closeModal('companionsModal')" class="mt-5 w-full py-2.5 rounded-full bg-sand text-ink font-medium text-sm hover:bg-borderSoft transition">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- Gentle Monthly Calendar / Mood Mosaic Modal -->
+  <div id="monthModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'monthModal')">
+    <div class="soft-card max-w-lg w-full p-6 bg-card max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <button onclick="shiftCalendarMonth(-1)" class="p-1.5 rounded-full hover:bg-sand text-muted transition" aria-label="Previous month">‹</button>
+          <h3 id="calendarMonthLabel" class="text-lg font-semibold text-ink">December 2026</h3>
+          <button onclick="shiftCalendarMonth(1)" class="p-1.5 rounded-full hover:bg-sand text-muted transition" aria-label="Next month">›</button>
+        </div>
+        <button onclick="closeModal('monthModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
+      </div>
+      <p class="text-xs text-muted mb-3">Weather color, top mood dot, and spoon count at a glance. Tap any day to jump to it.</p>
+      <div class="grid grid-cols-7 gap-1.5 text-center text-[10px] uppercase tracking-wide text-muted mb-1.5">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+      <div id="monthCalendarGrid" class="grid grid-cols-7 gap-1.5 overflow-y-auto pr-0.5 flex-1"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-borderSoft text-[11px] text-muted">
+        <span>Tile tint = weather · Dot = mood · 🥄 = spoons</span>
+        <button onclick="closeModal('monthModal')" class="px-4 py-1.5 rounded-full bg-sand text-ink font-medium hover:bg-borderSoft transition">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Soundscape Modal -->
+  <div id="soundscapeModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'soundscapeModal')">
+    <div class="soft-card max-w-sm w-full p-6 bg-card">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-semibold text-ink">Cozy Soundscape</h3>
+        <button onclick="closeModal('soundscapeModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
+      </div>
+      <p class="text-xs text-muted mb-4">Soft synthesized ambiance generated right in your browser — no external links.</p>
+      <div class="grid grid-cols-2 gap-2.5 mb-4">
+        <button type="button" data-sound="off" onclick="setSoundscape('off')" class="sound-pill px-3.5 py-3 rounded-2xl border text-xs sm:text-sm font-medium transition">🔇 Off</button>
+        <button type="button" data-sound="rain" onclick="setSoundscape('rain')" class="sound-pill px-3.5 py-3 rounded-2xl border text-xs sm:text-sm font-medium transition">🌧️ Soft Rain</button>
+        <button type="button" data-sound="fire" onclick="setSoundscape('fire')" class="sound-pill px-3.5 py-3 rounded-2xl border text-xs sm:text-sm font-medium transition">🔥 Fireplace</button>
+        <button type="button" data-sound="hum" onclick="setSoundscape('hum')" class="sound-pill px-3.5 py-3 rounded-2xl border text-xs sm:text-sm font-medium transition">🌌 Cozy Hum</button>
+      </div>
+      <div class="mb-5">
+        <div class="flex items-center justify-between text-xs text-muted mb-1.5">
+          <span>Volume</span>
+          <span id="soundVolumeLabel">35%</span>
+        </div>
+        <input id="soundVolumeSlider" type="range" min="0" max="100" value="35" oninput="updateSoundVolume(this.value)" class="w-full accent-[#9CCBA7]" />
+      </div>
+      <button onclick="closeModal('soundscapeModal')" class="w-full py-2.5 rounded-full bg-sand text-ink font-medium text-sm hover:bg-borderSoft transition">Done</button>
+    </div>
+  </div>
 
   <!-- Breathing Helper Modal -->
   <div id="breathingModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'breathingModal')">
@@ -550,13 +1070,13 @@
 
   <!-- Customize View Modal -->
   <div id="customizeModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'customizeModal')">
-    <div class="soft-card max-w-sm w-full p-6 bg-card">
-      <div class="flex items-center justify-between mb-4">
+    <div class="soft-card max-w-sm w-full p-6 bg-card max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between mb-4 shrink-0">
         <h3 class="text-lg font-semibold text-ink">Customize View</h3>
         <button onclick="closeModal('customizeModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
       </div>
-      <div id="widgetToggles" class="space-y-2.5"></div>
-      <button onclick="closeModal('customizeModal')" class="mt-5 w-full py-2.5 rounded-full bg-sage text-sageDark font-medium text-sm hover:opacity-90 transition">
+      <div id="widgetToggles" class="space-y-2.5 overflow-y-auto pr-1 flex-1 min-h-0"></div>
+      <button onclick="closeModal('customizeModal')" class="mt-5 shrink-0 w-full py-2.5 rounded-full bg-sage text-sageDark font-medium text-sm hover:opacity-90 transition">
         Done
       </button>
     </div>
@@ -718,17 +1238,27 @@
     let bookLog = loadBookLog();
     let selectedDateKey = DEFAULT_DATE_KEY;
     let currentWeekStart = getMondayOfWeek(parseDateKey(selectedDateKey));
+    let calendarViewDate = new Date(parseDateKey(selectedDateKey).getFullYear(), parseDateKey(selectedDateKey).getMonth(), 1);
 
     function getDefaultState() {
       return {
         days: {},
         habits: DEFAULT_HABITS,
         waterGoal: 8,
+        treats: 0,
+        roamingEnabled: true,
+        companions: { kitten: false, owl: false, koi: false, fox: false, puppy: false },
+        companionDays: { kitten: [], owl: [], koi: [], fox: [], puppy: [] },
+        companionVariations: { kitten: false, owl: false, koi: false, fox: false, puppy: false },
+        activeVariant: { kitten: 'base', owl: 'base', koi: 'base', fox: 'base', puppy: 'base' },
+        companionNames: {},
+        friendship: { kitten: 0, owl: 0, koi: 0, fox: 0, puppy: 0 },
         visibleWidgets: {
           affirmation: true, weather: true, mood: true, energy: true, sleep: true,
           water: true, habits: true, reading: true, focus: true, notes: true, body: true, photo: true,
         },
         lowEnergyMode: false,
+        windDownMode: false,
       };
     }
 
@@ -740,7 +1270,15 @@
         return {
           ...getDefaultState(),
           ...parsed,
+          treats: Number(parsed.treats) || 0,
+          roamingEnabled: parsed.roamingEnabled !== false,
           days: parsed.days && typeof parsed.days === 'object' ? parsed.days : {},
+          companions: { ...getDefaultState().companions, ...(parsed.companions || {}) },
+          companionDays: { ...getDefaultState().companionDays, ...(parsed.companionDays || {}) },
+          companionVariations: { ...getDefaultState().companionVariations, ...(parsed.companionVariations || {}) },
+          activeVariant: { ...getDefaultState().activeVariant, ...(parsed.activeVariant || {}) },
+          companionNames: parsed.companionNames && typeof parsed.companionNames === 'object' ? parsed.companionNames : {},
+          friendship: { ...getDefaultState().friendship, ...(parsed.friendship || {}) },
           visibleWidgets: { ...getDefaultState().visibleWidgets, ...(parsed.visibleWidgets || {}) },
           habits: Array.isArray(parsed.habits) && parsed.habits.length ? parsed.habits : DEFAULT_HABITS,
         };
@@ -832,6 +1370,7 @@
     function renderAll() {
       renderWeekStrip();
       renderDayHeader();
+      renderCompanionCorner();
       renderAffirmation();
       renderWeather();
       renderMoods();
@@ -844,6 +1383,7 @@
       renderNotes();
       renderBodyCheck();
       renderDailyPhoto();
+      updateCompanionBadge();
       applyVisibilityAndEnergyMode();
     }
 
@@ -892,25 +1432,46 @@
     }
 
     function renderDayHeader() {
-      const d = parseDateKey(selectedDateKey);
-      document.getElementById('selectedDayLabel').textContent = d.toLocaleDateString('en-US', { weekday: 'long' });
-      document.getElementById('selectedDateLabel').textContent = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      const dateObj = parseDateKey(selectedDateKey);
+      document.getElementById('selectedDayLabel').textContent = dateObj.toLocaleDateString('en-US', { weekday: 'long' });
+      document.getElementById('selectedDateLabel').textContent = dateObj.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
       const data = getDayData(selectedDateKey);
       const wObj = WEATHER_OPTIONS.find(w => w.id === data.weather);
       const strip = document.getElementById('dayWeatherAccentStrip');
-      const badge = document.getElementById('weatherBadgePill');
+      const pill = document.getElementById('weatherBadgePill');
 
       if (wObj) {
         strip.style.backgroundColor = wObj.accent;
-        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium';
-        badge.style.backgroundColor = wObj.bg;
-        badge.style.color = wObj.text;
-        badge.textContent = `${wObj.emoji} ${wObj.label}${data.weatherNote ? ' · ' + data.weatherNote : ''}`;
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium';
+        pill.style.backgroundColor = wObj.bg;
+        pill.style.color = wObj.text;
+        pill.textContent = `${wObj.emoji} ${wObj.label}${data.weatherNote ? ` · ${data.weatherNote}` : ''}`;
       } else {
-        strip.style.backgroundColor = '#32353F';
-        badge.className = 'hidden';
+        strip.style.backgroundColor = '#2B2D36';
+        pill.className = 'hidden';
       }
+    }
+
+    function renderAffirmation() {
+      const data = getDayData(selectedDateKey);
+      const input = document.getElementById('affirmationInput');
+      if (input) input.value = data.affirmation || '';
+    }
+
+    function updateAffirmation(val) {
+      getDayData(selectedDateKey).affirmation = val;
+      saveState();
+    }
+
+    function shuffleAffirmation() {
+      const data = getDayData(selectedDateKey);
+      const current = data.affirmation || '';
+      const pool = AFFIRMATIONS.filter(a => a !== current);
+      const next = pool[Math.floor(Math.random() * pool.length)] || AFFIRMATIONS[0];
+      data.affirmation = next;
+      saveState();
+      renderAffirmation();
     }
 
     function renderWeather() {
@@ -950,17 +1511,21 @@
 
     function renderMoods() {
       const data = getDayData(selectedDateKey);
-      const moods = data.moods || [];
-      document.getElementById('moodCountBadge').textContent = `${moods.length} selected`;
-      document.getElementById('moodOptions').innerHTML = MOOD_OPTIONS.map(m => {
-        const selected = moods.includes(m.id);
+      const activeMoods = Array.isArray(data.moods) ? data.moods : [];
+      const badge = document.getElementById('moodCountBadge');
+      const container = document.getElementById('moodOptions');
+      if (badge) badge.textContent = `${activeMoods.length} selected`;
+      if (!container) return;
+
+      container.innerHTML = MOOD_OPTIONS.map(m => {
+        const selected = activeMoods.includes(m.id);
         return `
-          <button onclick="toggleMood('${m.id}')"
-            class="flex items-center gap-2 px-3 py-2.5 rounded-2xl border text-xs sm:text-sm transition text-left min-w-0 w-full
-            ${selected ? 'shadow-sm font-medium' : 'bg-cream/80 border-borderSoft hover:bg-sand text-ink/90'}"
+          <button type="button" onclick="toggleMood('${m.id}')"
+            class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm transition text-left
+            ${selected ? 'shadow-sm font-medium' : 'bg-cream/80 border-borderSoft text-muted hover:bg-sand hover:text-ink'}"
             style="${selected ? `background:${m.bg};border-color:${m.dot};color:${m.text};` : ''}">
-            <span class="shrink-0">${m.emoji}</span>
-            <span class="leading-tight break-words">${m.label}</span>
+            <span class="text-base shrink-0">${m.emoji}</span>
+            <span class="truncate">${m.label}</span>
           </button>
         `;
       }).join('');
@@ -968,67 +1533,53 @@
 
     function toggleMood(id) {
       const data = getDayData(selectedDateKey);
-      data.moods = data.moods || [];
+      data.moods = Array.isArray(data.moods) ? data.moods : [];
       const idx = data.moods.indexOf(id);
-      if (idx > -1) data.moods.splice(idx, 1);
-      else data.moods.push(id);
+      const added = idx === -1;
+      if (added) data.moods.push(id);
+      else data.moods.splice(idx, 1);
       saveState();
       renderMoods();
       renderWeekStrip();
-    }
+      renderCompanionCorner();
 
-    function renderAffirmation() {
-      const data = getDayData(selectedDateKey);
-      document.getElementById('affirmationInput').value = data.affirmation || '';
-    }
-
-    function updateAffirmation(val) {
-      getDayData(selectedDateKey).affirmation = val;
-      saveState();
-    }
-
-    function shuffleAffirmation() {
-      const data = getDayData(selectedDateKey);
-      const pool = AFFIRMATIONS.filter(a => a !== data.affirmation);
-      data.affirmation = pool[Math.floor(Math.random() * pool.length)];
-      saveState();
-      renderAffirmation();
+      if (added && (id === 'overwhelmed' || id === 'down' || id === 'tired')) {
+        triggerComfortReaction(id);
+      }
     }
 
     function renderEnergy() {
       const data = getDayData(selectedDateKey);
-      const lvl = data.energy || 0;
-      const meta = ENERGY_LEVELS.find(e => e.level === lvl);
-      const year = selectedDateKey.slice(0, 4);
-      const yearTotal = Object.entries(state.days || {}).reduce((sum, [key, d]) => {
-        if (key.startsWith(year + '-') && d && Number(d.energy) > 0) return sum + Number(d.energy);
-        return sum;
-      }, 0);
+      const activeLevel = Number(data.energy) || 0;
+      const badge = document.getElementById('energyLabelBadge');
+      const hint = document.getElementById('energyHint');
+      const container = document.getElementById('energyOptions');
+      const yearTotalEl = document.getElementById('spoonsYearTotal');
 
-      document.getElementById('energyLabelBadge').textContent = meta ? meta.label : 'Not set';
-      document.getElementById('energyHint').textContent = meta ? meta.hint : 'Low-spoon days deserve extra gentleness.';
-      document.getElementById('spoonsYearTotal').textContent = `${yearTotal} ${yearTotal === 1 ? 'spoon' : 'spoons'} in ${year}`;
-      document.getElementById('energyOptions').innerHTML = ENERGY_LEVELS.map(e => {
-        const active = e.level <= lvl;
-        return `
-          <button onclick="setEnergy(${e.level})" aria-label="${e.level} ${e.level === 1 ? 'spoon' : 'spoons'}"
-            class="h-11 rounded-2xl border text-base transition flex items-center justify-center
-            ${active ? 'bg-sage border-sageDark/50 text-sageDark shadow-sm' : 'bg-cream/80 border-borderSoft text-muted/40 hover:bg-sand hover:text-muted'}">
-            <span class="${active ? 'opacity-100' : 'opacity-35 grayscale'}">🥄</span>
-          </button>
-        `;
-      }).join('');
-    }
+      const activeMeta = ENERGY_LEVELS.find(e => e.level === activeLevel);
+      if (badge) badge.textContent = activeMeta ? activeMeta.label : 'Not set';
+      if (hint) hint.textContent = activeMeta ? activeMeta.hint : 'Low-spoon days deserve extra gentleness.';
 
-    function setEnergy(level) {
-      const data = getDayData(selectedDateKey);
-      const prev = data.energy || 0;
-      data.energy = data.energy === level ? 0 : level;
-      saveState();
-      renderEnergy();
-      if (data.energy === 5 && prev !== 5) {
-        spawnParticles(['✨', '🥄', '🌿'], 10);
-        showToast('Full spoons unlocked! Pace yourself softly ✨');
+      if (container) {
+        container.innerHTML = ENERGY_LEVELS.map(e => {
+          const selected = e.level === activeLevel;
+          return `
+            <button type="button" onclick="setEnergy(${e.level})"
+              class="flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border text-xs transition
+              ${selected ? 'bg-sage border-sageDark/50 text-sageDark font-semibold shadow-sm' : 'bg-cream/80 border-borderSoft text-muted hover:bg-sand hover:text-ink'}">
+              <span class="text-base">🥄</span>
+              <span class="mt-0.5">${e.level}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (yearTotalEl) {
+        const yearPrefix = selectedDateKey.slice(0, 4) + '-';
+        const total = Object.entries(state.days || {}).reduce((sum, [k, d]) => {
+          return k.startsWith(yearPrefix) ? sum + (Number(d && d.energy) || 0) : sum;
+        }, 0);
+        yearTotalEl.textContent = `${total} spoon${total === 1 ? '' : 's'} this year`;
       }
     }
 
@@ -1056,14 +1607,18 @@
       napIcon.textContent = napOn ? '✓' : '○';
     }
 
-    function setSleep(id) {
+    function setEnergy(level) {
       const data = getDayData(selectedDateKey);
-      const prev = data.sleep;
-      data.sleep = data.sleep === id ? null : id;
+      const prev = data.energy || 0;
+      data.energy = data.energy === level ? 0 : level;
       saveState();
-      renderSleep();
-      if (data.sleep === 'rested' && prev !== 'rested') {
-        showAnimalReward('kitten');
+      renderEnergy();
+      syncRoamingPets();
+      if (data.energy === 5 && prev !== 5) {
+        spawnParticles(['✨', '🥄', '🌿'], 10);
+        showRareVisitor('moth');
+      } else if ((data.energy === 1 || data.energy === 2) && data.energy !== prev) {
+        triggerComfortReaction('low_spoons');
       }
     }
 
@@ -1132,11 +1687,32 @@
       const data = getDayData(selectedDateKey);
       const goal = state.waterGoal || 8;
       const prev = data.water || 0;
-      data.water = data.water === cup ? cup - 1 : cup;
+      data.water = prev === cup ? cup - 1 : cup;
       saveState();
       renderWater();
+      if (data.water > prev) {
+        earnTreats(1);
+      }
       if (data.water >= goal && prev < goal) {
         showAnimalReward('koi');
+      } else if (data.water < goal && prev >= goal) {
+        revokeCompanionDay('koi');
+      }
+    }
+
+    function setSleep(id) {
+      const data = getDayData(selectedDateKey);
+      const prev = data.sleep;
+      data.sleep = data.sleep === id ? null : id;
+      saveState();
+      renderSleep();
+      renderCompanionCorner();
+      if (data.sleep === 'rested' && prev !== 'rested') {
+        showAnimalReward('kitten');
+      } else if (prev === 'rested' && data.sleep !== 'rested') {
+        revokeCompanionDay('kitten');
+      } else if (data.sleep === 'rough' && prev !== 'rough') {
+        triggerComfortReaction('rough_sleep');
       }
     }
 
@@ -1147,9 +1723,13 @@
     }
 
     function resetWaterToday() {
-      getDayData(selectedDateKey).water = 0;
+      const data = getDayData(selectedDateKey);
+      const goal = state.waterGoal || 8;
+      const wasMet = (data.water || 0) >= goal;
+      data.water = 0;
       saveState();
       renderWater();
+      if (wasMet) revokeCompanionDay('koi');
     }
 
     function renderHabits() {
@@ -1178,13 +1758,17 @@
       const data = getDayData(selectedDateKey);
       data.habitsDone = data.habitsDone || [];
       const idx = data.habitsDone.indexOf(id);
-      if (idx > -1) data.habitsDone.splice(idx, 1);
-      else data.habitsDone.push(id);
+      const added = idx === -1;
+      if (added) data.habitsDone.push(id);
+      else data.habitsDone.splice(idx, 1);
       saveState();
       renderHabits();
+      if (added) earnTreats(1);
       const visible = state.habits.filter(h => !h.hidden);
       if (visible.length > 0 && visible.every(h => data.habitsDone.includes(h.id))) {
         showAnimalReward('fox');
+      } else {
+        revokeCompanionDay('fox');
       }
     }
 
@@ -1211,7 +1795,12 @@
       renderReading();
       renderWeekStrip();
       if (reading.state === 'chapter' && prev !== 'chapter') {
+        earnTreats(2);
         showAnimalReward('owl');
+      } else if (prev === 'chapter' && reading.state !== 'chapter') {
+        revokeCompanionDay('owl');
+      } else if (reading.state === 'pages' && prev !== 'pages') {
+        earnTreats(1);
       }
     }
 
@@ -1226,6 +1815,7 @@
       data.nap = !data.nap;
       saveState();
       renderSleep();
+      if (data.nap) earnTreats(1);
     }
 
     let breathRunning = false;
@@ -1277,30 +1867,35 @@
       data.focus[idx].done = !data.focus[idx].done;
       saveState();
       renderFocus();
-    }
-
-    function updateFocusText(idx, val) {
-      const data = getDayData(selectedDateKey);
-      if (!data.focus || !data.focus[idx]) return;
-      data.focus[idx].text = val;
-      saveState();
+      if (data.focus[idx].done) {
+        earnTreats(1);
+        showAnimalReward('puppy');
+      } else if (!data.focus.some(f => f && f.done)) {
+        revokeCompanionDay('puppy');
+      }
     }
 
     let noteSaveTimer = null;
     function renderNotes() {
       const data = getDayData(selectedDateKey);
-      document.getElementById('dailyNoteInput').value = data.note || '';
+      const input = document.getElementById('dailyNoteInput');
+      if (input) input.value = data.note || '';
     }
 
     function updateDailyNote(val) {
       getDayData(selectedDateKey).note = val;
       saveState();
-      const ind = document.getElementById('noteSavedIndicator');
-      if (ind) {
-        ind.classList.remove('opacity-0');
+      const indicator = document.getElementById('noteSavedIndicator');
+      if (indicator) {
+        indicator.classList.remove('opacity-0');
         clearTimeout(noteSaveTimer);
-        noteSaveTimer = setTimeout(() => ind.classList.add('opacity-0'), 1400);
+        noteSaveTimer = setTimeout(() => indicator.classList.add('opacity-0'), 1400);
       }
+    }
+
+    function updateBodyNote(val) {
+      getDayData(selectedDateKey).bodyNote = val;
+      saveState();
     }
 
     function renderBodyCheck() {
@@ -1323,39 +1918,37 @@
       const data = getDayData(selectedDateKey);
       data.bodyTags = data.bodyTags || [];
       const idx = data.bodyTags.indexOf(tag);
+      const added = idx === -1;
       if (idx > -1) data.bodyTags.splice(idx, 1);
       else data.bodyTags.push(tag);
       saveState();
       renderBodyCheck();
-    }
-
-    function updateBodyNote(val) {
-      getDayData(selectedDateKey).bodyNote = val;
-      saveState();
+      renderCompanionCorner();
+      if (added && tag !== 'Calm body') {
+        triggerComfortReaction('body');
+      }
     }
 
     function renderDailyPhoto() {
       const data = getDayData(selectedDateKey);
-      const photo = data.photo || '';
       const urlInput = document.getElementById('dailyPhotoUrl');
       const wrap = document.getElementById('dailyPhotoPreviewWrap');
       const img = document.getElementById('dailyPhotoPreview');
       const removeBtn = document.getElementById('removePhotoBtn');
+      const photo = data.photo || '';
 
-      if (photo && photo.startsWith('data:')) {
-        urlInput.value = '';
-      } else {
-        urlInput.value = photo;
+      if (urlInput) {
+        urlInput.value = photo.startsWith('data:') ? '' : photo;
       }
 
       if (photo) {
-        img.src = photo;
-        wrap.classList.remove('hidden');
-        removeBtn.classList.remove('hidden');
+        if (img) img.src = photo;
+        if (wrap) wrap.classList.remove('hidden');
+        if (removeBtn) removeBtn.classList.remove('hidden');
       } else {
-        img.src = '';
-        wrap.classList.add('hidden');
-        removeBtn.classList.add('hidden');
+        if (img) img.src = '';
+        if (wrap) wrap.classList.add('hidden');
+        if (removeBtn) removeBtn.classList.add('hidden');
       }
     }
 
@@ -1412,17 +2005,31 @@
     }
     function toggleLowEnergyMode() {
       state.lowEnergyMode = !state.lowEnergyMode;
+      if (state.lowEnergyMode) state.windDownMode = false;
+      saveState();
+      renderFocus();
+      applyVisibilityAndEnergyMode();
+    }
+
+    function toggleWindDownMode() {
+      state.windDownMode = !state.windDownMode;
+      if (state.windDownMode) state.lowEnergyMode = false;
       saveState();
       renderFocus();
       applyVisibilityAndEnergyMode();
     }
 
     function applyVisibilityAndEnergyMode() {
-      const isLow = state.lowEnergyMode;
+      const isLow = Boolean(state.lowEnergyMode);
+      const isWind = Boolean(state.windDownMode);
       const btn = document.getElementById('lowEnergyBtn');
       const dot = document.getElementById('lowEnergyDot');
       const label = document.getElementById('lowEnergyLabel');
       const banner = document.getElementById('lowEnergyBanner');
+
+      const windBtn = document.getElementById('windDownBtn');
+      const windLabel = document.getElementById('windDownLabel');
+      const windBanner = document.getElementById('windDownBanner');
 
       btn.classList.toggle('bg-lavender', isLow);
       btn.classList.toggle('text-lavenderDark', isLow);
@@ -1430,16 +2037,31 @@
       label.textContent = isLow ? 'Low Energy: On' : 'Low Energy Mode';
       banner.classList.toggle('hidden', !isLow);
 
+      if (windBtn) {
+        windBtn.classList.toggle('bg-slateSoft', isWind);
+        windBtn.classList.toggle('text-slateDark', isWind);
+      }
+      if (windLabel) windLabel.textContent = isWind ? 'Wind-Down: On' : 'Wind-Down';
+      if (windBanner) windBanner.classList.toggle('hidden', !isWind);
+
       WIDGET_META.forEach(w => {
         const el = document.getElementById(`widget-${w.id}`);
         if (!el) return;
         let show = state.visibleWidgets[w.id] !== false;
         if (isLow && !['weather', 'mood', 'reading', 'focus'].includes(w.id)) show = false;
+        if (isWind && !['reading', 'sleep', 'notes'].includes(w.id)) show = false;
         el.classList.toggle('hidden', !show);
       });
     }
 
     function openModal(id) {
+      if (id === 'companionsModal') renderCompanionsModal();
+      if (id === 'monthModal') {
+        const cur = parseDateKey(selectedDateKey);
+        calendarViewDate = new Date(cur.getFullYear(), cur.getMonth(), 1);
+        renderMonthCalendar();
+      }
+      if (id === 'soundscapeModal') updateSoundscapeUI();
       if (id === 'bookLogModal') renderBookLog();
       if (id === 'customizeModal') renderWidgetToggles();
       if (id === 'habitsModal') renderHabitsEditor();
@@ -1447,9 +2069,1118 @@
       document.getElementById(id).classList.remove('hidden');
     }
 
+    function getCompanionDisplayName(id) {
+      const meta = COMPANION_META.find(c => c.id === id);
+      const custom = state.companionNames && state.companionNames[id] ? String(state.companionNames[id]).trim() : '';
+      if (custom) return custom;
+      if (!meta) return 'Friend';
+      const activeVar = (state.activeVariant && state.activeVariant[id]) || 'base';
+      return activeVar === 'variant' ? meta.variantName : meta.name;
+    }
+
+    function setCompanionNickname(id, val) {
+      state.companionNames = state.companionNames || {};
+      state.companionNames[id] = val.trim().slice(0, 24);
+      saveState();
+      renderCompanionCorner();
+    }
+
+    function renderCompanionsModal() {
+      const grid = document.getElementById('companionsGrid');
+      if (!grid) return;
+      grid.innerHTML = COMPANION_META.map(c => {
+        const unlocked = Boolean(state.companions && state.companions[c.id]);
+        const visitedToday = Array.isArray(state.companionDays && state.companionDays[c.id])
+          && state.companionDays[c.id].includes(selectedDateKey);
+        const varUnlocked = Boolean(state.companionVariations && state.companionVariations[c.id]);
+        const rawDays = getRawCompanionDays(c.id);
+        const daysCount = Math.min(7, rawDays);
+        const activeVar = (state.activeVariant && state.activeVariant[c.id]) || 'base';
+        const displayName = getCompanionDisplayName(c.id);
+        const customName = (state.companionNames && state.companionNames[c.id]) || '';
+        const fp = getFriendshipInfo(c.id);
+        return `
+          <div class="p-3.5 rounded-2xl border flex flex-col items-center text-center ${unlocked || visitedToday ? 'bg-cream border-borderSoft' : 'bg-cream/40 border-borderSoft/50 opacity-75'}">
+            ${unlocked || visitedToday
+              ? `<button type="button" onclick="petCompanion('${c.id}', this)" class="active:scale-95 transition">${getCompanionSvg(c.id, 78)}</button>`
+              : `<div class="w-[78px] h-[78px] rounded-2xl bg-sand/70 flex items-center justify-center text-sm font-medium text-muted">${daysCount}/7</div>`
+            }
+            <p class="text-xs font-semibold text-ink mt-1.5">${escapeHtml(displayName)}</p>
+            ${unlocked ? `
+              <input type="text" value="${escapeHtml(customName)}" placeholder="Nickname..."
+                oninput="setCompanionNickname('${c.id}', this.value)"
+                class="mt-1 w-full px-2 py-1 rounded-lg bg-sand/60 border border-borderSoft text-[11px] text-center text-ink placeholder:text-muted/60 focus:outline-none focus:ring-1 focus:ring-sageDark" />
+            ` : ''}
+            <p class="text-[11px] text-muted mt-0.5 leading-snug">
+              ${!unlocked
+                ? `${daysCount}/7 days${visitedToday ? ' · Visiting today!' : ` · ${c.unlockHint}`}`
+                : varUnlocked
+                  ? `${c.variantName} unlocked!`
+                  : `${Math.min(14, rawDays)}/14 days to unlock ${c.variantName}`}
+            </p>
+            ${unlocked ? `
+              <div class="w-full mt-2 px-1">
+                <div class="flex items-center justify-between text-[10px] text-muted mb-1">
+                  <span>Friendship Lv.${fp.level}</span>
+                  <span>${fp.label}</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-sand overflow-hidden">
+                  <div class="h-full rounded-full bg-sageDark transition-all duration-300" style="width:${fp.pct}%"></div>
+                </div>
+              </div>
+            ` : ''}
+            ${unlocked || visitedToday ? `
+              <button type="button" onclick="feedCompanion('${c.id}', this)"
+                class="mt-2 px-3 py-1 rounded-full text-[10px] font-medium bg-peach/80 text-peachDark hover:bg-peach transition">
+                Give treat
+              </button>
+            ` : ''}
+            ${varUnlocked ? `
+              <button type="button" onclick="toggleCompanionVariant('${c.id}')"
+                class="mt-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium bg-lavender/70 text-lavenderDark hover:bg-lavender transition">
+                Switch: ${activeVar === 'variant' ? 'Classic' : c.variantName}
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+    const COMPANION_META = [
+      { id: 'kitten', name: 'Charcoal Kitten', variantName: 'Calico Kitten', unlockHint: 'Log "Rested" in Sleep & Rest Check', reaction: 'Purrr... *slow blink*' },
+      { id: 'owl',    name: 'Book Owl',        variantName: 'Snowy Owl',     unlockHint: 'Log "1+ chapter" in Daily Reading',   reaction: 'Hoo! Turning a cozy page.' },
+      { id: 'koi',    name: 'Pond Koi',        variantName: 'Gold Koi',      unlockHint: 'Reach your daily water goal',         reaction: '*happy splash*' },
+      { id: 'fox',    name: 'Little Fox',      variantName: 'Arctic Fox',    unlockHint: 'Check off all Little Wins',           reaction: '*tail wag* proud of you.' },
+      { id: 'puppy',  name: 'Cozy Puppy',      variantName: 'Golden Puppy',  unlockHint: 'Complete a Gentle Priority',          reaction: 'Woof! *happy zoomies*' },
+    ];
+
+    function getRawCompanionDays(type) {
+      const list = (state.companionDays && Array.isArray(state.companionDays[type])) ? state.companionDays[type] : [];
+      return list.length;
+    }
+
+    function getCompanionProgress(type) {
+      return Math.min(7, getRawCompanionDays(type));
+    }
+
+    const FRIENDSHIP_MAX_XP = 100;
+    function getFriendshipInfo(id) {
+      const xp = Math.max(0, Math.min(FRIENDSHIP_MAX_XP, Number(state.friendship && state.friendship[id]) || 0));
+      let level = 1;
+      let label = 'New pal';
+      if (xp >= 80) { level = 5; label = 'Bestie · very calm'; }
+      else if (xp >= 60) { level = 4; label = 'Trusted · gentle'; }
+      else if (xp >= 40) { level = 3; label = 'Cozy · calmer'; }
+      else if (xp >= 20) { level = 2; label = 'Friendly'; }
+      return { xp, level, label, pct: Math.round((xp / FRIENDSHIP_MAX_XP) * 100) };
+    }
+
+    function addFriendshipXp(id, amount) {
+      state.friendship = state.friendship || {};
+      const before = getFriendshipInfo(id);
+      const nextXp = Math.min(FRIENDSHIP_MAX_XP, (Number(state.friendship[id]) || 0) + amount);
+      state.friendship[id] = nextXp;
+      const after = getFriendshipInfo(id);
+      if (after.level > before.level) {
+        const meta = COMPANION_META.find(c => c.id === id);
+        showToast(`${meta ? meta.name : 'Friend'} reached Friendship Lv.${after.level}! Less mischief!`);
+        spawnParticles(['💛', '✨', '🌿'], 6);
+      }
+    }
+
+    function getCompanionSvg(type, size = 110, forceVariant = null) {
+      const useVar = forceVariant ? forceVariant === 'variant' : (state.activeVariant && state.activeVariant[type] === 'variant');
+      if (type === 'kitten') {
+        const bodyFill = useVar ? '#F2EFE9' : '#50535A';
+        const darkFill = useVar ? '#3D4047' : '#3B3E45';
+        const bellyFill = useVar ? '#FAF8F4' : '#71757E';
+        const earInner = useVar ? '#E8A7A7' : '#8C6D73';
+        const irisColor = useVar ? '#8AB891' : '#E5C07B';
+        const tailFill = useVar ? '#D98254' : '#50535A';
+        const patchA = useVar ? '<path d="M74 88 C86 82 98 92 94 106 C86 112 72 104 74 88 Z" fill="#D98254" opacity="0.92"/>' : '';
+        const patchB = useVar ? '<path d="M52 50 C54 34 68 30 74 44 C66 52 56 54 52 50 Z" fill="#3B3E45" opacity="0.92"/>' : '';
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft curled tail with fluffy tip -->
+            <g class="refined-tail">
+              <path d="M48 112 C22 114 14 92 22 68 C26 56 22 44 31 40 C40 36 47 48 43 63 C39 78 41 96 52 104 Z" fill="${tailFill}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M31 44 C36 48 37 56 35 66" stroke="#1E1F24" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/>
+              ${useVar ? '<path d="M23 64 C26 54 24 44 31 40 C37 38 41 44 41 52 Z" fill="#3B3E45" opacity="0.85"/>' : ''}
+            </g>
+            <!-- Compact sitting body -->
+            <path d="M48 112 C48 86 56 68 72 67 C90 66 105 79 107 112 C107 118 100 120 92 120 L58 120 C51 120 48 118 48 112 Z" fill="${bodyFill}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
+            ${patchA}
+            <!-- Cozy chest fur -->
+            <ellipse cx="82" cy="96" rx="14" ry="16" fill="${bellyFill}" opacity="0.85"/>
+            <path d="M76 88 Q80 92 84 88 M78 96 Q82 99 86 96" stroke="${darkFill}" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
+            <!-- Tucked paws with tiny toe beans -->
+            <ellipse cx="64" cy="116" rx="8" ry="5.5" fill="${bellyFill}" stroke="#1E1F24" stroke-width="3"/>
+            <ellipse cx="90" cy="116" rx="8.5" ry="5.5" fill="${bellyFill}" stroke="#1E1F24" stroke-width="3"/>
+            <path d="M62 117 V114 M66 117 V114 M88 117 V114 M92 117 V114" stroke="#1E1F24" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+            <!-- Expressive head & pointed ears -->
+            <path d="M51 54 C46 39 50 25 57 21 C62 18 70 26 76 32 C84 26 93 19 99 24 C104 29 106 41 109 54 C113 69 104 80 84 81 C63 82 47 71 51 54 Z" fill="${bodyFill}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
+            ${patchB}
+            <!-- Soft inner ears -->
+            <path d="M57 44 L56 29 L67 37 Z" fill="${earInner}" stroke="#1E1F24" stroke-width="2" stroke-linejoin="round" opacity="0.85"/>
+            <path d="M90 36 L98 28 L100 43 Z" fill="${earInner}" stroke="#1E1F24" stroke-width="2" stroke-linejoin="round" opacity="0.85"/>
+            <!-- Layered eyes with golden/sage irises & catchlights -->
+            <circle cx="72" cy="56" r="8" fill="${irisColor}" stroke="#1E1F24" stroke-width="2.8"/>
+            <circle cx="96" cy="55" r="7.5" fill="${irisColor}" stroke="#1E1F24" stroke-width="2.8"/>
+            <ellipse cx="72.5" cy="56" rx="4" ry="5" fill="#1E1F24"/>
+            <ellipse cx="96.2" cy="55" rx="3.8" ry="4.8" fill="#1E1F24"/>
+            <circle cx="74.5" cy="53.5" r="2" fill="#FFFFFF"/>
+            <circle cx="98" cy="52.5" r="1.8" fill="#FFFFFF"/>
+            <circle cx="70.5" cy="58" r="0.9" fill="#FFFFFF" opacity="0.75"/>
+            <circle cx="94.5" cy="57" r="0.9" fill="#FFFFFF" opacity="0.75"/>
+            <!-- Soft cheek blushes -->
+            <ellipse cx="62" cy="64" rx="5" ry="2.8" fill="#E8A7A7" opacity="0.35"/>
+            <ellipse cx="104" cy="63" rx="4.5" ry="2.5" fill="#E8A7A7" opacity="0.35"/>
+            <!-- Tiny triangle nose & delicate smile -->
+            <path d="M82 62 L88 62 L85 66 Z" fill="#D98B96" stroke="#1E1F24" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M85 66 C85 70 81 71 79 69 M85 66 C85 70 89 71 91 69" stroke="#1E1F24" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Fine curved whiskers -->
+            <path d="M62 60 Q54 58 49 60 M63 64 Q54 65 48 68" stroke="#1E1F24" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+            <path d="M106 59 Q114 57 120 59 M106 63 Q115 64 121 67" stroke="#1E1F24" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+          </svg>
+        `;
+      }
+      if (type === 'owl') {
+        const owlBody = useVar ? '#ECE9E2' : '#5E5869';
+        const owlDark = useVar ? '#C9C4BA' : '#433E4D';
+        const owlBelly = useVar ? '#F7F5F0' : '#DED9D2';
+        const eyeRing = useVar ? '#DFDCD5' : '#857E91';
+        const irisColor = useVar ? '#D9A74A' : '#E8B858';
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft feathered ear tufts -->
+            <path d="M44 40 C36 28 36 18 42 15 C48 20 53 26 57 34 Z" fill="${owlDark}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M96 40 C104 28 104 18 98 15 C92 20 87 26 83 34 Z" fill="${owlDark}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
+            <!-- Main rounded owl body -->
+            <path d="M36 74 C36 44 50 28 70 28 C90 28 104 44 104 74 C104 98 92 110 70 110 C48 110 36 98 36 74 Z" fill="${owlBody}" stroke="#1E1F24" stroke-width="5" stroke-linejoin="round"/>
+            <!-- Folded scalloped wings -->
+            <g class="owl-wing-left">
+              <path d="M40 58 C27 66 24 88 38 102 C43 96 46 86 44 74 Z" fill="${owlDark}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M35 76 C38 78 40 81 42 84 M33 86 C36 88 39 91 40 94" stroke="#1E1F24" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+            </g>
+            <g class="owl-wing-right">
+              <path d="M100 58 C113 66 116 88 102 102 C97 96 94 86 96 74 Z" fill="${owlDark}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M105 76 C102 78 100 81 98 84 M107 86 C104 88 101 91 100 94" stroke="#1E1F24" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+            </g>
+            <!-- Soft oval belly with subtle feather scallops -->
+            <ellipse cx="70" cy="84" rx="22" ry="21" fill="${owlBelly}" opacity="0.92"/>
+            <path d="M58 76 Q62 80 66 76 M74 76 Q78 80 82 76" stroke="${owlDark}" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+            <path d="M54 84 Q58 88 62 84 M66 84 Q70 88 74 84 M78 84 Q82 88 86 84" stroke="${owlDark}" stroke-width="2.2" stroke-linecap="round" opacity="0.5"/>
+            <path d="M60 92 Q64 96 68 92 M72 92 Q76 96 80 92" stroke="${owlDark}" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+            <!-- Heart-shaped facial disc -->
+            <path d="M44 52 C44 40 58 37 70 46 C82 37 96 40 96 52 C96 66 84 72 70 69 C56 72 44 66 44 52 Z" fill="${owlBelly}" stroke="${eyeRing}" stroke-width="2.5"/>
+            <!-- Expressive layered eyes -->
+            <circle cx="57" cy="54" r="9.5" fill="${irisColor}" stroke="#1E1F24" stroke-width="3.2"/>
+            <circle cx="83" cy="54" r="9.5" fill="${irisColor}" stroke="#1E1F24" stroke-width="3.2"/>
+            <circle cx="57" cy="54" r="5" fill="#1E1F24"/>
+            <circle cx="83" cy="54" r="5" fill="#1E1F24"/>
+            <circle cx="59.2" cy="51.8" r="2" fill="#FFFFFF"/>
+            <circle cx="85.2" cy="51.8" r="2" fill="#FFFFFF"/>
+            <circle cx="55.2" cy="56" r="1" fill="#FFFFFF" opacity="0.8"/>
+            <circle cx="81.2" cy="56" r="1" fill="#FFFFFF" opacity="0.8"/>
+            <!-- Curved gentle beak -->
+            <path d="M65.5 60 C68 58 72 58 74.5 60 L70 70 Z" fill="#E6A16E" stroke="#1E1F24" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Cozy talons gripping the book -->
+            <path d="M56 105 C56 101 60 101 60 105 M60 105 C60 101 64 101 64 105" stroke="#D99B66" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M76 105 C76 101 80 101 80 105 M80 105 C80 101 84 101 84 105" stroke="#D99B66" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Detailed open book -->
+            <path d="M40 116 L70 121 L100 116 L97 104 L70 108 L43 104 Z" fill="#4A5D6E" stroke="#1E1F24" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M44 114 L70 118 L70 106 L46 102 Z" fill="#F2EFE9" stroke="#1E1F24" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M96 114 L70 118 L70 106 L94 102 Z" fill="#F2EFE9" stroke="#1E1F24" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M50 107 L65 109 M50 111 L65 113 M75 109 L90 107 M75 113 L90 111" stroke="#9A968E" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      if (type === 'koi') {
+        const koiBody = useVar ? '#F5DF98' : '#F4F1EC';
+        const koiFin = useVar ? '#FBECC0' : '#E3E8EC';
+        const koiSpotA = useVar ? '#D97B38' : '#E28466';
+        const koiSpotB = useVar ? '#B85A26' : '#C75D44';
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Gentle pond ripples -->
+            <ellipse cx="70" cy="70" rx="58" ry="34" fill="#1B2F3C" stroke="#7AA4BA" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.5"/>
+            <ellipse cx="70" cy="70" rx="46" ry="25" stroke="#9AC0D4" stroke-width="1.2" opacity="0.3"/>
+            <g class="koi-swim">
+              <!-- Flowing pectoral & ventral fins -->
+              <path d="M74 52 C68 34 52 30 44 38 C52 44 58 50 62 56 Z" fill="${koiFin}" stroke="#1E1F24" stroke-width="3" stroke-linejoin="round" opacity="0.9"/>
+              <path d="M74 88 C68 106 52 110 44 102 C52 96 58 90 62 84 Z" fill="${koiFin}" stroke="#1E1F24" stroke-width="3" stroke-linejoin="round" opacity="0.9"/>
+              <!-- Graceful ribbon tail fin -->
+              <path d="M40 70 C28 56 18 48 12 52 C20 62 22 70 12 88 C18 92 28 84 40 70 Z" fill="${koiFin}" stroke="#1E1F24" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M36 68 Q26 62 18 58 M36 72 Q26 78 18 82" stroke="${koiSpotA}" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+              <!-- Sculpted koi body -->
+              <path d="M36 70 C50 45 92 44 114 70 C92 96 50 95 36 70 Z" fill="${koiBody}" stroke="#1E1F24" stroke-width="4.2" stroke-linejoin="round"/>
+              <!-- Calico / Kohaku markings -->
+              <path d="M56 53 C68 48 84 54 78 68 C72 78 54 72 56 53 Z" fill="${koiSpotA}" opacity="0.92"/>
+              <path d="M88 57 C98 60 100 72 90 77 C84 74 82 63 88 57 Z" fill="${koiSpotB}" opacity="0.88"/>
+              <path d="M44 74 C52 70 58 76 54 84 C48 84 42 80 44 74 Z" fill="${koiSpotA}" opacity="0.8"/>
+              <!-- Subtle layered scale scallops -->
+              <path d="M64 64 Q67 68 70 64 M70 72 Q73 76 76 72 M58 70 Q61 74 64 70" stroke="#1E1F24" stroke-width="1.5" stroke-linecap="round" opacity="0.22"/>
+              <!-- Delicate dorsal ridge line -->
+              <path d="M46 70 Q72 68 96 70" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+              <!-- Shiny rounded eyes -->
+              <circle cx="99" cy="61" r="4.2" fill="#1E1F24"/>
+              <circle cx="99" cy="79" r="4.2" fill="#1E1F24"/>
+              <circle cx="100.3" cy="59.7" r="1.4" fill="#FFFFFF"/>
+              <circle cx="100.3" cy="77.7" r="1.4" fill="#FFFFFF"/>
+              <!-- Flowing whisker barbels -->
+              <path d="M110 66 Q118 61 124 64 M110 74 Q118 79 124 76" stroke="#1E1F24" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `;
+      }
+      if (type === 'puppy') {
+        const pupFill = useVar ? '#E8C57B' : '#C2A382';
+        const earFill = useVar ? '#C9964B' : '#7D6044';
+        const bellyFill = useVar ? '#FAF3E3' : '#EFE7DC';
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Fluffy wagging tail -->
+            <g class="refined-tail">
+              <path d="M42 104 C26 98 22 78 32 70 C39 65 46 75 43 88 C42 94 44 100 48 104 Z" fill="${earFill}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M32 74 C36 74 38 78 37 83" stroke="${bellyFill}" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+            </g>
+            <!-- Cozy sitting body -->
+            <ellipse cx="72" cy="96" rx="28" ry="21" fill="${pupFill}" stroke="#1E1F24" stroke-width="4.5"/>
+            <!-- Soft chest fur patch -->
+            <path d="M58 84 C64 80 80 80 86 84 C88 98 82 110 72 112 C62 110 56 98 58 84 Z" fill="${bellyFill}" opacity="0.92"/>
+            <!-- Cute tucked front paws -->
+            <ellipse cx="61" cy="114" rx="9" ry="5.5" fill="${pupFill}" stroke="#1E1F24" stroke-width="3.2"/>
+            <ellipse cx="83" cy="114" rx="9" ry="5.5" fill="${pupFill}" stroke="#1E1F24" stroke-width="3.2"/>
+            <path d="M58 115 V112 M63 115 V112 M80 115 V112 M85 115 V112" stroke="#1E1F24" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+            <!-- Tiny cozy collar & gold tag -->
+            <path d="M54 78 Q72 86 90 78" stroke="#6E94B5" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="72" cy="84" r="4.2" fill="#E5C07B" stroke="#1E1F24" stroke-width="2"/>
+            <!-- Rounded head -->
+            <ellipse cx="72" cy="54" rx="30" ry="25" fill="${pupFill}" stroke="#1E1F24" stroke-width="4.5"/>
+            <!-- Soft snout mask -->
+            <ellipse cx="72" cy="63" rx="14" ry="11" fill="${bellyFill}" opacity="0.9"/>
+            <!-- Layered floppy ears -->
+            <path d="M46 44 C31 48 26 70 38 78 C45 81 51 69 49 56 Z" fill="${earFill}" stroke="#1E1F24" stroke-width="4.2" stroke-linejoin="round"/>
+            <path d="M98 44 C113 48 118 70 106 78 C99 81 93 69 95 56 Z" fill="${earFill}" stroke="#1E1F24" stroke-width="4.2" stroke-linejoin="round"/>
+            <!-- Expressive warm eyes -->
+            <circle cx="59" cy="51" r="6" fill="#1E1F24"/>
+            <circle cx="85" cy="51" r="6" fill="#1E1F24"/>
+            <circle cx="61" cy="48.8" r="2.1" fill="#FFFFFF"/>
+            <circle cx="87" cy="48.8" r="2.1" fill="#FFFFFF"/>
+            <circle cx="57.5" cy="53" r="0.9" fill="#FFFFFF" opacity="0.7"/>
+            <circle cx="83.5" cy="53" r="0.9" fill="#FFFFFF" opacity="0.7"/>
+            <!-- Soft eyebrows -->
+            <path d="M54 42 Q59 39 64 41 M80 41 Q85 39 90 42" stroke="${earFill}" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Shiny nose & happy smile -->
+            <ellipse cx="72" cy="60" rx="5.5" ry="3.8" fill="#1E1F24"/>
+            <ellipse cx="70.5" cy="58.8" rx="1.8" ry="1" fill="#FFFFFF" opacity="0.6"/>
+            <path d="M72 64 C72 68 66 70 63 67 M72 64 C72 68 78 70 81 67" stroke="#1E1F24" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Tiny pink tongue peek -->
+            <path d="M69 68 C69 73 75 73 75 68 Z" fill="#E88B9D" stroke="#1E1F24" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        `;
+      }
+      const foxFill = useVar ? '#EAE7E1' : '#D97B48';
+      const foxDark = useVar ? '#C2BDB4' : '#9E4D2A';
+      const foxCream = useVar ? '#FAF8F5' : '#F2ECE4';
+      const foxEarInner = useVar ? '#CFCAC2' : '#4A3A35';
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Plush curled tail with cream tip -->
+          <g class="fox-tail">
+            <path d="M46 108 C18 110 12 84 26 66 C34 56 46 62 42 78 C38 88 44 96 54 98 Z" fill="${foxFill}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M26 66 C31 60 39 60 41 68 C36 74 30 74 24 72 Z" fill="${foxCream}" stroke="#1E1F24" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+          <!-- Compact sitting fox body -->
+          <ellipse cx="74" cy="96" rx="26" ry="19" fill="${foxFill}" stroke="#1E1F24" stroke-width="4.5"/>
+          <!-- Fluffy cream chest ruff -->
+          <path d="M60 79 C66 75 82 75 88 79 C91 92 84 106 74 109 C64 106 57 92 60 79 Z" fill="${foxCream}"/>
+          <path d="M68 88 Q74 93 80 88 M70 96 Q74 100 78 96" stroke="${foxDark}" stroke-width="1.8" stroke-linecap="round" opacity="0.28"/>
+          <!-- Sleek dark little paws -->
+          <ellipse cx="64" cy="113" rx="7.5" ry="4.8" fill="${foxDark}" stroke="#1E1F24" stroke-width="3"/>
+          <ellipse cx="85" cy="113" rx="7.5" ry="4.8" fill="${foxDark}" stroke="#1E1F24" stroke-width="3"/>
+          <!-- Sculpted pointed ears -->
+          <path d="M53 46 L46 18 L70 33 Z" fill="${foxFill}" stroke="#1E1F24" stroke-width="4.2" stroke-linejoin="round"/>
+          <path d="M54 40 L51 25 L64 34 Z" fill="${foxEarInner}"/>
+          <path d="M85 33 L109 18 L102 46 Z" fill="${foxFill}" stroke="#1E1F24" stroke-width="4.2" stroke-linejoin="round"/>
+          <path d="M91 34 L104 25 L101 40 Z" fill="${foxEarInner}"/>
+          <!-- Fluffy cheek diamond head -->
+          <path d="M44 58 C46 38 60 28 77 28 C94 28 108 38 110 58 C108 72 92 81 77 81 C62 81 46 72 44 58 Z" fill="${foxFill}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
+          <!-- Iconic cream cheek fur -->
+          <path d="M48 61 C58 58 68 62 77 70 C86 62 96 58 106 61 C98 76 88 80 77 80 C66 80 56 76 48 61 Z" fill="${foxCream}"/>
+          <!-- Gentle alert eyes with catchlights -->
+          <circle cx="64" cy="54" r="5.5" fill="#1E1F24"/>
+          <circle cx="90" cy="54" r="5.5" fill="#1E1F24"/>
+          <circle cx="65.8" cy="52" r="2" fill="#FFFFFF"/>
+          <circle cx="91.8" cy="52" r="2" fill="#FFFFFF"/>
+          <circle cx="62.8" cy="56" r="0.9" fill="#FFFFFF" opacity="0.7"/>
+          <circle cx="88.8" cy="56" r="0.9" fill="#FFFFFF" opacity="0.7"/>
+          <!-- Soft nose & cozy smile -->
+          <ellipse cx="77" cy="64" rx="4.2" ry="3" fill="#1E1F24"/>
+          <path d="M77 67 C77 71 72 72 69 70 M77 67 C77 71 82 72 85 70" stroke="#1E1F24" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function getRareVisitorSvg(type, size = 82) {
+      // Celestial Luna Moth — rare full-spoons visitor
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="moth-wings">
+            <!-- Hindwings with graceful tails -->
+            <path d="M68 72 C48 76 34 94 38 110 C42 122 36 128 30 130 C44 128 54 114 58 98 C64 90 68 82 68 72 Z" fill="#A9DCC4" stroke="#1E1F24" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M72 72 C92 76 106 94 102 110 C98 122 104 128 110 130 C96 128 86 114 82 98 C76 90 72 82 72 72 Z" fill="#A9DCC4" stroke="#1E1F24" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- Forewings -->
+            <path d="M68 64 C46 38 14 38 12 58 C10 74 36 86 68 74 Z" fill="#C4EBD8" stroke="#1E1F24" stroke-width="3.4" stroke-linejoin="round"/>
+            <path d="M72 64 C94 38 126 38 128 58 C130 74 104 86 72 74 Z" fill="#C4EBD8" stroke="#1E1F24" stroke-width="3.4" stroke-linejoin="round"/>
+            <!-- Delicate wing edge markings -->
+            <path d="M16 50 C30 40 50 44 65 60" stroke="#D9A7C7" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+            <path d="M124 50 C110 40 90 44 75 60" stroke="#D9A7C7" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+            <!-- Glowing eyespots -->
+            <circle cx="40" cy="60" r="6" fill="#F5DF98" stroke="#1E1F24" stroke-width="2"/>
+            <circle cx="40" cy="60" r="2.6" fill="#6E94B5"/>
+            <circle cx="100" cy="60" r="6" fill="#F5DF98" stroke="#1E1F24" stroke-width="2"/>
+            <circle cx="100" cy="60" r="2.6" fill="#6E94B5"/>
+            <circle cx="51" cy="90" r="4" fill="#F5DF98" stroke="#1E1F24" stroke-width="1.6"/>
+            <circle cx="89" cy="90" r="4" fill="#F5DF98" stroke="#1E1F24" stroke-width="1.6"/>
+          </g>
+          <!-- Feathered antennae -->
+          <path d="M66 44 C58 30 48 26 42 28" stroke="#E8DCB3" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M74 44 C82 30 92 26 98 28" stroke="#E8DCB3" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Fluffy cream body -->
+          <ellipse cx="70" cy="69" rx="7" ry="18" fill="#FAF8F4" stroke="#1E1F24" stroke-width="3"/>
+          <circle cx="70" cy="48" r="6.5" fill="#FAF8F4" stroke="#1E1F24" stroke-width="2.8"/>
+          <circle cx="67.5" cy="47" r="1.4" fill="#1E1F24"/>
+          <circle cx="72.5" cy="47" r="1.4" fill="#1E1F24"/>
+          <!-- Tiny sparkles -->
+          <path d="M24 30 L26 24 L28 30 L34 32 L28 34 L26 40 L24 34 L18 32 Z" fill="#F5DF98" opacity="0.9"/>
+          <path d="M114 26 L115.5 21 L117 26 L122 27.5 L117 29 L115.5 34 L114 29 L109 27.5 Z" fill="#F5DF98" opacity="0.85"/>
+        </svg>
+      `;
+    }
+
+    function showRareVisitor(type) {
+      const existing = document.getElementById('rareVisitorBanner');
+      if (existing) existing.remove();
+
+      const wrap = document.createElement('div');
+      wrap.id = 'rareVisitorBanner';
+      wrap.className = 'animal-toast soft-card px-4 py-3 flex items-center gap-3 max-w-sm w-[92vw]';
+      wrap.style.borderColor = 'rgba(169, 220, 196, 0.55)';
+      wrap.innerHTML = `
+        <div class="shrink-0">${getRareVisitorSvg(type, 82)}</div>
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-ink">Rare Visitor · Luna Moth</p>
+          <p class="text-xs text-muted mt-0.5">All 5 spoons today! She's fluttering by just for today ✨</p>
+        </div>
+      `;
+      document.body.appendChild(wrap);
+      setTimeout(() => wrap.remove(), 4800);
+    }
+
+    function updateCompanionBadge() {
+      const el = document.getElementById('companionCountBadge');
+      if (!el) return;
+      const count = Object.values(state.companions || {}).filter(Boolean).length;
+      el.textContent = `${count}/5`;
+    }
+
+    function earnTreats(amount) {
+      state.treats = (Number(state.treats) || 0) + amount;
+      saveState();
+      renderCompanionCorner();
+    }
+
+    function isToughDay(data) {
+      const hardMoods = ['down', 'overwhelmed', 'tired'];
+      const hasHardMood = (data.moods || []).some(m => hardMoods.includes(m));
+      const roughSleep = data.sleep === 'rough';
+      const hardBody = (data.bodyTags || []).some(t => t !== 'Calm body');
+      return hasHardMood || roughSleep || hardBody;
+    }
+
+    function renderCompanionCorner() {
+      const row = document.getElementById('homeCompanionsRow');
+      const treatBadge = document.getElementById('treatCountBadge');
+      const moodLine = document.getElementById('companionMoodLine');
+      const roamBtn = document.getElementById('roamToggleBtn');
+      if (!row) return;
+
+      if (treatBadge) treatBadge.textContent = String(Number(state.treats) || 0);
+      if (roamBtn) roamBtn.textContent = state.roamingEnabled !== false ? 'Roaming: On' : 'Roaming: Off';
+
+      const data = getDayData(selectedDateKey);
+      const tough = isToughDay(data);
+      const hasFullSpoons = Number(data.energy) === 5;
+      const unlocked = COMPANION_META.filter(c => Boolean(state.companions && state.companions[c.id]));
+      const visiting = COMPANION_META.filter(c =>
+        !state.companions[c.id] &&
+        Array.isArray(state.companionDays && state.companionDays[c.id]) &&
+        state.companionDays[c.id].includes(selectedDateKey)
+      );
+      const present = [...unlocked, ...visiting];
+
+      // Calculate time remaining in the day for temporary visitors
+      const now = new Date();
+      const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+      const msLeft = Math.max(0, endOfDay - now);
+      const hoursLeft = Math.floor(msLeft / 3600000);
+      const minsLeft = Math.floor((msLeft % 3600000) / 60000);
+      const timeLeftText = `${hoursLeft}h ${minsLeft}m left`;
+
+      syncRoamingPets();
+
+      if (moodLine) {
+        moodLine.textContent = tough
+          ? 'Sending extra softness today — your friends are keeping watch.'
+          : (present.length || hasFullSpoons)
+            ? 'Pet or give treats to build friendship — besties cause less mischief!'
+            : 'Complete gentle check-ins (like Rested sleep, reading, water, or Little Wins) to welcome friends here.';
+      }
+
+      if (!present.length && !hasFullSpoons) {
+        row.innerHTML = `
+          <div class="w-full py-4 px-4 rounded-2xl bg-cream/70 border border-dashed border-borderSoft text-center text-xs text-muted">
+            No companions home yet — log <strong class="text-ink">Rested</strong> sleep, <strong class="text-ink">1+ chapter</strong>, your <strong class="text-ink">water goal</strong>, or all <strong class="text-ink">Little Wins</strong> to invite your first friend.
+          </div>
+        `;
+        return;
+      }
+
+      const cardsHtml = present.map(c => {
+        const isUnlocked = Boolean(state.companions && state.companions[c.id]);
+        const fp = getFriendshipInfo(c.id);
+        const displayName = getCompanionDisplayName(c.id);
+        return `
+        <div class="flex flex-col items-center p-3 rounded-2xl border ${tough ? 'bg-lavender/35 border-lavenderDark/25' : 'bg-cream border-borderSoft'} min-w-[126px] flex-1 sm:flex-none transition">
+          <button type="button" onclick="petCompanion('${c.id}', this)" class="active:scale-95 transition cursor-pointer" aria-label="Pet ${escapeHtml(displayName)}">
+            ${getCompanionSvg(c.id, 78)}
+          </button>
+          <span class="text-xs font-medium text-ink mt-1">${escapeHtml(displayName)}</span>
+          ${isUnlocked ? `
+            <div class="w-full mt-1.5 px-1">
+              <div class="flex items-center justify-between text-[10px] text-muted mb-0.5">
+                <span>Lv.${fp.level}</span>
+                <span>${fp.pct}%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-sand overflow-hidden">
+                <div class="h-full rounded-full bg-sageDark transition-all duration-300" style="width:${fp.pct}%"></div>
+              </div>
+            </div>
+          ` : `<span class="text-[10px] text-lavenderDark mt-1 flex items-center gap-1" title="Temporary visit for today"><span>⏳</span>${timeLeftText}</span>`}
+          <button type="button" onclick="feedCompanion('${c.id}', this)"
+            class="mt-2 px-3 py-1 rounded-full text-[11px] font-medium bg-peach/80 text-peachDark hover:bg-peach transition">
+            Give treat
+          </button>
+        </div>
+      `;
+      });
+
+      if (hasFullSpoons) {
+        cardsHtml.push(`
+          <div class="flex flex-col items-center p-3 rounded-2xl border border-[#A9DCC4]/45 bg-[#1B2B26]/60 min-w-[126px] flex-1 sm:flex-none transition">
+            <button type="button" onclick="spawnParticles(['✨', '🌿'], 5); showToast('Luna Moth: enjoy your full spoons softly ✨')" class="active:scale-95 transition cursor-pointer" aria-label="Say hi to Luna Moth">
+              ${getRareVisitorSvg('moth', 78)}
+            </button>
+            <span class="text-xs font-medium text-ink mt-1">Luna Moth</span>
+            <span class="text-[10px] text-[#A9DCC4] mt-1 flex items-center gap-1" title="Rare full-spoons visitor">
+              <span>⏳</span>${timeLeftText}
+            </span>
+            <span class="mt-2 px-2.5 py-1 rounded-full text-[10px] font-medium bg-[#A9DCC4]/15 text-[#A9DCC4]">
+              Rare guest
+            </span>
+          </div>
+        `);
+      }
+
+      row.innerHTML = cardsHtml.join('');
+    }
+
+    function feedCompanion(id, btnEl) {
+      if ((Number(state.treats) || 0) <= 0) {
+        showToast('No treats yet — check off a Little Win, water cup, or priority to earn one!');
+        return;
+      }
+      state.treats -= 1;
+      const isUnlocked = Boolean(state.companions && state.companions[id]);
+      if (isUnlocked) {
+        addFriendshipXp(id, 10);
+      }
+      saveState();
+      renderCompanionCorner();
+      const modal = document.getElementById('companionsModal');
+      if (modal && !modal.classList.contains('hidden')) renderCompanionsModal();
+      const card = btnEl ? btnEl.closest('div') : null;
+      if (card) {
+        card.classList.remove('pet-bounce');
+        void card.offsetWidth;
+        card.classList.add('pet-bounce');
+      }
+      const meta = COMPANION_META.find(c => c.id === id);
+      spawnParticles(['✨', '💛'], 5);
+      showToast(
+        meta
+          ? isUnlocked
+            ? `${meta.name}: *happy munch* (+10 friendship)`
+            : `${meta.name}: *happy munch* (unlock to build friendship!)`
+          : '*happy munch*'
+      );
+    }
+
+    function petCompanion(id, btnEl) {
+      const meta = COMPANION_META.find(c => c.id === id);
+      const isUnlocked = Boolean(state.companions && state.companions[id]);
+      if (isUnlocked) {
+        addFriendshipXp(id, 4);
+      }
+      saveState();
+      renderCompanionCorner();
+      const modal = document.getElementById('companionsModal');
+      if (modal && !modal.classList.contains('hidden')) renderCompanionsModal();
+      if (btnEl) {
+        btnEl.classList.remove('pet-bounce');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('pet-bounce');
+      }
+      spawnParticles(['✨', '💛'], 4);
+      if (meta) {
+        showToast(isUnlocked ? `${meta.reaction} (+4 friendship)` : `${meta.reaction} (unlock to build friendship!)`);
+      }
+    }
+
+    const COMFORT_MESSAGES = {
+      overwhelmed: {
+        action: '*runs right up to your screen · mlem mlem*',
+        quote: 'One breath, one tiny thing. You do not have to carry everything at once.',
+      },
+      down: {
+        action: '*gentle headbutt & tiny nose kiss*',
+        quote: 'Soft days count too. I am right here sitting with you.',
+      },
+      tired: {
+        action: '*curls up warm right on your screen*',
+        quote: 'Rest is productive. You are allowed to slow all the way down.',
+      },
+      rough_sleep: {
+        action: '*purrs loudly · soft blink*',
+        quote: 'A rough night is heavy. Take today as gently as you possibly can.',
+      },
+      low_spoons: {
+        action: '*gives you a tiny kiss on the screen*',
+        quote: 'Low-spoon days deserve extra kindness. Bare minimum is more than enough.',
+      },
+      body: {
+        action: '*stays extra close & purrs softly*',
+        quote: 'Listening to your body is a quiet kind of strength.',
+      },
+    };
+
+    function pickActiveCompanionId() {
+      const unlocked = COMPANION_META.filter(c => state.companions && state.companions[c.id]).map(c => c.id);
+      if (unlocked.length) return unlocked[Math.floor(Math.random() * unlocked.length)];
+      const visiting = COMPANION_META.filter(c =>
+        Array.isArray(state.companionDays && state.companionDays[c.id]) &&
+        state.companionDays[c.id].includes(selectedDateKey)
+      ).map(c => c.id);
+      if (visiting.length) return visiting[Math.floor(Math.random() * visiting.length)];
+      return null;
+    }
+
+    function getCompanionFaceSvg(type, size = 340) {
+      if (type === 'kitten') {
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left & Right Ears -->
+            <path d="M40 72 L30 22 L72 48" fill="#50535A" stroke="#1E1F24" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M140 72 L150 22 L108 48" fill="#50535A" stroke="#1E1F24" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M44 62 L38 36 L64 52" fill="#3C3E45"/>
+            <path d="M136 62 L142 36 L116 52" fill="#3C3E45"/>
+            <!-- Big Front-Facing Round Head -->
+            <ellipse cx="90" cy="100" rx="64" ry="56" fill="#50535A" stroke="#1E1F24" stroke-width="6"/>
+            <!-- Soft Eyes -->
+            <ellipse cx="64" cy="92" rx="9" ry="11" fill="#1E1F24"/>
+            <ellipse cx="116" cy="92" rx="9" ry="11" fill="#1E1F24"/>
+            <circle cx="67" cy="88" r="3" fill="#EDEBE6"/>
+            <circle cx="119" cy="88" r="3" fill="#EDEBE6"/>
+            <!-- Cheek Blushes -->
+            <ellipse cx="48" cy="106" rx="8" ry="4.5" fill="#E87D96" opacity="0.35"/>
+            <ellipse cx="132" cy="106" rx="8" ry="4.5" fill="#E87D96" opacity="0.35"/>
+            <!-- Whiskers -->
+            <path d="M42 102 L18 98 M42 110 L16 112" stroke="#1E1F24" stroke-width="4" stroke-linecap="round"/>
+            <path d="M138 102 L162 98 M138 110 L164 112" stroke="#1E1F24" stroke-width="4" stroke-linecap="round"/>
+            <!-- Centered Nose & Smiling Mouth -->
+            <path d="M84 104 L96 104 L90 111 Z" fill="#1E1F24" stroke="#1E1F24" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M90 111 C90 120 81 122 77 117" stroke="#1E1F24" stroke-width="4" stroke-linecap="round"/>
+            <path d="M90 111 C90 120 99 122 103 117" stroke="#1E1F24" stroke-width="4" stroke-linecap="round"/>
+            <!-- Open mouth positioned lower beneath the nose -->
+            <ellipse class="comfort-svg-mouth-open" cx="90" cy="124" rx="12" ry="9.5" fill="#2A1D22" stroke="#1E1F24" stroke-width="3"/>
+          </svg>
+        `;
+      }
+      return getCompanionSvg(type, size);
+    }
+
+    function triggerComfortReaction(reason) {
+      const existing = document.getElementById('comfortOverlay');
+      if (existing) existing.remove();
+
+      const petId = pickActiveCompanionId();
+      const msg = COMFORT_MESSAGES[reason] || COMFORT_MESSAGES.overwhelmed;
+      const overlay = document.createElement('div');
+      overlay.id = 'comfortOverlay';
+      overlay.className = 'comfort-overlay';
+      overlay.onclick = () => overlay.remove();
+
+      if (!petId) {
+        overlay.innerHTML = `
+          <div class="comfort-quote-pill" style="position: relative; z-index: 75; margin-top: 0; border-radius: 1.5rem; padding: 18px 22px; max-width: 24rem;">
+            <p class="text-xs font-medium text-lavenderDark">🌿 Gentle Note</p>
+            <p class="text-sm text-ink mt-1.5 leading-relaxed">“${msg.quote}”</p>
+            <p class="text-[10px] text-muted mt-2">Tap anywhere to close</p>
+          </div>
+        `;
+        document.body.appendChild(overlay);
+        spawnParticles(['✨', '🌿'], 4);
+        return;
+      }
+
+      const meta = COMPANION_META.find(c => c.id === petId) || COMPANION_META[0];
+      const displayName = getCompanionDisplayName(petId);
+      const isOwl = petId === 'owl';
+      const isKitten = petId === 'kitten';
+      const isPuppy = petId === 'puppy';
+      const isKoi = petId === 'koi';
+      const isFox = petId === 'fox';
+
+      const activeAction = isOwl
+        ? '*gentle beak boop · hoo*'
+        : isPuppy
+          ? '*happy wagging-tail jump!*'
+          : isKoi
+            ? '*calm water-ripple splash*'
+            : isFox
+              ? '*cozy tail-wrap hug*'
+              : msg.action;
+
+      const animClass = isOwl
+        ? 'owl-beak-boop-anim'
+        : isPuppy
+          ? 'puppy-happy-jump'
+          : isFox
+            ? 'fox-tail-wrap'
+            : 'comfort-face-nuzzle';
+
+      const faceSize = Math.min(window.innerWidth * 0.96, window.innerHeight * 0.78, 520);
+
+      overlay.innerHTML = `
+        <div class="comfort-face-wrap">
+          <div class="${animClass}">
+            ${getCompanionFaceSvg(petId, Math.round(faceSize))}
+          </div>
+        </div>
+        ${isKitten ? `
+        <div class="full-screen-tongue" aria-hidden="true">
+          <div class="full-screen-tongue-shape"></div>
+        </div>` : ''}
+        ${isOwl ? `<div class="owl-boop-ring" aria-hidden="true"></div>` : ''}
+        ${isKoi ? `<div class="koi-ripple-ring" aria-hidden="true"></div><div class="koi-ripple-ring" style="animation-delay: 1.1s;" aria-hidden="true"></div>` : ''}
+        <div class="comfort-quote-pill" style="position: relative; z-index: 75;">
+          <p class="text-xs font-medium text-peachDark">${escapeHtml(displayName)} · ${activeAction}</p>
+          <p class="text-xs sm:text-sm text-ink mt-1 leading-snug">“${msg.quote}”</p>
+          <p class="text-[10px] text-muted mt-1">Tap anywhere to tuck me back in</p>
+        </div>
+      `;
+
+      document.body.appendChild(overlay);
+      spawnParticles(
+        isOwl ? ['✨', '🪶', '💛']
+          : isKoi ? ['💧', '🫧', '✨']
+          : isPuppy ? ['💛', '🐾', '✨']
+          : isFox ? ['🧡', '🍂', '✨']
+          : ['💛', '✨'],
+        6
+      );
+    }
+
+    const roamingEntities = {};
+    const PET_ACTIONS = {
+      kitten: [
+        { cls: 'pet-action-stretch', text: 'bigggg stretch' },
+        { cls: 'pet-action-scratch', text: 'scratching the edge' },
+        { cls: 'pet-action-knock',   text: 'bap! knocked a button sideways' },
+        { cls: 'pet-action-nap',     text: 'curled up for a nap' },
+      ],
+      owl: [
+        { cls: 'pet-action-flap',    text: 'flapping gently' },
+        { cls: 'pet-action-stretch', text: 'turning a cozy page' },
+        { cls: 'pet-action-nap',     text: 'dozing off, hoo...' },
+      ],
+      koi: [
+        { cls: 'pet-action-splash',  text: 'happy little splash!' },
+        { cls: 'pet-action-stretch', text: 'gliding in a circle' },
+        { cls: 'pet-action-nap',     text: 'floating peacefully' },
+      ],
+      fox: [
+        { cls: 'pet-action-scratch', text: 'playful pounce!' },
+        { cls: 'pet-action-stretch', text: 'fluffing tail' },
+        { cls: 'pet-action-nap',     text: 'tucked into a warm ball' },
+      ],
+      puppy: [
+        { cls: 'pet-action-flap',    text: 'happy little hop!' },
+        { cls: 'pet-action-scratch', text: 'tail wagging so fast' },
+        { cls: 'pet-action-nap',     text: 'sleepy puppy snooze' },
+      ],
+      moth: [
+        { cls: 'pet-action-flap', text: 'you are glowing today ✨' },
+        { cls: 'pet-action-flap', text: 'enjoy your full spoons softly' },
+        { cls: 'pet-action-flap', text: 'no rush — just fluttering by' },
+        { cls: 'pet-action-flap', text: 'proud of how gently you move' },
+        { cls: 'pet-action-flap', text: 'leave a little room to breathe' },
+      ],
+    };
+
+    const ALL_ACTION_CLASSES = [
+      'pet-walking',
+      'pet-action-stretch',
+      'pet-action-scratch',
+      'pet-action-knock',
+      'pet-action-flap',
+      'pet-action-splash',
+      'pet-action-nap',
+    ];
+
+    function toggleRoamingPets() {
+      state.roamingEnabled = state.roamingEnabled === false;
+      saveState();
+      renderCompanionCorner();
+      showToast(state.roamingEnabled ? 'Companions are roaming free!' : 'Companions are resting in their corner.');
+    }
+
+    function spawnRoamingBubble(x, y, text) {
+      const b = document.createElement('div');
+      b.className = 'roaming-bubble';
+      b.textContent = text;
+      const docWidth = Math.max(document.documentElement.scrollWidth, window.innerWidth);
+      b.style.left = Math.max(12, Math.min(docWidth - 150, x)) + 'px';
+      b.style.top = Math.max(12, y - 20) + 'px';
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 1850);
+    }
+
+    function clearPetActionClasses(animEl) {
+      if (!animEl) return;
+      ALL_ACTION_CLASSES.forEach(cls => animEl.classList.remove(cls));
+    }
+
+    function spawnScratchMark(x, y) {
+      const el = document.createElement('div');
+      el.className = 'cat-scratch-mark';
+      const docWidth = Math.max(document.documentElement.scrollWidth, window.innerWidth);
+      const docHeight = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+      el.style.left = Math.max(8, Math.min(docWidth - 60, x - 24)) + 'px';
+      el.style.top = Math.max(8, Math.min(docHeight - 60, y - 24)) + 'px';
+      el.innerHTML = `
+        <svg width="52" height="52" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 10 Q18 20 27 32" stroke="#F5DF98" stroke-width="3" stroke-linecap="round" opacity="0.95"/>
+          <path d="M14 6 Q26 16 34 28" stroke="#F5DF98" stroke-width="2.8" stroke-linecap="round" opacity="0.9"/>
+          <path d="M22 5 Q32 15 37 24" stroke="#EDEBE6" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+      `;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 6000);
+    }
+
+    function messWithWidgetAt(id, petX, petY) {
+      const cards = Array.from(document.querySelectorAll('main .soft-card:not(.hidden)'));
+      if (!cards.length) return false;
+
+      const petCenterX = petX + 34;
+      const petCenterY = petY + 34;
+
+      if (id === 'kitten' && Math.random() < 0.55) {
+        // Place scratches right near the kitten's paws
+        const scratchX = petCenterX + (Math.random() * 24 - 12);
+        const scratchY = petCenterY + 12 + (Math.random() * 14 - 7);
+        spawnScratchMark(scratchX, scratchY);
+        spawnRoamingBubble(petX, petY, '*scritch scritch*');
+        return true;
+      }
+
+      // Look across ALL visible widget buttons so she doesn't get stuck on Shuffle Reminder
+      const allButtons = cards
+        .flatMap(card => Array.from(card.querySelectorAll('button')))
+        .filter(b => b.offsetParent !== null);
+
+      if (allButtons.length) {
+        // Filter to buttons reasonably close to the pet (within 220px) so it visibly matches where she is
+        const nearby = allButtons.filter(b => {
+          const r = b.getBoundingClientRect();
+          const bx = r.left + window.scrollX + r.width / 2;
+          const by = r.top + window.scrollY + r.height / 2;
+          return Math.hypot(bx - petCenterX, by - petCenterY) <= 220;
+        });
+        if (!nearby.length) return false;
+
+        // Pick the closest un-messed-with nearby button
+        const untouched = nearby.filter(b => !b.classList.contains('icon-knocked') && !b.classList.contains('icon-stolen'));
+        const pool = untouched.length ? untouched : nearby;
+
+        let btn = pool[0];
+        let bestBtnDist = Infinity;
+        pool.forEach(b => {
+          const r = b.getBoundingClientRect();
+          const bx = r.left + window.scrollX + r.width / 2;
+          const by = r.top + window.scrollY + r.height / 2;
+          const d = Math.hypot(bx - petCenterX, by - petCenterY);
+          if (d < bestBtnDist) {
+            bestBtnDist = d;
+            btn = b;
+          }
+        });
+
+        const ent = roamingEntities[id];
+
+        if (!btn.classList.contains('icon-knocked') && !btn.classList.contains('icon-stolen')) {
+          const canSteal = ent && !ent.stolenBtn;
+          if (canSteal && Math.random() < 0.4) {
+            btn.classList.add('icon-stolen');
+            ent.stolenBtn = btn;
+            spawnRoamingBubble(petX, petY, id === 'kitten' ? 'yoink!' : '*borrowed*');
+            return true;
+          } else {
+            btn.classList.add('icon-knocked');
+            spawnRoamingBubble(petX, petY, id === 'kitten' ? 'bap!' : '*boop*');
+            return true;
+          }
+        }
+
+        btn.classList.remove('icon-batted');
+        void btn.offsetWidth;
+        btn.classList.add('icon-batted');
+        setTimeout(() => btn.classList.remove('icon-batted'), 750);
+        spawnRoamingBubble(petX, petY, id === 'kitten' ? 'bap!' : '*boop*');
+        return true;
+      }
+      return false;
+    }
+
+    function moveRoamingPet(id) {
+      const ent = roamingEntities[id];
+      if (!ent || !document.body.contains(ent.el)) return;
+      const size = 64;
+      const docWidth = Math.max(document.documentElement.scrollWidth, window.innerWidth);
+      const docHeight = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+      const maxX = Math.max(20, docWidth - size - 16);
+      const maxY = Math.max(80, docHeight - size - 20);
+      const nextX = Math.round(16 + Math.random() * maxX);
+      const nextY = Math.round(70 + Math.random() * (maxY - 70));
+      const duration = 2.8 + Math.random() * 2.4;
+      const facingLeft = nextX < ent.x;
+
+      ent.el.style.transitionDuration = `${duration.toFixed(1)}s`;
+      ent.el.style.transform = `translate(${nextX}px, ${nextY}px)`;
+      ent.inner.style.transform = facingLeft ? 'scaleX(-1)' : 'scaleX(1)';
+      ent.x = nextX;
+      ent.y = nextY;
+
+      clearPetActionClasses(ent.anim);
+      ent.anim.classList.add('pet-walking');
+
+      ent.timer = setTimeout(() => {
+        if (!roamingEntities[id] || !document.body.contains(ent.el)) return;
+        clearPetActionClasses(ent.anim);
+
+        // The rare Luna Moth is completely peaceful — she only flutters and encourages
+        // Higher friendship levels mean companions tear things up much less often!
+        const canMess = id !== 'moth';
+        const fp = canMess ? getFriendshipInfo(id) : { level: 5 };
+        const mischiefChance = Math.max(0.12, 0.78 - (fp.level - 1) * 0.16);
+        const messed = canMess && Math.random() < mischiefChance && messWithWidgetAt(id, ent.x, ent.y);
+        const actions = PET_ACTIONS[id] || PET_ACTIONS.kitten;
+        const pick = actions[Math.floor(Math.random() * actions.length)];
+
+        void ent.anim.offsetWidth;
+        ent.anim.classList.add(messed ? 'pet-action-knock' : pick.cls);
+
+        if (!messed) {
+          spawnRoamingBubble(ent.x, ent.y, pick.text);
+        }
+
+        const restMs = id === 'moth'
+          ? 3600 + Math.random() * 4200
+          : 2400 + Math.random() * 3400;
+        ent.timer = setTimeout(() => moveRoamingPet(id), restMs);
+      }, duration * 1000);
+    }
+
+    function syncRoamingPets() {
+      const enabled = state.roamingEnabled !== false;
+      const dayData = getDayData(selectedDateKey);
+      const hasFullSpoons = Number(dayData.energy) === 5;
+
+      const roamList = [
+        ...COMPANION_META,
+        { id: 'moth', name: 'Luna Moth', reaction: 'fluttering softly by ✨' },
+      ];
+
+      roamList.forEach(c => {
+        const isMoth = c.id === 'moth';
+        const unlocked = !isMoth && Boolean(state.companions && state.companions[c.id]);
+        const visitedToday = !isMoth && Array.isArray(state.companionDays && state.companionDays[c.id])
+          && state.companionDays[c.id].includes(selectedDateKey);
+        const shouldExist = enabled && (isMoth ? hasFullSpoons : (unlocked || visitedToday));
+        const existing = roamingEntities[c.id];
+
+        if (!shouldExist && existing) {
+          clearTimeout(existing.timer);
+          existing.el.remove();
+          delete roamingEntities[c.id];
+          return;
+        }
+
+        if (shouldExist && !existing) {
+          const el = document.createElement('button');
+          el.type = 'button';
+          el.className = 'roaming-pet';
+          el.setAttribute('aria-label', `Pet roaming ${c.name}`);
+
+          const inner = document.createElement('span');
+          inner.className = 'roaming-pet-inner';
+
+          const anim = document.createElement('span');
+          anim.style.display = 'inline-block';
+          anim.innerHTML = isMoth ? getRareVisitorSvg('moth', 64) : getCompanionSvg(c.id, 64);
+
+          inner.appendChild(anim);
+          el.appendChild(inner);
+          const docWidth = Math.max(document.documentElement.scrollWidth, window.innerWidth);
+          const startX = Math.round(24 + Math.random() * Math.max(40, Math.min(window.innerWidth, docWidth) - 110));
+          const viewTop = window.scrollY;
+          const viewHeight = window.innerHeight || 600;
+          const startY = Math.round(viewTop + 90 + Math.random() * Math.max(80, viewHeight - 220));
+          el.style.transform = `translate(${startX}px, ${startY}px)`;
+
+          el.onclick = () => {
+            clearPetActionClasses(anim);
+            void anim.offsetWidth;
+            anim.classList.add('pet-bounce');
+            setTimeout(() => anim.classList.remove('pet-bounce'), 460);
+            if (isMoth) {
+              const mothLines = PET_ACTIONS.moth;
+              const line = mothLines[Math.floor(Math.random() * mothLines.length)].text;
+              spawnRoamingBubble(roamingEntities[c.id].x, roamingEntities[c.id].y, line);
+              spawnParticles(['✨', '🌿'], 4);
+              return;
+            }
+            const displayName = getCompanionDisplayName(c.id);
+            if (unlocked) {
+              addFriendshipXp(c.id, 4);
+              saveState();
+              renderCompanionCorner();
+            }
+            spawnRoamingBubble(roamingEntities[c.id].x, roamingEntities[c.id].y, unlocked ? `${displayName}: *happy purr* (+4)` : c.reaction);
+            spawnParticles(['✨', '💛'], 4);
+          };
+
+          document.body.appendChild(el);
+          roamingEntities[c.id] = { el, inner, anim, x: startX, y: startY, timer: null, stolenBtn: null };
+          roamingEntities[c.id].timer = setTimeout(() => moveRoamingPet(c.id), 800 + Math.random() * 1400);
+        }
+      });
+    }
+
+    function revokeCompanionDay(type) {
+      state.companionDays = state.companionDays || { kitten: [], owl: [], koi: [], fox: [], puppy: [] };
+      const days = Array.isArray(state.companionDays[type]) ? state.companionDays[type] : [];
+      const idx = days.indexOf(selectedDateKey);
+      if (idx === -1) return;
+
+      days.splice(idx, 1);
+      state.companionDays[type] = days;
+
+      // Update unlock & variation flags if total days drop below thresholds
+      const count = days.length;
+      if (state.companions && state.companions[type] && count < 7) {
+        state.companions[type] = false;
+      }
+      if (state.companionVariations && state.companionVariations[type] && count < 14) {
+        state.companionVariations[type] = false;
+        if (state.activeVariant) state.activeVariant[type] = 'base';
+      }
+
+      saveState();
+      updateCompanionBadge();
+      renderCompanionCorner();
+      const modal = document.getElementById('companionsModal');
+      if (modal && !modal.classList.contains('hidden')) renderCompanionsModal();
+    }
+
+    function showAnimalReward(type) {
+      state.companions = state.companions || {};
+      state.companionVariations = state.companionVariations || {};
+      state.companionDays = state.companionDays || { kitten: [], owl: [], koi: [], fox: [], puppy: [] };
+      const days = Array.isArray(state.companionDays[type]) ? state.companionDays[type] : [];
+      if (!days.includes(selectedDateKey)) {
+        days.push(selectedDateKey);
+        state.companionDays[type] = days;
+      }
+
+      const count = days.length;
+      const alreadyUnlocked = Boolean(state.companions[type]);
+      let justUnlocked = false;
+      let justUnlockedVar = false;
+      if (!alreadyUnlocked && count >= 7) {
+        state.companions[type] = true;
+        justUnlocked = true;
+      }
+      if (count >= 14 && !state.companionVariations[type]) {
+        state.companionVariations[type] = true;
+        state.activeVariant = state.activeVariant || {};
+        state.activeVariant[type] = 'variant';
+        justUnlockedVar = true;
+      }
+
+      saveState();
+      updateCompanionBadge();
+      renderCompanionCorner();
+
+      const meta = COMPANION_META.find(c => c.id === type) || { name: 'Friend', variantName: 'Special Friend', reaction: 'Hello!' };
+      const existing = document.getElementById('animalRewardBanner');
+      if (existing) existing.remove();
+
+      const titleText = justUnlockedVar
+        ? `${meta.variantName} variation unlocked!`
+        : justUnlocked
+          ? `${meta.name} moved in forever!`
+          : alreadyUnlocked
+            ? `${meta.name} stopped by (${count}/14 for ${meta.variantName})`
+            : `${meta.name} is visiting today! (${count}/7 days)`;
+      const subText = justUnlockedVar
+        ? 'You can switch between classic & variation in Companions!'
+        : justUnlocked
+          ? 'Unlocked permanently · now roaming your page!'
+          : alreadyUnlocked
+            ? 'Tap to pet or visit in Companion Corner'
+            : `Roaming for today · ${Math.max(0, 7 - count)} more day${7 - count === 1 ? '' : 's'} to earn them forever`;
+
+      const wrap = document.createElement('div');
+      wrap.id = 'animalRewardBanner';
+      wrap.className = 'animal-toast soft-card px-4 py-3 flex items-center gap-3 max-w-sm w-[92vw]';
+      wrap.innerHTML = `
+        <div class="shrink-0">${getCompanionSvg(type, 82)}</div>
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-ink">${titleText}</p>
+          <p class="text-xs text-muted mt-0.5">${subText}</p>
+        </div>
+      `;
+
+      document.body.appendChild(wrap);
+      setTimeout(() => wrap.remove(), 4600);
+    }
+
     function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
       if (id === 'breathingModal') stopBreathing();
-      document.getElementById(id).classList.add('hidden');
     }
 
     function closeOnBackdrop(e, id) {
@@ -1644,6 +3375,181 @@
       return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
+    // ==================== MONTHLY CALENDAR / MOOD MOSAIC ====================
+    function shiftCalendarMonth(dir) {
+      calendarViewDate = new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() + dir, 1);
+      renderMonthCalendar();
+    }
+
+    function selectDayFromCalendar(key) {
+      selectedDateKey = key;
+      currentWeekStart = getMondayOfWeek(parseDateKey(key));
+      closeModal('monthModal');
+      renderAll();
+    }
+
+    function renderMonthCalendar() {
+      const label = document.getElementById('calendarMonthLabel');
+      const grid = document.getElementById('monthCalendarGrid');
+      if (!label || !grid) return;
+
+      const year = calendarViewDate.getFullYear();
+      const month = calendarViewDate.getMonth();
+      label.textContent = calendarViewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      const firstDay = new Date(year, month, 1);
+      const startWeekday = (firstDay.getDay() + 6) % 7; // Mon = 0
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      let html = '';
+      for (let i = 0; i < startWeekday; i++) {
+        html += `<div class="h-14 rounded-xl bg-cream/20 border border-transparent"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = formatDateKey(new Date(year, month, d));
+        const data = state.days[key] || {};
+        const wObj = WEATHER_OPTIONS.find(w => w.id === data.weather);
+        const mObj = data.moods && data.moods.length ? MOOD_OPTIONS.find(m => m.id === data.moods[0]) : null;
+        const spoons = Number(data.energy) || 0;
+        const isSelected = key === selectedDateKey;
+        html += `
+          <button type="button" onclick="selectDayFromCalendar('${key}')"
+            class="h-14 p-1.5 rounded-xl border flex flex-col items-center justify-between transition text-center
+            ${isSelected ? 'ring-2 ring-ink/50' : 'hover:border-ink/30'}"
+            style="background:${wObj ? wObj.bg : '#1A1B20'};border-color:${wObj ? wObj.accent : '#32353F'};">
+            <span class="text-[11px] font-medium" style="color:${wObj ? wObj.text : '#EDEBE6'}">${d}</span>
+            <div class="flex items-center justify-center gap-1 text-[10px]">
+              ${mObj ? `<span class="w-2 h-2 rounded-full" style="background:${mObj.dot}" title="${mObj.label}"></span>` : ''}
+              ${spoons ? `<span class="text-[9px] text-sageDark">${spoons}🥄</span>` : ''}
+            </div>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    // ==================== COZY SOUNDSCAPE (WEB AUDIO) ====================
+    let audioCtx = null;
+    let soundGainNode = null;
+    let activeSoundSource = null;
+    let activeSoundType = 'off';
+    let soundVolume = 0.35;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function stopCurrentSound() {
+      if (activeSoundSource) {
+        try {
+          if (activeSoundSource.stop) activeSoundSource.stop();
+          if (activeSoundSource.disconnect) activeSoundSource.disconnect();
+        } catch (e) {}
+        activeSoundSource = null;
+      }
+      if (soundGainNode) {
+        try { soundGainNode.disconnect(); } catch (e) {}
+        soundGainNode = null;
+      }
+    }
+
+    function setSoundscape(type) {
+      stopCurrentSound();
+      activeSoundType = type;
+      updateSoundscapeUI();
+      if (type === 'off') return;
+
+      const ctx = ensureAudioCtx();
+      if (!ctx) {
+        showToast('Audio not supported in this browser');
+        return;
+      }
+
+      soundGainNode = ctx.createGain();
+      soundGainNode.gain.value = soundVolume * (type === 'hum' ? 0.18 : 0.32);
+      soundGainNode.connect(ctx.destination);
+
+      if (type === 'hum') {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = 110;
+        const lfo = ctx.createOscillator();
+        lfo.frequency.value = 0.12;
+        const lfoGain = ctx.createGain();
+        lfoGain.gain.value = 3;
+        lfo.connect(lfoGain).connect(osc.frequency);
+        osc.connect(soundGainNode);
+        osc.start();
+        lfo.start();
+        activeSoundSource = osc;
+        return;
+      }
+
+      // Soft pink/brown-like noise buffer for rain or fireplace
+      const bufferSize = ctx.sampleRate * 2;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + 0.02 * white) / 1.02;
+        lastOut = data[i];
+        data[i] *= 3.2;
+      }
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      noise.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      if (type === 'rain') {
+        filter.type = 'bandpass';
+        filter.frequency.value = 950;
+        filter.Q.value = 0.6;
+      } else {
+        filter.type = 'lowpass';
+        filter.frequency.value = 360;
+      }
+
+      noise.connect(filter).connect(soundGainNode);
+      noise.start();
+      activeSoundSource = noise;
+    }
+
+    function updateSoundVolume(val) {
+      soundVolume = Math.max(0, Math.min(1, Number(val) / 100));
+      const label = document.getElementById('soundVolumeLabel');
+      if (label) label.textContent = `${Math.round(soundVolume * 100)}%`;
+      if (soundGainNode) {
+        soundGainNode.gain.value = soundVolume * (activeSoundType === 'hum' ? 0.18 : 0.32);
+      }
+    }
+
+    function updateSoundscapeUI() {
+      const icon = document.getElementById('soundscapeIcon');
+      const label = document.getElementById('soundscapeLabel');
+      const btn = document.getElementById('soundscapeBtn');
+      const map = { off: ['🎧', 'Sounds'], rain: ['🌧️', 'Rain'], fire: ['🔥', 'Fire'], hum: ['🌌', 'Hum'] };
+      const [ic, tx] = map[activeSoundType] || map.off;
+      if (icon) icon.textContent = ic;
+      if (label) label.textContent = tx;
+      if (btn) btn.classList.toggle('bg-sage/60', activeSoundType !== 'off');
+
+      document.querySelectorAll('.sound-pill').forEach(p => {
+        const active = p.dataset.sound === activeSoundType;
+        p.className = `sound-pill px-3.5 py-3 rounded-2xl border text-xs sm:text-sm font-medium transition ${
+          active ? 'bg-sage border-sageDark/50 text-sageDark shadow-sm' : 'bg-cream/80 border-borderSoft text-muted hover:bg-sand hover:text-ink'
+        }`;
+      });
+    }
+
     let logoTaps = 0;
     let logoTapTimer = null;
     const SECRET_NOTES = [
@@ -1658,13 +3564,14 @@
         void btn.offsetWidth;
         btn.classList.add('leaf-wiggle');
       }
-      logoTaps++;
+      logoTaps += 1;
       clearTimeout(logoTapTimer);
-      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 2000);
+      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 1600);
       if (logoTaps >= 5) {
         logoTaps = 0;
-        spawnParticles(['🌿', '✨', '🫧'], 10);
-        showToast(SECRET_NOTES[Math.floor(Math.random() * SECRET_NOTES.length)]);
+        const note = SECRET_NOTES[Math.floor(Math.random() * SECRET_NOTES.length)];
+        spawnParticles(['🌿', '✨', '🫧', '💛'], 8);
+        showToast(note);
       }
     }
 
@@ -1681,174 +3588,25 @@
       }
     }
 
-    function showAnimalReward(type) {
-      const existing = document.getElementById('animalRewardBanner');
-      if (existing) existing.remove();
-
-      const wrap = document.createElement('div');
-      wrap.id = 'animalRewardBanner';
-      wrap.className = 'animal-toast soft-card px-5 py-3.5 flex items-center gap-4 border border-borderSoft bg-card/95 shadow-2xl max-w-xs sm:max-w-sm';
-
-      if (type === 'kitten') {
-        wrap.innerHTML = `
-          <svg width="124" height="72" viewBox="0 0 130 76" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
-            <defs>
-              <linearGradient id="catFur" x1="20" y1="20" x2="96" y2="62" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#F0C7A8"/>
-                <stop offset="55%" stop-color="#D99C73"/>
-                <stop offset="100%" stop-color="#A86B46"/>
-              </linearGradient>
-              <linearGradient id="catChest" x1="72" y1="30" x2="94" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFF5EA"/>
-                <stop offset="100%" stop-color="#E6C9B0"/>
-              </linearGradient>
-            </defs>
-            <ellipse cx="64" cy="64" rx="44" ry="5" fill="#0E0F12" opacity="0.55"/>
-            <g class="kitten-stretch">
-              <!-- Fluffy curled tail -->
-              <path d="M26 48 C10 44 6 28 16 20 C22 15 26 22 20 28 C15 33 19 42 30 43" stroke="url(#catFur)" stroke-width="6.5" stroke-linecap="round"/>
-              <path d="M16 22 C19 18 22 18 20 22" stroke="#FFF5EA" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-              <!-- Back legs -->
-              <path d="M30 50 C24 54 20 60 22 63 L32 63 C34 60 36 55 38 51" fill="#B87A54"/>
-              <!-- Body -->
-              <path d="M26 47 C36 28 62 28 76 42 C82 48 80 57 70 57 C54 57 38 56 26 47 Z" fill="url(#catFur)"/>
-              <!-- Tabby stripes -->
-              <path d="M40 34 Q44 39 42 44 M50 32 Q53 38 51 44 M60 33 Q62 39 60 44" stroke="#7A492D" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
-              <!-- Front stretched paws -->
-              <path d="M74 50 C86 52 98 56 106 59 C108 60 107 63 103 63 C93 63 82 60 72 56 Z" fill="url(#catFur)"/>
-              <path d="M101 59 C104 59 107 60 106 62 C104 63 101 63 99 61 Z" fill="#FFF5EA"/>
-              <!-- Head -->
-              <ellipse cx="86" cy="36" rx="13" ry="11.5" fill="url(#catFur)"/>
-              <ellipse cx="88" cy="40" rx="7.5" ry="5.5" fill="url(#catChest)"/>
-              <!-- Ears with inner pink -->
-              <path d="M76 28 L73 14 L84 25 Z" fill="#C98860"/>
-              <path d="M77 26 L75.5 17.5 L82 24 Z" fill="#E6A5A0"/>
-              <path d="M90 25 L98 13 L97 29 Z" fill="#C98860"/>
-              <path d="M91.5 24 L96.5 16.5 L95.5 27 Z" fill="#E6A5A0"/>
-              <!-- Forehead stripes -->
-              <path d="M84 27 L84.5 31 M87.5 26.5 L87 30.5 M91 27.5 L89.5 31" stroke="#7A492D" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
-              <!-- Sleepy closed eyes -->
-              <path d="M78 35 Q81 32.5 84 35" stroke="#3D2618" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M89 35 Q92 32.5 95 35" stroke="#3D2618" stroke-width="1.5" stroke-linecap="round"/>
-              <!-- Nose & yawn -->
-              <path d="M85.5 37.8 L88.5 37.8 L87 39.6 Z" fill="#C97E79"/>
-              <ellipse class="kitten-yawn" cx="87" cy="42.4" rx="3.1" ry="2.8" fill="#8C4742"/>
-              <!-- Whiskers -->
-              <path d="M77 39 L67 37 M77 41 L66 41.5 M96 39 L106 37 M96 41 L107 41.5" stroke="#F4EAE0" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/>
-            </g>
-            <text x="108" y="20" fill="#C4B5E6" font-size="10" font-family="Inter, sans-serif" opacity="0.85">z</text>
-            <text x="115" y="13" fill="#C4B5E6" font-size="8" font-family="Inter, sans-serif" opacity="0.6">z</text>
-          </svg>
-          <div>
-            <p class="text-sm font-medium text-ink">Big morning stretch!</p>
-            <p class="text-xs text-muted mt-0.5">Glad you got some real rest today.</p>
-          </div>
-        `;
-      } else if (type === 'owl') {
-        wrap.innerHTML = `
-          <svg width="108" height="90" viewBox="0 0 120 102" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
-            <defs>
-              <linearGradient id="owlBack" x1="36" y1="18" x2="84" y2="82" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#8C735B"/>
-                <stop offset="55%" stop-color="#5E4C3E"/>
-                <stop offset="100%" stop-color="#3E3229"/>
-              </linearGradient>
-              <radialGradient id="owlBelly" cx="50%" cy="40%" r="60%">
-                <stop offset="0%" stop-color="#F2E9DD"/>
-                <stop offset="100%" stop-color="#C9B9A6"/>
-              </radialGradient>
-            </defs>
-            <!-- Body -->
-            <ellipse cx="60" cy="54" rx="22" ry="27" fill="url(#owlBack)"/>
-            <ellipse cx="60" cy="60" rx="14.5" ry="18" fill="url(#owlBelly)"/>
-            <!-- Breast feather speckles -->
-            <path d="M52 54 Q54 56 56 54 M60 56 Q62 58 64 56 M50 62 Q52 64 54 62 M58 64 Q60 66 62 64 M65 62 Q67 64 69 62 M54 70 Q56 72 58 70 M62 70 Q64 72 66 70" stroke="#6E5A49" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
-            <!-- Layered wings -->
-            <g class="owl-wing-left">
-              <path d="M40 42 C24 49 23 66 36 74 C43 68 44 54 42 42 Z" fill="#4E3F33"/>
-              <path d="M35 50 C29 55 29 64 35 69" stroke="#9E856B" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
-            </g>
-            <g class="owl-wing-right">
-              <path d="M80 42 C96 49 97 66 84 74 C77 68 76 54 78 42 Z" fill="#4E3F33"/>
-              <path d="M85 50 C91 55 91 64 85 69" stroke="#9E856B" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
-            </g>
-            <!-- Head & ear tufts -->
-            <path d="M45 31 L39 16 L54 27 Z" fill="#4E3F33"/>
-            <path d="M75 31 L81 16 L66 27 Z" fill="#4E3F33"/>
-            <!-- Facial disc -->
-            <ellipse cx="52" cy="39" rx="9" ry="8.5" fill="#EDE4D8"/>
-            <ellipse cx="68" cy="39" rx="9" ry="8.5" fill="#EDE4D8"/>
-            <ellipse cx="52" cy="39" rx="8.5" ry="8" stroke="#6E5A49" stroke-width="1.2" opacity="0.65"/>
-            <ellipse cx="68" cy="39" rx="8.5" ry="8" stroke="#6E5A49" stroke-width="1.2" opacity="0.65"/>
-            <!-- Amber eyes -->
-            <circle cx="52" cy="39" r="4.6" fill="#D99B38"/>
-            <circle cx="68" cy="39" r="4.6" fill="#D99B38"/>
-            <circle cx="52" cy="39" r="2.7" fill="#1B1917"/>
-            <circle cx="68" cy="39" r="2.7" fill="#1B1917"/>
-            <circle cx="53.5" cy="37.5" r="1" fill="#FFFFFF"/>
-            <circle cx="69.5" cy="37.5" r="1" fill="#FFFFFF"/>
-            <!-- Beak -->
-            <path d="M57 43.5 L63 43.5 L60 50.5 Z" fill="#4A423A"/>
-            <!-- Talons gripping book -->
-            <path d="M51 74 L50 78 M54 74 L54 79 M66 74 L66 79 M69 74 L70 78" stroke="#C9A27A" stroke-width="2" stroke-linecap="round"/>
-            <!-- Open book -->
-            <path d="M32 84 L60 88 L88 84 L88 71 L60 75 L32 71 Z" fill="#26382C" stroke="#9CCBA7" stroke-width="1.6"/>
-            <path d="M36 81 L60 85 L84 81 L84 71 L60 75 L36 71 Z" fill="#EDEBE6" opacity="0.92"/>
-            <rect class="owl-page" x="60" y="72" width="21" height="12" rx="1" fill="#F7F5F0"/>
-          </svg>
-          <div>
-            <p class="text-sm font-medium text-ink">Chapter complete!</p>
-            <p class="text-xs text-muted mt-0.5">One more page in the cozy corner.</p>
-          </div>
-        `;
-      } else if (type === 'koi') {
-        wrap.innerHTML = `
-          <svg width="110" height="62" viewBox="0 0 110 62" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
-            <ellipse cx="55" cy="31" rx="46" ry="20" fill="#1F3442" opacity="0.85"/>
-            <ellipse cx="55" cy="31" rx="34" ry="13" stroke="#8EB2C4" stroke-width="0.9" opacity="0.45"/>
-            <g class="koi-swim">
-              <path d="M28 31 C38 18 68 18 82 31 C68 44 38 44 28 31 Z" fill="#F2E9E1"/>
-              <path d="M44 23 C52 20 62 24 58 31 C54 36 44 33 44 23 Z" fill="#D97A54"/>
-              <circle cx="72" cy="27" r="1.7" fill="#1B1F24"/>
-              <circle cx="72" cy="35" r="1.7" fill="#1B1F24"/>
-              <path d="M28 31 L14 22 L19 31 L14 40 Z" fill="#E8B396" opacity="0.9"/>
-              <path d="M56 19 C50 11 40 12 40 19" fill="#E8B396" opacity="0.6"/>
-              <path d="M56 43 C50 51 40 50 40 43" fill="#E8B396" opacity="0.6"/>
-            </g>
-          </svg>
-          <div>
-            <p class="text-sm font-medium text-ink">Water goal reached!</p>
-            <p class="text-xs text-muted mt-0.5">A peaceful koi stopped by to say hello.</p>
-          </div>
-        `;
-      } else {
-        wrap.innerHTML = `
-          <svg width="104" height="72" viewBox="0 0 104 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
-            <ellipse cx="52" cy="60" rx="34" ry="5" fill="#0E0F12" opacity="0.5"/>
-            <g class="fox-tail">
-              <path d="M36 52 C14 54 10 38 22 30 C28 26 32 34 28 42 C26 46 32 50 40 50 Z" fill="#C96D3B"/>
-              <path d="M18 33 C20 29 25 28 27 32 C24 35 20 35 18 33 Z" fill="#F5EDE6"/>
-            </g>
-            <ellipse cx="52" cy="48" rx="18" ry="11" fill="#D47844"/>
-            <ellipse cx="64" cy="36" rx="11" ry="9.5" fill="#D47844"/>
-            <path d="M55 29 L52 16 L62 27 Z" fill="#B85D2F"/>
-            <path d="M67 27 L74 16 L74 30 Z" fill="#B85D2F"/>
-            <path d="M54 38 C59 42 69 42 74 38 C71 45 57 45 54 38 Z" fill="#F5EDE6"/>
-            <path d="M59 35 Q61 33 63 35 M67 35 Q69 33 71 35" stroke="#2B1C14" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="65" cy="39" r="2" fill="#2B1C14"/>
-          </svg>
-          <div>
-            <p class="text-sm font-medium text-ink">Every little win done!</p>
-            <p class="text-xs text-muted mt-0.5">You found the curled-up fox.</p>
-          </div>
-        `;
-      }
-
-      document.body.appendChild(wrap);
-      setTimeout(() => wrap.remove(), 4600);
-    }
-
     window.onload = function () {
+      document.addEventListener('click', (e) => {
+        const knocked = e.target.closest('.icon-knocked');
+        if (knocked) {
+          knocked.classList.remove('icon-knocked');
+          showToast('Fixed it right back up!');
+          e.stopPropagation();
+          return;
+        }
+        const stolen = e.target.closest('.icon-stolen');
+        if (stolen) {
+          stolen.classList.remove('icon-stolen');
+          Object.values(roamingEntities).forEach(ent => {
+            if (ent.stolenBtn === stolen) ent.stolenBtn = null;
+          });
+          showToast('Got it back!');
+          e.stopPropagation();
+        }
+      }, true);
       renderAll();
     };
   </script>
