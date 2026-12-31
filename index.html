@@ -77,6 +77,12 @@
       backdrop-filter: blur(5px);
     }
 
+    .rainy-reading-mode {
+      background: linear-gradient(180deg, #27221D 0%, #1F1B17 100%) !important;
+      border-color: rgba(217, 196, 163, 0.38) !important;
+      box-shadow: inset 0 0 40px rgba(10, 8, 6, 0.45);
+    }
+
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.8); opacity: 1; }
       100% { transform: translateY(-110px) scale(1.2); opacity: 0; }
@@ -923,13 +929,18 @@
 
   <!-- Book Log Modal -->
   <div id="bookLogModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'bookLogModal')">
-    <div class="soft-card max-w-lg w-full p-5 sm:p-6 bg-card max-h-[88vh] flex flex-col overflow-y-auto">
-      <div class="flex items-center justify-between mb-2 shrink-0">
+    <div id="bookLogCard" class="soft-card max-w-lg w-full p-5 sm:p-6 bg-card max-h-[88vh] flex flex-col overflow-y-auto transition-colors duration-300">
+      <div class="flex items-center justify-between gap-2 mb-2 shrink-0">
         <div>
           <h3 class="text-lg font-semibold text-ink">My Cozy Library</h3>
           <p class="text-xs text-muted mt-0.5">Tap any book on the shelf to update your chapter or notes.</p>
         </div>
-        <button onclick="closeModal('bookLogModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
+        <div class="flex items-center gap-1.5">
+          <button id="rainyReadingBtn" type="button" onclick="toggleRainyReadingMode()" class="px-2.5 py-1 rounded-full text-[11px] font-medium border border-borderSoft bg-cream text-muted hover:text-ink transition">
+            🌧️ Rainy Read
+          </button>
+          <button onclick="closeModal('bookLogModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
+        </div>
       </div>
 
       <div id="libraryShelves" class="my-3 overflow-y-auto pr-1 space-y-5 min-h-[120px] max-h-[42vh]"></div>
@@ -1005,7 +1016,7 @@
 
   <!-- Summary & Backup Modal -->
   <div id="summaryModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'summaryModal')">
-    <div class="soft-card max-w-md w-full p-6 bg-card">
+    <div class="soft-card max-w-md w-full p-6 bg-card max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-lg font-semibold text-ink">Summary & Backup</h3>
         <button onclick="closeModal('summaryModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
@@ -1019,7 +1030,14 @@
           <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
         </label>
       </div>
-      <div id="wrappedCard" class="p-3.5 rounded-2xl bg-cream border border-borderSoft text-xs space-y-1.5"></div>
+      <div id="wrappedCard" class="p-3.5 rounded-2xl bg-cream border border-borderSoft text-xs space-y-1.5 mb-3"></div>
+      <div class="p-3.5 rounded-2xl bg-cream border border-borderSoft">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-ink">Milestone Keepsake Stamps</span>
+          <span id="milestoneCountLabel" class="text-[11px] text-muted">0/5</span>
+        </div>
+        <div id="milestoneStampsGrid" class="flex flex-wrap gap-1.5"></div>
+      </div>
     </div>
   </div>
 
@@ -1159,6 +1177,7 @@
         companionNames: {},
         friendship: { kitten: 0, owl: 0, koi: 0, fox: 0, puppy: 0 },
         seasonTint: 'auto',
+        rainyReadingMode: false,
         visibleWidgets: {
           affirmation: true, weather: true, mood: true, energy: true, sleep: true,
           water: true, habits: true, reading: true, focus: true, notes: true, body: true, photo: true,
@@ -1185,6 +1204,7 @@
           ...parsed,
           treats: Number(parsed.treats) || 0,
           roamingEnabled: parsed.roamingEnabled !== false,
+          rainyReadingMode: Boolean(parsed.rainyReadingMode),
           days: parsed.days && typeof parsed.days === 'object' ? parsed.days : {},
           companions: { ...getDefaultState().companions, ...(parsed.companions || {}) },
           companionDays: { ...getDefaultState().companionDays, ...(parsed.companionDays || {}) },
@@ -1353,6 +1373,21 @@
       if (custom && custom.trim()) return custom.trim();
       const meta = COMPANION_META.find(c => c.id === id);
       return meta ? meta.name : id;
+    }
+
+    function getCompanionActivity(id, tough, tuckedIn) {
+      if (tuckedIn) return 'tucked under a warm blanket';
+      if (tough) return 'keeping a quiet watch by you';
+      const activities = {
+        kitten: ['napping in a sunbeam', 'kneading a soft cushion', 'watching dust motes'],
+        owl: ['arranging bookmarks', 'turning a cozy page', 'listening to the night'],
+        koi: ['tracing gentle ripples', 'floating near the lily pad', 'counting bubbles'],
+        fox: ['curling around a warm mug', 'tucking its tail in', 'gathering little wins'],
+        puppy: ['chasing soft shadows', 'waiting with a wagging tail', 'guarding your slippers'],
+      };
+      const list = activities[id] || ['resting nearby'];
+      const dayNum = parseDateKey(selectedDateKey).getDate();
+      return list[dayNum % list.length];
     }
 
     function setCompanionNickname(id, val) {
@@ -1702,10 +1737,6 @@
       step();
     }
 
-    const STORAGE_KEY_REF = STORAGE_KEY;
-    const BOOK_LOG_KEY_REF = BOOK_LOG_KEY;
-    const READING_PREFIX_REF = READING_PREFIX;
-    const DEFAULT_DATE_KEY_REF = DEFAULT_DATE_KEY;
     const COMPANION_META = [
       { id: 'kitten', name: 'Charcoal Kitten', variantName: 'Calico Kitten', unlockHint: 'Log "Rested" in Sleep & Rest Check', reaction: 'Purrr... *slow blink*' },
       { id: 'owl',    name: 'Book Owl',        variantName: 'Snowy Owl',     unlockHint: 'Log "1+ chapter" in Daily Reading',   reaction: 'Hoo! Turning a cozy page.' },
@@ -1900,6 +1931,7 @@
 
       const data = getDayData(selectedDateKey);
       const tough = isToughDay(data);
+      const tuckedIn = state.roamingEnabled === false;
       const hasFullSpoons = Number(data.energy) === 5;
       const weatherVisitor = getActiveWeatherVisitor();
       const unlocked = COMPANION_META.filter(c => Boolean(state.companions && state.companions[c.id]));
@@ -1934,10 +1966,12 @@
         const isUnlocked = Boolean(state.companions && state.companions[c.id]);
         const fp = getFriendshipInfo(c.id);
         const displayName = getCompanionDisplayName(c.id);
+        const activity = getCompanionActivity(c.id, tough, tuckedIn);
         return `
-          <div class="flex flex-col items-center p-3 rounded-2xl border ${tough ? 'bg-lavender/35 border-lavenderDark/25' : 'bg-cream border-borderSoft'} min-w-[126px] flex-1 sm:flex-none transition">
+          <div class="flex flex-col items-center p-3 rounded-2xl border ${tough ? 'bg-lavender/35 border-lavenderDark/25' : 'bg-cream border-borderSoft'} min-w-[132px] flex-1 sm:flex-none transition">
             <button type="button" onclick="petCompanion('${c.id}', this)" class="active:scale-95 transition cursor-pointer">${getCompanionSvg(c.id, 78)}</button>
             <span class="text-xs font-medium text-ink mt-1">${escapeHtml(displayName)}</span>
+            <span class="text-[10px] italic text-muted/90 text-center leading-tight mt-0.5">${escapeHtml(activity)}</span>
             ${isUnlocked ? `
               <div class="w-full mt-1.5 px-1">
                 <div class="flex items-center justify-between text-[10px] text-muted mb-0.5"><span>Lv.${fp.level}</span><span>${fp.pct}%</span></div>
@@ -1951,9 +1985,10 @@
 
       if (hasFullSpoons) {
         cardsHtml.push(`
-          <div class="flex flex-col items-center p-3 rounded-2xl border border-[#A9DCC4]/45 bg-[#1B2B26]/60 min-w-[126px]">
+          <div class="flex flex-col items-center p-3 rounded-2xl border border-[#A9DCC4]/45 bg-[#1B2B26]/60 min-w-[132px]">
             ${getRareVisitorSvg('moth', 78)}
             <span class="text-xs font-medium text-ink mt-1">Luna Moth</span>
+            <span class="text-[10px] italic text-muted/90 mt-0.5">drifting in starlight</span>
             <span class="text-[10px] text-[#A9DCC4] mt-1">⏳ ${timeLeftText}</span>
           </div>
         `);
@@ -1961,9 +1996,10 @@
 
       if (weatherVisitor) {
         cardsHtml.push(`
-          <div class="flex flex-col items-center p-3 rounded-2xl border min-w-[126px]" style="border-color:${weatherVisitor.accent}66;background:${weatherVisitor.accent}1A;">
+          <div class="flex flex-col items-center p-3 rounded-2xl border min-w-[132px]" style="border-color:${weatherVisitor.accent}66;background:${weatherVisitor.accent}1A;">
             ${getWeatherVisitorSvg(weatherVisitor.id, 78)}
             <span class="text-xs font-medium text-ink mt-1">${escapeHtml(weatherVisitor.name)}</span>
+            <span class="text-[10px] italic text-muted/90 mt-0.5">sharing a soft note</span>
             <span class="text-[10px] mt-1" style="color:${weatherVisitor.accent};">⏳ ${timeLeftText}</span>
           </div>
         `);
@@ -2152,7 +2188,26 @@
       renderBookLog();
     }
 
+    function toggleRainyReadingMode() {
+      state.rainyReadingMode = !state.rainyReadingMode;
+      saveState();
+      applyRainyReadingMode();
+    }
+
+    function applyRainyReadingMode() {
+      const active = Boolean(state.rainyReadingMode);
+      const card = document.getElementById('bookLogCard');
+      const btn = document.getElementById('rainyReadingBtn');
+      if (card) card.classList.toggle('rainy-reading-mode', active);
+      if (btn) {
+        btn.className = `px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${
+          active ? 'bg-[#3F362B] border-[#D9C4A3]/60 text-[#E8DCB3]' : 'border-borderSoft bg-cream text-muted hover:text-ink'
+        }`;
+      }
+    }
+
     function renderBookLog() {
+      applyRainyReadingMode();
       const shelvesEl = document.getElementById('libraryShelves');
       const panelEl = document.getElementById('selectedBookPanel');
       if (!shelvesEl || !panelEl) return;
@@ -2328,6 +2383,31 @@
         `Reading: ${r.state || '—'}${r.note ? ` (${r.note})` : ''}`,
       ].join('\n');
       renderWrappedCard();
+      renderMilestoneStamps();
+    }
+
+    function renderMilestoneStamps() {
+      const grid = document.getElementById('milestoneStampsGrid');
+      const label = document.getElementById('milestoneCountLabel');
+      if (!grid || !label) return;
+      const hasFullSpoonDay = Object.values(state.days || {}).some(d => d && Number(d.energy) === 5);
+      const finishedCount = bookLog.filter(b => b.status === 'finished').length;
+      const homeCount = COMPANION_META.filter(c => state.companions && state.companions[c.id]).length;
+      const stamps = [
+        { label: 'First 5-Spoon Day', icon: '🥄', earned: hasFullSpoonDay },
+        { label: 'Book Shelved', icon: '📖', earned: bookLog.length >= 1 },
+        { label: '3 Books Finished', icon: '🏅', earned: finishedCount >= 3 },
+        { label: 'First Friend Home', icon: '🏡', earned: homeCount >= 1 },
+        { label: 'All 5 Friends Home', icon: '🐾', earned: homeCount >= 5 },
+      ];
+      const earnedTotal = stamps.filter(s => s.earned).length;
+      label.textContent = `${earnedTotal}/${stamps.length}`;
+      grid.innerHTML = stamps.map(s => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[10px] font-medium ${s.earned ? 'bg-sage/55 border-sageDark/50 text-sageDark' : 'bg-sand/50 border-borderSoft text-muted/70'}">
+          <span>${s.icon}</span>
+          <span>${escapeHtml(s.label)}</span>
+        </span>
+      `).join('');
     }
 
     function renderWrappedCard() {
