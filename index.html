@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SoftDays" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#16171C" />
+  <title>SoftDays — Gentle Daily & Weekly Planner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#1A1B20',
+            card: '#23252C',
+            ink: '#EDEBE6',
+            muted: '#9A968E',
+            borderSoft: '#32353F',
+            sage: '#26382C',
+            sageDark: '#9CCBA7',
+            lavender: '#2F2A3E',
+            lavenderDark: '#C4B5E6',
+            peach: '#3E2A22',
+            peachDark: '#E8B396',
+            slateSoft: '#27313B',
+            slateDark: '#A8C0D6',
+            sand: '#2B2D36',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #16171C;
+      color: #EDEBE6;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    @keyframes gentlePulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .pulse-win {
+      animation: gentlePulse 0.4s ease-out;
+    }
+
+    .water-fill {
+      transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .soft-card {
+      background: #23252C;
+      border: 1px solid #32353F;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 28px -10px rgba(0, 0, 0, 0.45);
+      min-width: 0;
+    }
+
+    .modal-backdrop {
+      background: rgba(10, 11, 14, 0.65);
+      backdrop-filter: blur(5px);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-sage flex items-center justify-center text-sageDark shadow-sm shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">SoftDays</h1>
+        </div>
+        <p id="greetingSubtitle" class="text-sm text-muted mt-1.5">
+          Any check-in counts. No wrong way to use this space.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="lowEnergyBtn" onclick="toggleLowEnergyMode()" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-card text-ink hover:bg-sand transition flex items-center gap-2 shadow-sm">
+          <span id="lowEnergyDot" class="w-2.5 h-2.5 rounded-full bg-lavenderDark/50 transition"></span>
+          <span id="lowEnergyLabel">Low Energy Mode</span>
+        </button>
+
+        <button onclick="openModal('bookLogModal')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-card text-ink hover:bg-sand transition flex items-center gap-1.5 shadow-sm">
+          <span>📖</span>
+          <span>Book Log</span>
+        </button>
+
+        <button onclick="openModal('breathingModal')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-card text-ink hover:bg-sand transition flex items-center gap-1.5 shadow-sm">
+          <span>🫧</span>
+          <span>Breathe</span>
+        </button>
+
+        <button onclick="openModal('customizeModal')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-card text-ink hover:bg-sand transition flex items-center gap-1.5 shadow-sm">
+          <span>Customize View</span>
+        </button>
+
+        <button onclick="openModal('summaryModal')" title="Summary & Backup" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-card text-ink hover:bg-sand transition shadow-sm">
+          Backup
+        </button>
+      </div>
+    </header>
+
+    <!-- Low Energy Banner -->
+    <div id="lowEnergyBanner" class="hidden mb-5 px-4 py-3 rounded-2xl bg-lavender/65 border border-lavenderDark/15 text-lavenderDark text-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span>🫧</span>
+        <span><strong>Low Energy Mode is on.</strong> Weather, mood, reading check, and one tiny win are front and center.</span>
+      </div>
+      <button onclick="toggleLowEnergyMode()" class="text-xs underline underline-offset-2 hover:opacity-75">Show all</button>
+    </div>
+
+    <!-- Week Strip & Weather Mosaic -->
+    <section class="soft-card p-4 sm:p-5 mb-6">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <button onclick="shiftWeek(-1)" class="p-1.5 rounded-full hover:bg-sand text-muted transition" aria-label="Previous week">‹</button>
+          <span id="weekRangeLabel" class="text-xs sm:text-sm font-medium text-ink">This Week</span>
+          <button onclick="shiftWeek(1)" class="p-1.5 rounded-full hover:bg-sand text-muted transition" aria-label="Next week">›</button>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] text-muted hidden sm:flex">
+          <span class="inline-flex items-center gap-1">📖 Reading</span>
+        </div>
+        <button onclick="jumpToDefaultDate()" class="text-xs font-medium text-sageDark bg-sage/65 hover:bg-sage px-3 py-1 rounded-full transition">
+          Dec 31
+        </button>
+      </div>
+
+      <div id="weekStrip" class="grid grid-cols-7 gap-1.5 sm:gap-2.5"></div>
+
+      <div class="mt-4 pt-3 border-t border-borderSoft/70">
+        <div class="flex items-center justify-between text-[11px] text-muted mb-1.5">
+          <span>Weekly weather mosaic</span>
+          <span>Skipped a day? Totally okay</span>
+        </div>
+        <div id="weeklyWeatherBar" class="grid grid-cols-7 gap-1.5 sm:gap-2.5 h-2.5 rounded-full overflow-hidden"></div>
+      </div>
+    </section>
+
+    <!-- Active Day Header + Read-Only Calendar Banner -->
+    <div class="soft-card overflow-hidden mb-6">
+      <div id="dayWeatherAccentStrip" class="h-2 w-full bg-sand transition-colors duration-300"></div>
+      <div class="px-5 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <p id="selectedDayLabel" class="text-xs uppercase tracking-wider text-muted font-medium">Thursday</p>
+          <h2 id="selectedDateLabel" class="text-xl sm:text-2xl font-semibold text-ink">December 31, 2026</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+        <span id="weatherBadgePill" class="hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"></span>
+        <button onclick="openModal('clearDayModal')" class="text-xs text-muted hover:text-ink px-2.5 py-1.5 rounded-full hover:bg-sand transition">
+          Clear today
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Widget Grid -->
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+
+      <!-- 0. Daily Affirmation / Intention -->
+      <section id="widget-affirmation" class="soft-card p-5 sm:p-6 md:col-span-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base font-semibold text-ink">Daily Affirmation & Intention</h3>
+            <p class="text-xs text-muted mt-0.5">A gentle reminder you can shuffle or rewrite</p>
+          </div>
+          <button onclick="shuffleAffirmation()" class="text-xs font-medium text-lavenderDark bg-lavender/70 hover:bg-lavender px-3 py-1.5 rounded-full transition">
+            Shuffle reminder
+          </button>
+        </div>
+        <input id="affirmationInput" type="text" placeholder="Write a gentle intention for today..."
+          oninput="updateAffirmation(this.value)"
+          class="w-full px-4 py-3 rounded-2xl bg-cream border border-borderSoft text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-lavender transition" />
+      </section>
+
+      <!-- 1. Weather -->
+      <section id="widget-weather" class="soft-card p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-semibold text-ink">Weather & Feel</h3>
+            <p class="text-xs text-muted mt-0.5">Color-code today's sky</p>
+          </div>
+          <span id="weatherEmojiPreview" class="text-2xl">☁️</span>
+        </div>
+        <div id="weatherOptions" class="grid grid-cols-4 gap-2 mb-4"></div>
+        <input id="weatherTempInput" type="text" placeholder="Temp or feel (e.g., Crisp, 52°)"
+          oninput="updateWeatherNote(this.value)"
+          class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderSoft text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-sage transition" />
+      </section>
+
+      <!-- 2. Mood -->
+      <section id="widget-mood" class="soft-card p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-semibold text-ink">Mood Check-In</h3>
+            <p class="text-xs text-muted mt-0.5">Tap one or several feelings</p>
+          </div>
+          <span id="moodCountBadge" class="text-[11px] text-muted bg-cream px-2.5 py-1 rounded-full">0 selected</span>
+        </div>
+        <div id="moodOptions" class="grid grid-cols-2 gap-2.5"></div>
+      </section>
+
+      <!-- 2b. Daily Spoons Check -->
+      <section id="widget-energy" class="soft-card p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-semibold text-ink">Daily Spoons</h3>
+            <p class="text-xs text-muted mt-0.5">How many spoons do you have today?</p>
+          </div>
+          <span id="energyLabelBadge" class="text-[11px] text-muted bg-cream px-2.5 py-1 rounded-full">Not set</span>
+        </div>
+        <div id="energyOptions" class="grid grid-cols-5 gap-2"></div>
+        <div class="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-borderSoft/70">
+          <p id="energyHint" class="text-xs text-muted">Low-spoon days deserve extra gentleness.</p>
+          <span id="spoonsYearTotal" class="text-[11px] text-sageDark bg-sage/55 px-2.5 py-1 rounded-full shrink-0">0 spoons this year</span>
+        </div>
+      </section>
+
+      <!-- 2c. Sleep & Rest Check -->
+      <section id="widget-sleep" class="soft-card p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-semibold text-ink">Sleep & Rest Check</h3>
+            <p class="text-xs text-muted mt-0.5">No judgment — just noticing how rested you feel</p>
+          </div>
+          <span id="sleepEmojiPreview" class="text-xl">🌙</span>
+        </div>
+        <div id="sleepOptions" class="grid grid-cols-3 gap-2 mb-3"></div>
+        <button id="napToggleBtn" onclick="toggleNap()"
+          class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm transition">
+          <span id="napCheckIcon">○</span>
+          <span>Took a nap or rest break</span>
+        </button>
+      </section>
+
+      <!-- 3. Water -->
+      <section id="widget-water" class="soft-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base font-semibold text-ink">Gentle Hydration</h3>
+            <p class="text-xs text-muted mt-0.5">Hydration is a bonus, not a test</p>
+          </div>
+          <select id="waterGoalSelect" onchange="changeWaterGoal(this.value)" aria-label="Water goal"
+            class="px-2.5 py-1 rounded-full bg-cream border border-borderSoft text-xs text-ink focus:outline-none focus:ring-2 focus:ring-slateSoft">
+            <option value="4">4 cups</option>
+            <option value="6">6 cups</option>
+            <option value="8">8 cups</option>
+            <option value="10">10 cups</option>
+          </select>
+        </div>
+        <div id="waterCupsGrid" class="flex flex-wrap gap-2 my-3"></div>
+        <div class="flex items-center justify-between text-xs text-muted mt-2">
+          <span id="waterStatusText">0 of 8 cups logged</span>
+          <button onclick="resetWaterToday()" class="hover:text-ink underline underline-offset-2 transition">Reset today</button>
+        </div>
+      </section>
+
+      <!-- 4. Little Wins -->
+      <section id="widget-habits" class="soft-card p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-base font-semibold text-ink">Little Wins</h3>
+            <p class="text-xs text-muted mt-0.5">Small steps count</p>
+          </div>
+          <button onclick="openModal('habitsModal')" class="text-xs font-medium text-sageDark bg-sage/65 hover:bg-sage px-3 py-1.5 rounded-full transition">
+            Edit list
+          </button>
+        </div>
+        <div id="habitsList" class="space-y-2 mt-3"></div>
+      </section>
+
+      <!-- 5. Daily Reading Check (also visible in Low Energy Mode) -->
+      <section id="widget-reading" class="soft-card p-5 sm:p-6 md:col-span-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base font-semibold text-ink">Daily Reading Check</h3>
+            <p class="text-xs text-muted mt-0.5">Goal: 1+ chapter — any amount of reading counts</p>
+          </div>
+          <button onclick="openModal('bookLogModal')" class="text-xs font-medium text-lavenderDark bg-lavender/70 hover:bg-lavender px-3 py-1.5 rounded-full transition">
+            Open Book Log
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+          <button type="button" data-read-state="chapter" onclick="setReadingState('chapter')"
+            class="reading-pill px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm font-medium transition text-left">
+            📖 1+ chapter
+          </button>
+          <button type="button" data-read-state="pages" onclick="setReadingState('pages')"
+            class="reading-pill px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm font-medium transition text-left">
+            🎧 Few pages / audio
+          </button>
+          <button type="button" data-read-state="rest" onclick="setReadingState('rest')"
+            class="reading-pill px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm font-medium transition text-left">
+            ☁️ Rest day
+          </button>
+        </div>
+
+        <input id="readingNoteInput" type="text" placeholder="Book or chapter (optional, e.g., Ch. 4)..."
+          oninput="updateReadingNote(this.value)"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-borderSoft text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-lavender transition" />
+      </section>
+
+      <!-- 6. Gentle Priorities -->
+      <section id="widget-focus" class="soft-card p-5 sm:p-6 md:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 id="focusTitle" class="text-base font-semibold text-ink">1–3 Gentle Priorities</h3>
+            <p id="focusSubtitle" class="text-xs text-muted mt-0.5">Pick just a few things — leave the rest for another day</p>
+          </div>
+          <span class="text-xs text-sageDark bg-sage/55 px-3 py-1 rounded-full hidden sm:inline-block">No strikethrough guilt</span>
+        </div>
+        <div id="focusSlots" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+      </section>
+
+      <!-- 7. Quick Note / Brain Dump -->
+      <section id="widget-notes" class="soft-card p-5 sm:p-6 md:col-span-2">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-base font-semibold text-ink">Quick Note & Brain Dump</h3>
+            <p class="text-xs text-muted mt-0.5">Auto-saving space for stray thoughts</p>
+          </div>
+          <span id="noteSavedIndicator" class="text-[11px] text-muted opacity-0 transition-opacity duration-300">Saved gently ✓</span>
+        </div>
+        <textarea id="dailyNoteInput" rows="3" placeholder="Anything you'd like to set down here..."
+          oninput="updateDailyNote(this.value)"
+          class="w-full p-4 rounded-2xl bg-cream border border-borderSoft text-sm text-ink leading-relaxed placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-peach transition resize-y"></textarea>
+      </section>
+
+      <!-- 7b. Body Check / Symptom Note -->
+      <section id="widget-body" class="soft-card p-5 sm:p-6 md:col-span-2">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-base font-semibold text-ink">Body Check & Symptom Note</h3>
+            <p class="text-xs text-muted mt-0.5">Optional space to notice tension, pain, or how your body feels</p>
+          </div>
+          <span class="text-[11px] text-muted bg-cream px-2.5 py-1 rounded-full">Gentle log</span>
+        </div>
+        <div id="bodyTags" class="flex flex-wrap gap-2 mb-3"></div>
+        <textarea id="bodyNoteInput" rows="2" placeholder="Headache, tight shoulders, pain level, or what helped..."
+          oninput="updateBodyNote(this.value)"
+          class="w-full p-3.5 rounded-2xl bg-cream border border-borderSoft text-sm text-ink leading-relaxed placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-slateSoft transition resize-y"></textarea>
+      </section>
+
+      <!-- 8. Daily Image / Moment -->
+      <section id="widget-photo" class="soft-card p-5 sm:p-6 md:col-span-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base font-semibold text-ink">Daily Image</h3>
+            <p class="text-xs text-muted mt-0.5">Save a photo, cozy moment, or inspiration for today</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-medium text-slateDark bg-slateSoft hover:opacity-90 px-3 py-1.5 rounded-full transition cursor-pointer">
+              Upload photo
+              <input id="dailyPhotoFile" type="file" accept="image/*" onchange="handleDailyPhotoUpload(event)" class="hidden" />
+            </label>
+            <button id="removePhotoBtn" onclick="removeDailyPhoto()" class="hidden text-xs text-peachDark bg-peach hover:opacity-90 px-3 py-1.5 rounded-full transition">
+              Remove
+            </button>
+          </div>
+        </div>
+
+        <input id="dailyPhotoUrl" type="url" placeholder="Or paste an image URL..."
+          oninput="updateDailyPhotoUrl(this.value)"
+          class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderSoft text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-slateSoft transition mb-3" />
+
+        <div id="dailyPhotoPreviewWrap" class="hidden rounded-2xl overflow-hidden border border-borderSoft bg-cream">
+          <img id="dailyPhotoPreview" src="" alt="Daily moment" class="w-full max-h-80 object-cover block" />
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="mt-10 text-center text-xs text-muted/80 space-y-1">
+      <p>Saved privately in your browser's local storage. Come back whenever you're ready.</p>
+    </footer>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Breathing Helper Modal -->
+  <div id="breathingModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'breathingModal')">
+    <div class="soft-card max-w-sm w-full p-6 bg-card text-center">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-semibold text-ink">Gentle Breathing</h3>
+        <button onclick="closeModal('breathingModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
+      </div>
+      <p class="text-xs text-muted mb-6">4-7-8 breathing — follow the circle at your own pace.</p>
+
+      <div class="flex items-center justify-center h-44 mb-4">
+        <div id="breathCircle" class="w-24 h-24 rounded-full bg-lavender/80 border border-lavenderDark/40 flex items-center justify-center text-sm font-medium text-lavenderDark transition-transform ease-in-out" style="transition-duration: 4s;">
+          <span id="breathPhaseText">Ready</span>
+        </div>
+      </div>
+
+      <p id="breathSubText" class="text-xs text-muted h-5 mb-5">Tap Start when you'd like a quiet minute.</p>
+
+      <div class="flex gap-2.5">
+        <button id="breathStartBtn" onclick="toggleBreathing()" class="flex-1 py-2.5 rounded-full bg-sage text-sageDark text-sm font-medium hover:opacity-90 transition">Start</button>
+        <button onclick="closeModal('breathingModal')" class="flex-1 py-2.5 rounded-full bg-sand text-ink text-sm font-medium hover:bg-borderSoft transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book Log Modal -->
+  <div id="bookLogModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'bookLogModal')">
+    <div class="soft-card max-w-md w-full p-6 bg-card max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-semibold text-ink">Chapter & Book Log</h3>
+        <button onclick="closeModal('bookLogModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
+      </div>
+      <p class="text-xs text-muted mb-4">Track books you're rotating through. Saved under <code>softdays_book_log_v1</code>.</p>
+
+      <div class="space-y-2 mb-4">
+        <input id="newBookTitle" type="text" placeholder="Book title"
+          class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderSoft text-sm focus:outline-none focus:ring-2 focus:ring-lavender" />
+        <div class="flex gap-2">
+          <input id="newBookChapter" type="text" placeholder="Current chapter / note (optional)"
+            onkeydown="if(event.key==='Enter') addBook()"
+            class="flex-1 px-3.5 py-2 rounded-xl bg-cream border border-borderSoft text-sm focus:outline-none focus:ring-2 focus:ring-lavender" />
+          <button onclick="addBook()" class="px-4 py-2 rounded-xl bg-lavender text-lavenderDark text-sm font-medium hover:opacity-90 transition">Add</button>
+        </div>
+      </div>
+
+      <div id="bookLogList" class="space-y-2.5 overflow-y-auto pr-1 flex-1"></div>
+
+      <button onclick="closeModal('bookLogModal')" class="mt-5 w-full py-2.5 rounded-full bg-sand text-ink font-medium text-sm hover:bg-borderSoft transition">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- Customize View Modal -->
+  <div id="customizeModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'customizeModal')">
+    <div class="soft-card max-w-sm w-full p-6 bg-card">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-semibold text-ink">Customize View</h3>
+        <button onclick="closeModal('customizeModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
+      </div>
+      <div id="widgetToggles" class="space-y-2.5"></div>
+      <button onclick="closeModal('customizeModal')" class="mt-5 w-full py-2.5 rounded-full bg-sage text-sageDark font-medium text-sm hover:opacity-90 transition">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- Edit Habits Modal -->
+  <div id="habitsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'habitsModal')">
+    <div class="soft-card max-w-md w-full p-6 bg-card max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-semibold text-ink">Edit Little Wins</h3>
+        <button onclick="closeModal('habitsModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
+      </div>
+      <div class="flex gap-2 mb-4">
+        <input id="newHabitInput" type="text" placeholder="e.g., Drank warm tea"
+          onkeydown="if(event.key==='Enter') addHabit()"
+          class="flex-1 px-3.5 py-2 rounded-xl bg-cream border border-borderSoft text-sm focus:outline-none focus:ring-2 focus:ring-sage" />
+        <button onclick="addHabit()" class="px-4 py-2 rounded-xl bg-sage text-sageDark text-sm font-medium hover:opacity-90 transition">Add</button>
+      </div>
+      <div id="habitsEditorList" class="space-y-2 overflow-y-auto pr-1 flex-1"></div>
+      <button onclick="closeModal('habitsModal')" class="mt-5 w-full py-2.5 rounded-full bg-sand text-ink font-medium text-sm hover:bg-borderSoft transition">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Clear Day Modal -->
+  <div id="clearDayModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'clearDayModal')">
+    <div class="soft-card max-w-sm w-full p-6 bg-card text-center">
+      <div class="text-3xl mb-2">🌿</div>
+      <h3 class="text-lg font-semibold text-ink">Fresh start for this day?</h3>
+      <p class="text-xs text-muted mt-1.5 mb-5">Clears weather, mood, water, habits, reading check, and notes for this date only.</p>
+      <div class="flex gap-2.5">
+        <button onclick="closeModal('clearDayModal')" class="flex-1 py-2.5 rounded-full bg-sand text-ink text-sm font-medium hover:bg-borderSoft transition">Keep it</button>
+        <button onclick="confirmClearDay()" class="flex-1 py-2.5 rounded-full bg-peach text-peachDark text-sm font-medium hover:opacity-90 transition">Clear day</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary & Backup Modal -->
+  <div id="summaryModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'summaryModal')">
+    <div class="soft-card max-w-md w-full p-6 bg-card">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-semibold text-ink">Summary & Backup</h3>
+        <button onclick="closeModal('summaryModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
+      </div>
+      <textarea id="exportPreview" readonly rows="7" class="w-full p-3 rounded-2xl bg-cream border border-borderSoft text-xs text-ink font-mono leading-relaxed focus:outline-none mb-3"></textarea>
+      <div class="flex flex-wrap gap-2 mb-3">
+        <button onclick="copySummary()" class="flex-1 py-2 rounded-full bg-sage text-sageDark text-xs sm:text-sm font-medium hover:opacity-90 transition">Copy day</button>
+        <button onclick="exportBackupJson()" class="flex-1 py-2 rounded-full bg-slateSoft text-slateDark text-xs sm:text-sm font-medium hover:opacity-90 transition">Export JSON</button>
+        <label class="flex-1 py-2 rounded-full bg-lavender text-lavenderDark text-xs sm:text-sm font-medium hover:opacity-90 transition text-center cursor-pointer">
+          Import JSON
+          <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-ink text-cream text-xs px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    Saved gently
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'softdays_planner_v1';
+    const BOOK_LOG_KEY = 'softdays_book_log_v1';
+    const READING_PREFIX = 'softdays_reading_';
+    const DEFAULT_DATE_KEY = '2026-12-31';
+
+    const WEATHER_OPTIONS = [
+      { id: 'sunny',  label: 'Sunny',  emoji: '☀️', bg: '#3B341E', accent: '#C9A84C', text: '#F5DF98' },
+      { id: 'partly', label: 'Partly', emoji: '⛅', bg: '#333124', accent: '#B5A678', text: '#E8DCB3' },
+      { id: 'cloudy', label: 'Cloudy', emoji: '☁️', bg: '#2C3138', accent: '#8A98A8', text: '#D0D8E0' },
+      { id: 'rainy',  label: 'Rainy',  emoji: '🌧️', bg: '#23313D', accent: '#6E94B5', text: '#BCD4E8' },
+      { id: 'stormy', label: 'Stormy', emoji: '⛈️', bg: '#2C293D', accent: '#847CA8', text: '#CFC8EB' },
+      { id: 'snowy',  label: 'Snowy',  emoji: '❄️', bg: '#25333B', accent: '#8EB2C4', text: '#D3E7F0' },
+      { id: 'windy',  label: 'Windy',  emoji: '🌬️', bg: '#22332D', accent: '#76A696', text: '#BCE0D3' },
+    ];
+
+    const MOOD_OPTIONS = [
+      { id: 'great',       label: 'Great',       emoji: '✨', bg: '#26382C', text: '#BCE0C5', dot: '#7AB089' },
+      { id: 'good',        label: 'Good',        emoji: '🌿', bg: '#29362C', text: '#C5DEC9', dot: '#8AB891' },
+      { id: 'okay',        label: 'Okay',        emoji: '🌤️', bg: '#383326', text: '#E8D8B3', dot: '#C2B084' },
+      { id: 'tired',       label: 'Tired',       emoji: '🫧', bg: '#2F2A3E', text: '#D2C6ED', dot: '#9888BF' },
+      { id: 'overwhelmed', label: 'Overwhelmed', emoji: '🌊', bg: '#27313B', text: '#BDD1E3', dot: '#7E9BB5' },
+      { id: 'down',        label: 'Down',        emoji: '🌧️', bg: '#3E2A22', text: '#EDBFA6', dot: '#BD866B' },
+    ];
+
+    const WIDGET_META = [
+      { id: 'affirmation', label: 'Daily Affirmation & Intention' },
+      { id: 'weather', label: 'Weather & Feel' },
+      { id: 'mood',    label: 'Mood Check-In' },
+      { id: 'energy',  label: 'Daily Spoons' },
+      { id: 'sleep',   label: 'Sleep & Rest Check' },
+      { id: 'water',   label: 'Gentle Hydration' },
+      { id: 'habits',  label: 'Little Wins (Habits)' },
+      { id: 'reading', label: 'Daily Reading Check' },
+      { id: 'focus',   label: '1–3 Gentle Priorities' },
+      { id: 'notes',   label: 'Quick Note & Brain Dump' },
+      { id: 'body',    label: 'Body Check & Symptom Note' },
+      { id: 'photo',   label: 'Daily Image' },
+    ];
+
+    const AFFIRMATIONS = [
+      'Rest is productive.',
+      'I am allowed to take today slowly.',
+      'Doing the bare minimum is enough.',
+      'I do not have to earn my rest.',
+      'Small steps still count as moving forward.',
+      'It is okay to pause and breathe.',
+    ];
+
+    const ENERGY_LEVELS = [
+      { level: 1, label: '1 spoon · Very low', hint: 'Survival mode is valid. Keep things super gentle.' },
+      { level: 2, label: '2 spoons · Low', hint: 'Pick one tiny anchor and let the rest wait.' },
+      { level: 3, label: '3 spoons · Steady', hint: 'Pace yourself and take breaks before you crash.' },
+      { level: 4, label: '4 spoons · Good', hint: 'A nice flow today — still leave room to breathe.' },
+      { level: 5, label: '5 spoons · Full', hint: 'Enjoy the spoons without overcommitting.' },
+    ];
+
+    const SLEEP_OPTIONS = [
+      { id: 'rested', label: 'Rested', emoji: '✨', bg: '#26382C', text: '#BCE0C5', border: '#7AB089' },
+      { id: 'soso',   label: 'So-so',  emoji: '🌤️', bg: '#383326', text: '#E8D8B3', border: '#C2B084' },
+      { id: 'rough',  label: 'Rough',  emoji: '🌧️', bg: '#3E2A22', text: '#EDBFA6', border: '#BD866B' },
+    ];
+
+    const BODY_TAGS = ['Headache', 'Tight shoulders', 'Fatigue', 'Pain flare', 'Stomach off', 'Calm body'];
+
+    const DEFAULT_HABITS = [
+      { id: 'h1', label: 'Took meds / vitamins', hidden: false },
+      { id: 'h2', label: 'Stepped outside for 2 minutes', hidden: false },
+      { id: 'h3', label: 'Unclenched jaw & shoulders', hidden: false },
+      { id: 'h4', label: 'Rested without guilt', hidden: false },
+    ];
+
+    function createEmptyDay() {
+      return {
+        affirmation: '',
+        weather: null,
+        weatherNote: '',
+        moods: [],
+        energy: 0,
+        sleep: null,
+        nap: false,
+        water: 0,
+        habitsDone: [],
+        focus: [
+          { text: '', done: false },
+          { text: '', done: false },
+          { text: '', done: false },
+        ],
+        note: '',
+        bodyTags: [],
+        bodyNote: '',
+        photo: '',
+      };
+    }
+
+    let state = loadState();
+    let bookLog = loadBookLog();
+    let selectedDateKey = DEFAULT_DATE_KEY;
+    let currentWeekStart = getMondayOfWeek(parseDateKey(selectedDateKey));
+
+    function getDefaultState() {
+      return {
+        days: {},
+        habits: DEFAULT_HABITS,
+        waterGoal: 8,
+        visibleWidgets: {
+          affirmation: true, weather: true, mood: true, energy: true, sleep: true,
+          water: true, habits: true, reading: true, focus: true, notes: true, body: true, photo: true,
+        },
+        lowEnergyMode: false,
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultState(),
+          ...parsed,
+          days: parsed.days && typeof parsed.days === 'object' ? parsed.days : {},
+          visibleWidgets: { ...getDefaultState().visibleWidgets, ...(parsed.visibleWidgets || {}) },
+          habits: Array.isArray(parsed.habits) && parsed.habits.length ? parsed.habits : DEFAULT_HABITS,
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadBookLog() {
+      try {
+        const raw = localStorage.getItem(BOOK_LOG_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveBookLog() {
+      try { localStorage.setItem(BOOK_LOG_KEY, JSON.stringify(bookLog)); } catch (e) {}
+    }
+
+    function getReading(dateKey) {
+      try {
+        const raw = localStorage.getItem(READING_PREFIX + dateKey);
+        return raw ? JSON.parse(raw) : { state: null, note: '' };
+      } catch (e) {
+        return { state: null, note: '' };
+      }
+    }
+
+    function setReading(dateKey, data) {
+      try { localStorage.setItem(READING_PREFIX + dateKey, JSON.stringify(data)); } catch (e) {}
+    }
+
+    function getDayData(dateKey) {
+      if (!state.days[dateKey]) state.days[dateKey] = createEmptyDay();
+      return state.days[dateKey];
+    }
+
+    function formatDateKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getMondayOfWeek(d) {
+      const date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const day = date.getDay();
+      date.setDate(date.getDate() + (day === 0 ? -6 : 1 - day));
+      return date;
+    }
+
+    function shiftWeek(dir) {
+      currentWeekStart.setDate(currentWeekStart.getDate() + dir * 7);
+      renderWeekStrip();
+    }
+
+    function jumpToDefaultDate() {
+      selectedDateKey = DEFAULT_DATE_KEY;
+      currentWeekStart = getMondayOfWeek(parseDateKey(DEFAULT_DATE_KEY));
+      renderAll();
+    }
+
+    function selectDay(key) {
+      selectedDateKey = key;
+      renderAll();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2000);
+    }
+
+    function renderAll() {
+      renderWeekStrip();
+      renderDayHeader();
+      renderAffirmation();
+      renderWeather();
+      renderMoods();
+      renderEnergy();
+      renderSleep();
+      renderWater();
+      renderHabits();
+      renderReading();
+      renderFocus();
+      renderNotes();
+      renderBodyCheck();
+      renderDailyPhoto();
+      applyVisibilityAndEnergyMode();
+    }
+
+    function renderWeekStrip() {
+      const strip = document.getElementById('weekStrip');
+      const bar = document.getElementById('weeklyWeatherBar');
+      const label = document.getElementById('weekRangeLabel');
+
+      const days = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(currentWeekStart);
+        d.setDate(d.getDate() + i);
+        return d;
+      });
+
+      label.textContent = `${days[0].toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${days[6].toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+
+      strip.innerHTML = days.map(d => {
+        const key = formatDateKey(d);
+        const data = state.days[key] || {};
+        const isSelected = key === selectedDateKey;
+        const wObj = WEATHER_OPTIONS.find(w => w.id === data.weather);
+        const mObj = data.moods && data.moods.length ? MOOD_OPTIONS.find(m => m.id === data.moods[0]) : null;
+        const reading = getReading(key);
+        const hasReading = Boolean(reading && reading.state);
+
+        return `
+          <button onclick="selectDay('${key}')"
+            class="flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border transition min-w-0
+            ${isSelected ? 'bg-sand border-ink/35 shadow-sm' : 'bg-cream border-borderSoft/70 hover:bg-sand/60'}">
+            <span class="text-[10px] uppercase tracking-wide text-muted">${d.toLocaleDateString('en-US', { weekday: 'short' })}</span>
+            <span class="text-sm font-medium mt-0.5 text-ink">${d.getDate()}</span>
+            <div class="flex items-center justify-center gap-1 mt-1 h-3.5">
+              <span class="w-2 h-2 rounded-full" style="background:${wObj ? wObj.accent : '#3B3E4A'}"></span>
+              <span class="w-2 h-2 rounded-full" style="background:${mObj ? mObj.dot : '#3B3E4A'}"></span>
+              ${hasReading ? '<span class="text-[10px] leading-none" title="Reading logged">📖</span>' : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      bar.innerHTML = days.map(d => {
+        const key = formatDateKey(d);
+        const wObj = WEATHER_OPTIONS.find(w => w.id === (state.days[key] || {}).weather);
+        return `<div class="h-full rounded-full" style="background:${wObj ? wObj.accent : '#32353F'}"></div>`;
+      }).join('');
+    }
+
+    function renderDayHeader() {
+      const d = parseDateKey(selectedDateKey);
+      document.getElementById('selectedDayLabel').textContent = d.toLocaleDateString('en-US', { weekday: 'long' });
+      document.getElementById('selectedDateLabel').textContent = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+      const data = getDayData(selectedDateKey);
+      const wObj = WEATHER_OPTIONS.find(w => w.id === data.weather);
+      const strip = document.getElementById('dayWeatherAccentStrip');
+      const badge = document.getElementById('weatherBadgePill');
+
+      if (wObj) {
+        strip.style.backgroundColor = wObj.accent;
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium';
+        badge.style.backgroundColor = wObj.bg;
+        badge.style.color = wObj.text;
+        badge.textContent = `${wObj.emoji} ${wObj.label}${data.weatherNote ? ' · ' + data.weatherNote : ''}`;
+      } else {
+        strip.style.backgroundColor = '#32353F';
+        badge.className = 'hidden';
+      }
+    }
+
+    function renderWeather() {
+      const data = getDayData(selectedDateKey);
+      const active = WEATHER_OPTIONS.find(w => w.id === data.weather);
+      document.getElementById('weatherEmojiPreview').textContent = active ? active.emoji : '☁️';
+      document.getElementById('weatherTempInput').value = data.weatherNote || '';
+
+      document.getElementById('weatherOptions').innerHTML = WEATHER_OPTIONS.map(w => {
+        const selected = data.weather === w.id;
+        return `
+          <button onclick="toggleWeather('${w.id}')"
+            class="flex flex-col items-center justify-center py-2 px-1 rounded-2xl border text-xs transition
+            ${selected ? 'shadow-sm font-medium' : 'bg-cream/60 border-borderSoft hover:bg-sand/60 text-muted'}"
+            style="${selected ? `background:${w.bg};border-color:${w.accent};color:${w.text};` : ''}">
+            <span class="text-base">${w.emoji}</span>
+            <span class="text-[11px] mt-0.5">${w.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleWeather(id) {
+      const data = getDayData(selectedDateKey);
+      data.weather = data.weather === id ? null : id;
+      saveState();
+      renderWeather();
+      renderDayHeader();
+      renderWeekStrip();
+    }
+
+    function updateWeatherNote(val) {
+      getDayData(selectedDateKey).weatherNote = val;
+      saveState();
+      renderDayHeader();
+    }
+
+    function renderMoods() {
+      const data = getDayData(selectedDateKey);
+      const moods = data.moods || [];
+      document.getElementById('moodCountBadge').textContent = `${moods.length} selected`;
+      document.getElementById('moodOptions').innerHTML = MOOD_OPTIONS.map(m => {
+        const selected = moods.includes(m.id);
+        return `
+          <button onclick="toggleMood('${m.id}')"
+            class="flex items-center gap-2 px-3 py-2.5 rounded-2xl border text-xs sm:text-sm transition text-left min-w-0 w-full
+            ${selected ? 'shadow-sm font-medium' : 'bg-cream/80 border-borderSoft hover:bg-sand text-ink/90'}"
+            style="${selected ? `background:${m.bg};border-color:${m.dot};color:${m.text};` : ''}">
+            <span class="shrink-0">${m.emoji}</span>
+            <span class="leading-tight break-words">${m.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleMood(id) {
+      const data = getDayData(selectedDateKey);
+      data.moods = data.moods || [];
+      const idx = data.moods.indexOf(id);
+      if (idx > -1) data.moods.splice(idx, 1);
+      else data.moods.push(id);
+      saveState();
+      renderMoods();
+      renderWeekStrip();
+    }
+
+    function renderAffirmation() {
+      const data = getDayData(selectedDateKey);
+      document.getElementById('affirmationInput').value = data.affirmation || '';
+    }
+
+    function updateAffirmation(val) {
+      getDayData(selectedDateKey).affirmation = val;
+      saveState();
+    }
+
+    function shuffleAffirmation() {
+      const data = getDayData(selectedDateKey);
+      const pool = AFFIRMATIONS.filter(a => a !== data.affirmation);
+      data.affirmation = pool[Math.floor(Math.random() * pool.length)];
+      saveState();
+      renderAffirmation();
+    }
+
+    function renderEnergy() {
+      const data = getDayData(selectedDateKey);
+      const lvl = data.energy || 0;
+      const meta = ENERGY_LEVELS.find(e => e.level === lvl);
+      const year = selectedDateKey.slice(0, 4);
+      const yearTotal = Object.entries(state.days || {}).reduce((sum, [key, d]) => {
+        if (key.startsWith(year + '-') && d && Number(d.energy) > 0) return sum + Number(d.energy);
+        return sum;
+      }, 0);
+
+      document.getElementById('energyLabelBadge').textContent = meta ? meta.label : 'Not set';
+      document.getElementById('energyHint').textContent = meta ? meta.hint : 'Low-spoon days deserve extra gentleness.';
+      document.getElementById('spoonsYearTotal').textContent = `${yearTotal} ${yearTotal === 1 ? 'spoon' : 'spoons'} in ${year}`;
+      document.getElementById('energyOptions').innerHTML = ENERGY_LEVELS.map(e => {
+        const active = e.level <= lvl;
+        return `
+          <button onclick="setEnergy(${e.level})" aria-label="${e.level} ${e.level === 1 ? 'spoon' : 'spoons'}"
+            class="h-11 rounded-2xl border text-base transition flex items-center justify-center
+            ${active ? 'bg-sage border-sageDark/50 text-sageDark shadow-sm' : 'bg-cream/80 border-borderSoft text-muted/40 hover:bg-sand hover:text-muted'}">
+            <span class="${active ? 'opacity-100' : 'opacity-35 grayscale'}">🥄</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setEnergy(level) {
+      const data = getDayData(selectedDateKey);
+      data.energy = data.energy === level ? 0 : level;
+      saveState();
+      renderEnergy();
+    }
+
+    function renderSleep() {
+      const data = getDayData(selectedDateKey);
+      const active = SLEEP_OPTIONS.find(s => s.id === data.sleep);
+      document.getElementById('sleepEmojiPreview').textContent = active ? active.emoji : '🌙';
+      document.getElementById('sleepOptions').innerHTML = SLEEP_OPTIONS.map(s => {
+        const selected = data.sleep === s.id;
+        return `
+          <button onclick="setSleep('${s.id}')"
+            class="flex flex-col items-center justify-center py-2.5 px-2 rounded-2xl border text-xs transition
+            ${selected ? 'font-medium shadow-sm' : 'bg-cream/80 border-borderSoft text-muted hover:bg-sand'}"
+            style="${selected ? `background:${s.bg};border-color:${s.border};color:${s.text};` : ''}">
+            <span class="text-base">${s.emoji}</span>
+            <span class="mt-0.5">${s.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      const napBtn = document.getElementById('napToggleBtn');
+      const napIcon = document.getElementById('napCheckIcon');
+      const hasNap = Boolean(data.nap);
+      napBtn.className = `w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm transition ${
+        hasNap ? 'bg-lavender/70 border-lavenderDark/35 text-lavenderDark font-medium' : 'bg-cream/80 border-borderSoft text-ink/85 hover:bg-sand'
+      }`;
+      napIcon.textContent = hasNap ? '✓' : '○';
+    }
+
+    function setSleep(id) {
+      const data = getDayData(selectedDateKey);
+      data.sleep = data.sleep === id ? null : id;
+      saveState();
+      renderSleep();
+    }
+
+    function toggleNap() {
+      const data = getDayData(selectedDateKey);
+      data.nap = !data.nap;
+      saveState();
+      renderSleep();
+    }
+
+    function renderBodyCheck() {
+      const data = getDayData(selectedDateKey);
+      const tags = data.bodyTags || [];
+      document.getElementById('bodyTags').innerHTML = BODY_TAGS.map(t => {
+        const selected = tags.includes(t);
+        return `
+          <button onclick="toggleBodyTag('${t}')"
+            class="px-3 py-1.5 rounded-full border text-xs transition
+            ${selected ? 'bg-slateSoft border-slateDark/45 text-slateDark font-medium' : 'bg-cream/80 border-borderSoft text-muted hover:bg-sand'}">
+            ${t}
+          </button>
+        `;
+      }).join('');
+      document.getElementById('bodyNoteInput').value = data.bodyNote || '';
+    }
+
+    function toggleBodyTag(tag) {
+      const data = getDayData(selectedDateKey);
+      data.bodyTags = data.bodyTags || [];
+      const idx = data.bodyTags.indexOf(tag);
+      if (idx > -1) data.bodyTags.splice(idx, 1);
+      else data.bodyTags.push(tag);
+      saveState();
+      renderBodyCheck();
+    }
+
+    function updateBodyNote(val) {
+      getDayData(selectedDateKey).bodyNote = val;
+      saveState();
+    }
+
+    let breathTimer = null;
+    let breathRunning = false;
+    function toggleBreathing() {
+      if (breathRunning) {
+        stopBreathing();
+      } else {
+        breathRunning = true;
+        document.getElementById('breathStartBtn').textContent = 'Stop';
+        runBreathCycle();
+      }
+    }
+
+    function runBreathCycle() {
+      if (!breathRunning) return;
+      const circle = document.getElementById('breathCircle');
+      const phase = document.getElementById('breathPhaseText');
+      const sub = document.getElementById('breathSubText');
+
+      phase.textContent = 'Inhale';
+      sub.textContent = 'Breathe in gently for 4...';
+      circle.style.transitionDuration = '4s';
+      circle.style.transform = 'scale(1.45)';
+
+      breathTimer = setTimeout(() => {
+        if (!breathRunning) return;
+        phase.textContent = 'Hold';
+        sub.textContent = 'Hold softly for 7...';
+        breathTimer = setTimeout(() => {
+          if (!breathRunning) return;
+          phase.textContent = 'Exhale';
+          sub.textContent = 'Let it out slowly for 8...';
+          circle.style.transitionDuration = '8s';
+          circle.style.transform = 'scale(1)';
+          breathTimer = setTimeout(runBreathCycle, 8000);
+        }, 7000);
+      }, 4000);
+    }
+
+    function stopBreathing() {
+      breathRunning = false;
+      clearTimeout(breathTimer);
+      const circle = document.getElementById('breathCircle');
+      circle.style.transitionDuration = '0.5s';
+      circle.style.transform = 'scale(1)';
+      document.getElementById('breathPhaseText').textContent = 'Ready';
+      document.getElementById('breathSubText').textContent = "Tap Start when you'd like a quiet minute.";
+      document.getElementById('breathStartBtn').textContent = 'Start';
+    }
+
+    function renderWater() {
+      const data = getDayData(selectedDateKey);
+      const goal = state.waterGoal || 8;
+      document.getElementById('waterGoalSelect').value = String(goal);
+      const filledCount = Math.min(data.water || 0, goal);
+      document.getElementById('waterStatusText').textContent = filledCount >= goal
+        ? `All ${goal} cups logged 💧`
+        : `${filledCount} of ${goal} cups logged`;
+
+      let html = '';
+      for (let i = 1; i <= goal; i++) {
+        const filled = i <= (data.water || 0);
+        html += `
+          <button onclick="setWater(${i})" aria-label="Water cup ${i}"
+            class="relative w-10 h-12 rounded-2xl border overflow-hidden transition
+            ${filled ? 'border-[#6E94B5] bg-[#1E2C38]' : 'border-borderSoft bg-cream/80 hover:bg-sand'}">
+            <div class="water-fill absolute bottom-0 left-0 right-0 bg-[#5A8AB0]/85" style="height:${filled ? '78%' : '0%'}"></div>
+            <span class="relative z-10 flex items-center justify-center h-full text-sm ${filled ? 'opacity-100' : 'opacity-40'}">💧</span>
+          </button>
+        `;
+      }
+      document.getElementById('waterCupsGrid').innerHTML = html;
+    }
+
+    function setWater(cup) {
+      const data = getDayData(selectedDateKey);
+      data.water = data.water === cup ? cup - 1 : cup;
+      saveState();
+      renderWater();
+    }
+
+    function changeWaterGoal(val) {
+      state.waterGoal = Number(val) || 8;
+      saveState();
+      renderWater();
+    }
+
+    function resetWaterToday() {
+      getDayData(selectedDateKey).water = 0;
+      saveState();
+      renderWater();
+    }
+
+    function renderHabits() {
+      const data = getDayData(selectedDateKey);
+      const doneList = data.habitsDone || [];
+      const visible = state.habits.filter(h => !h.hidden);
+      document.getElementById('habitsList').innerHTML = visible.map(h => {
+        const done = doneList.includes(h.id);
+        return `
+          <button onclick="toggleHabit('${h.id}', this)"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border text-left transition
+            ${done ? 'bg-sage/60 border-sageDark/20 text-sageDark font-medium' : 'bg-cream/60 border-borderSoft hover:bg-sand/60 text-ink'}">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center border ${done ? 'bg-sageDark border-sageDark text-white' : 'bg-white border-muted/40'}">${done ? '✓' : ''}</span>
+            <span class="text-sm">${escapeHtml(h.label)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleHabit(id, el) {
+      const data = getDayData(selectedDateKey);
+      data.habitsDone = data.habitsDone || [];
+      const idx = data.habitsDone.indexOf(id);
+      if (idx > -1) data.habitsDone.splice(idx, 1);
+      else {
+        data.habitsDone.push(id);
+        if (el) { el.classList.add('pulse-win'); setTimeout(() => el.classList.remove('pulse-win'), 400); }
+      }
+      saveState();
+      renderHabits();
+    }
+
+    function renderReading() {
+      const reading = getReading(selectedDateKey);
+      document.querySelectorAll('.reading-pill').forEach(btn => {
+        const active = btn.dataset.readState === reading.state;
+        btn.className = `reading-pill px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm font-medium transition text-left ${
+          active ? 'bg-lavender border-lavenderDark/30 text-lavenderDark shadow-sm' : 'bg-cream/60 border-borderSoft text-ink/80 hover:bg-sand/60'
+        }`;
+      });
+      document.getElementById('readingNoteInput').value = reading.note || '';
+    }
+
+    function setReadingState(val) {
+      const cur = getReading(selectedDateKey);
+      const nextState = cur.state === val ? null : val;
+      setReading(selectedDateKey, { state: nextState, note: cur.note || '' });
+      renderReading();
+      renderWeekStrip();
+    }
+
+    function updateReadingNote(val) {
+      const cur = getReading(selectedDateKey);
+      setReading(selectedDateKey, { state: cur.state || null, note: val });
+    }
+
+    function renderFocus() {
+      const data = getDayData(selectedDateKey);
+      const isLow = state.lowEnergyMode;
+      const slots = data.focus || [];
+      const count = isLow ? 1 : Math.max(3, slots.length);
+      document.getElementById('focusTitle').textContent = isLow ? '1 Tiny Win for Today' : '1–3 Gentle Priorities';
+      const container = document.getElementById('focusSlots');
+      container.className = isLow ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-1 md:grid-cols-3 gap-3';
+
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const slot = slots[i] || { text: '', done: false };
+        html += `
+          <div class="flex items-center gap-2.5 px-3.5 py-3 rounded-2xl border ${slot.done ? 'bg-sage/45 border-sageDark/20' : 'bg-cream/60 border-borderSoft'}">
+            <button onclick="toggleFocusDone(${i})" class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center border ${slot.done ? 'bg-sageDark border-sageDark text-white' : 'bg-white border-muted/40'}">${slot.done ? '✓' : ''}</button>
+            <input type="text" value="${escapeHtml(slot.text)}" placeholder="${isLow ? 'One tiny win...' : 'Gentle priority ' + (i + 1)}"
+              oninput="updateFocusText(${i}, this.value)"
+              class="w-full bg-transparent text-sm text-ink placeholder:text-muted/60 focus:outline-none ${slot.done ? 'font-medium text-sageDark' : ''}" />
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function updateFocusText(i, val) {
+      const data = getDayData(selectedDateKey);
+      data.focus[i] = data.focus[i] || { text: '', done: false };
+      data.focus[i].text = val;
+      saveState();
+    }
+
+    function toggleFocusDone(i) {
+      const data = getDayData(selectedDateKey);
+      data.focus[i] = data.focus[i] || { text: '', done: false };
+      data.focus[i].done = !data.focus[i].done;
+      saveState();
+      renderFocus();
+    }
+
+    let noteTimer = null;
+    function renderNotes() {
+      document.getElementById('dailyNoteInput').value = getDayData(selectedDateKey).note || '';
+    }
+
+    function updateDailyNote(val) {
+      getDayData(selectedDateKey).note = val;
+      saveState();
+      const ind = document.getElementById('noteSavedIndicator');
+      ind.classList.remove('opacity-0');
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => ind.classList.add('opacity-0'), 1400);
+    }
+
+    function renderDailyPhoto() {
+      const data = getDayData(selectedDateKey);
+      const src = data.photo || '';
+      const urlInput = document.getElementById('dailyPhotoUrl');
+      const wrap = document.getElementById('dailyPhotoPreviewWrap');
+      const img = document.getElementById('dailyPhotoPreview');
+      const removeBtn = document.getElementById('removePhotoBtn');
+
+      urlInput.value = src.startsWith('data:') ? '' : src;
+      if (src) {
+        img.src = src;
+        wrap.classList.remove('hidden');
+        removeBtn.classList.remove('hidden');
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+        removeBtn.classList.add('hidden');
+      }
+    }
+
+    function handleDailyPhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          getDayData(selectedDateKey).photo = canvas.toDataURL('image/jpeg', 0.78);
+          saveState();
+          renderDailyPhoto();
+          showToast('Daily image saved');
+        };
+        img.onerror = () => {
+          getDayData(selectedDateKey).photo = reader.result;
+          saveState();
+          renderDailyPhoto();
+          showToast('Daily image saved');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function updateDailyPhotoUrl(val) {
+      getDayData(selectedDateKey).photo = val.trim();
+      saveState();
+      renderDailyPhoto();
+    }
+    function toggleLowEnergyMode() {
+      state.lowEnergyMode = !state.lowEnergyMode;
+      saveState();
+      renderFocus();
+      applyVisibilityAndEnergyMode();
+    }
+
+    function applyVisibilityAndEnergyMode() {
+      const isLow = state.lowEnergyMode;
+      const btn = document.getElementById('lowEnergyBtn');
+      const dot = document.getElementById('lowEnergyDot');
+      const label = document.getElementById('lowEnergyLabel');
+      const banner = document.getElementById('lowEnergyBanner');
+
+      btn.classList.toggle('bg-lavender', isLow);
+      btn.classList.toggle('text-lavenderDark', isLow);
+      dot.classList.toggle('bg-lavenderDark', isLow);
+      label.textContent = isLow ? 'Low Energy: On' : 'Low Energy Mode';
+      banner.classList.toggle('hidden', !isLow);
+
+      WIDGET_META.forEach(w => {
+        const el = document.getElementById(`widget-${w.id}`);
+        if (!el) return;
+        let show = state.visibleWidgets[w.id] !== false;
+        if (isLow && !['weather', 'mood', 'reading', 'focus'].includes(w.id)) show = false;
+        el.classList.toggle('hidden', !show);
+      });
+    }
+
+    function openModal(id) {
+      if (id === 'bookLogModal') renderBookLog();
+      if (id === 'customizeModal') renderWidgetToggles();
+      if (id === 'habitsModal') renderHabitsEditor();
+      if (id === 'summaryModal') prepareSummary();
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      if (id === 'breathingModal') stopBreathing();
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function renderBookLog() {
+      const el = document.getElementById('bookLogList');
+      if (!bookLog.length) {
+        el.innerHTML = '<p class="text-xs text-muted italic">No books in your log yet.</p>';
+        return;
+      }
+      el.innerHTML = bookLog.map(b => `
+        <div class="p-3 rounded-2xl bg-cream border border-borderSoft space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" value="${escapeHtml(b.title)}" oninput="editBook('${b.id}','title',this.value)"
+              class="flex-1 bg-transparent text-sm font-medium text-ink focus:outline-none" />
+            <button onclick="toggleBookStatus('${b.id}')" class="text-[11px] px-2.5 py-1 rounded-full ${b.status === 'finished' ? 'bg-sage text-sageDark' : 'bg-lavender text-lavenderDark'}">
+              ${b.status === 'finished' ? 'Finished' : 'Reading'}
+            </button>
+            <button onclick="deleteBook('${b.id}')" class="text-xs text-muted hover:text-peachDark px-1">✕</button>
+          </div>
+          <input type="text" value="${escapeHtml(b.chapter || '')}" placeholder="Chapter / notes..." oninput="editBook('${b.id}','chapter',this.value)"
+            class="w-full bg-white px-2.5 py-1.5 rounded-xl border border-borderSoft text-xs text-ink focus:outline-none" />
+        </div>
+      `).join('');
+    }
+
+    function addBook() {
+      const t = document.getElementById('newBookTitle');
+      const c = document.getElementById('newBookChapter');
+      if (!t.value.trim()) return;
+      bookLog.unshift({ id: 'b_' + Date.now(), title: t.value.trim(), chapter: c.value.trim(), status: 'reading' });
+      t.value = '';
+      c.value = '';
+      saveBookLog();
+      renderBookLog();
+    }
+
+    function editBook(id, field, val) {
+      const b = bookLog.find(x => x.id === id);
+      if (b) { b[field] = val; saveBookLog(); }
+    }
+
+    function toggleBookStatus(id) {
+      const b = bookLog.find(x => x.id === id);
+      if (b) { b.status = b.status === 'finished' ? 'reading' : 'finished'; saveBookLog(); renderBookLog(); }
+    }
+
+    function deleteBook(id) {
+      bookLog = bookLog.filter(x => x.id !== id);
+      saveBookLog();
+      renderBookLog();
+    }
+
+    function renderWidgetToggles() {
+      document.getElementById('widgetToggles').innerHTML = WIDGET_META.map(w => {
+        const on = state.visibleWidgets[w.id] !== false;
+        return `
+          <button onclick="toggleWidgetVisibility('${w.id}')" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl border ${on ? 'bg-sage/40 border-sageDark/20 text-ink' : 'bg-cream border-borderSoft text-muted'}">
+            <span class="text-sm font-medium">${w.label}</span>
+            <span class="text-xs px-2.5 py-1 rounded-full ${on ? 'bg-sageDark text-white' : 'bg-borderSoft text-muted'}">${on ? 'Shown' : 'Hidden'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleWidgetVisibility(id) {
+      state.visibleWidgets[id] = !state.visibleWidgets[id];
+      saveState();
+      renderWidgetToggles();
+      applyVisibilityAndEnergyMode();
+    }
+
+    function renderHabitsEditor() {
+      document.getElementById('habitsEditorList').innerHTML = state.habits.map(h => `
+        <div class="flex items-center gap-2 px-3 py-2 rounded-2xl bg-cream border border-borderSoft">
+          <input type="text" value="${escapeHtml(h.label)}" oninput="editHabitLabel('${h.id}',this.value)"
+            class="flex-1 bg-transparent text-sm text-ink focus:outline-none ${h.hidden ? 'opacity-45' : ''}" />
+          <button onclick="toggleHabitHidden('${h.id}')" class="text-[11px] px-2.5 py-1 rounded-full bg-white border border-borderSoft text-muted">${h.hidden ? 'Show' : 'Hide'}</button>
+          <button onclick="deleteHabit('${h.id}')" class="text-xs text-muted hover:text-peachDark px-1.5">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addHabit() {
+      const inp = document.getElementById('newHabitInput');
+      if (!inp.value.trim()) return;
+      state.habits.push({ id: 'h_' + Date.now(), label: inp.value.trim(), hidden: false });
+      inp.value = '';
+      saveState();
+      renderHabitsEditor();
+      renderHabits();
+    }
+
+    function editHabitLabel(id, val) {
+      const h = state.habits.find(x => x.id === id);
+      if (h) { h.label = val; saveState(); renderHabits(); }
+    }
+
+    function toggleHabitHidden(id) {
+      const h = state.habits.find(x => x.id === id);
+      if (h) { h.hidden = !h.hidden; saveState(); renderHabitsEditor(); renderHabits(); }
+    }
+
+    function deleteHabit(id) {
+      state.habits = state.habits.filter(x => x.id !== id);
+      saveState();
+      renderHabitsEditor();
+      renderHabits();
+    }
+
+    function confirmClearDay() {
+      delete state.days[selectedDateKey];
+      localStorage.removeItem(READING_PREFIX + selectedDateKey);
+      saveState();
+      closeModal('clearDayModal');
+      renderAll();
+      showToast('Fresh start ready 🌿');
+    }
+
+    function prepareSummary() {
+      const d = getDayData(selectedDateKey);
+      const r = getReading(selectedDateKey);
+      const w = WEATHER_OPTIONS.find(x => x.id === d.weather);
+      const lines = [
+        `SoftDays — ${selectedDateKey}`,
+        `Weather: ${w ? w.label : '—'}${d.weatherNote ? ` (${d.weatherNote})` : ''}`,
+        `Moods: ${(d.moods || []).join(', ') || '—'}`,
+        `Spoons: ${d.energy ? `${d.energy}/5 🥄` : '—'}`,
+        `Water: ${d.water || 0}/${state.waterGoal || 8}`,
+        `Reading: ${r.state || '—'}${r.note ? ` (${r.note})` : ''}`,
+        `Priorities: ${(d.focus || []).filter(f => f.text.trim()).map(f => `${f.done ? '✓' : '○'} ${f.text}`).join(' | ') || '—'}`,
+      ];
+      document.getElementById('exportPreview').value = lines.join('\n');
+    }
+
+    function copySummary() {
+      const ta = document.getElementById('exportPreview');
+      ta.select();
+      document.execCommand('copy');
+      showToast('Copied summary ✓');
+    }
+
+    function exportBackupJson() {
+      const readings = {};
+      Object.keys(localStorage).forEach(k => {
+        if (k.startsWith(READING_PREFIX)) readings[k] = localStorage.getItem(k);
+      });
+      const payload = JSON.stringify({ planner: state, bookLog, readings }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `softdays-backup-${selectedDateKey}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported ✓');
+    }
+
+    function importBackupJson(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.planner) {
+            state = { ...getDefaultState(), ...data.planner, days: data.planner.days || {} };
+            saveState();
+          }
+          if (Array.isArray(data.bookLog)) {
+            bookLog = data.bookLog;
+            saveBookLog();
+          }
+          if (data.readings && typeof data.readings === 'object') {
+            Object.entries(data.readings).forEach(([k, v]) => {
+              if (k.startsWith(READING_PREFIX) && typeof v === 'string') localStorage.setItem(k, v);
+            });
+          }
+          renderAll();
+          showToast('Backup restored ✓');
+        } catch (err) {
+          showToast('Could not read backup file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    window.onload = function () {
+      renderAll();
+    };
+  </script>
+</body>
+</html>
