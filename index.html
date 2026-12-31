@@ -98,39 +98,23 @@
       animation: leafWiggle 0.45s ease-in-out;
     }
 
-    @keyframes cozySlideIn {
-      0% { transform: translate(-50%, 120%); opacity: 0; }
-      14% { transform: translate(-50%, 0); opacity: 1; }
-      84% { transform: translate(-50%, 0); opacity: 1; }
-      100% { transform: translate(-50%, 120%); opacity: 0; }
+    @keyframes petBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.12, 0.92) translateY(-4px); }
+      70% { transform: scale(0.96, 1.04); }
+      100% { transform: scale(1); }
     }
-    .animal-toast {
-      position: fixed;
-      left: 50%;
-      bottom: 1.5rem;
-      transform: translateX(-50%);
-      z-index: 65;
-      pointer-events: none;
-      animation: cozySlideIn 4.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .pet-bounce {
+      animation: petBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes kittenStretch {
-      0%, 100% { transform: scaleX(1) translateY(0); }
-      40% { transform: scaleX(1.08) scaleY(0.92) translateY(2px); }
-      70% { transform: scaleX(0.98) scaleY(1.03) translateY(-1px); }
+    @keyframes tailWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(6deg); }
     }
-    .kitten-stretch {
-      transform-origin: center bottom;
-      animation: kittenStretch 2.2s ease-in-out 2;
-    }
-
-    @keyframes kittenYawn {
-      0%, 25%, 100% { transform: scaleY(0.25); opacity: 0.5; }
-      55%, 75% { transform: scaleY(1.1); opacity: 1; }
-    }
-    .kitten-yawn {
-      transform-origin: center;
-      animation: kittenYawn 2.2s ease-in-out 2;
+    .refined-tail {
+      transform-origin: 48px 104px;
+      animation: tailWave 3.4s ease-in-out infinite;
     }
 
     @keyframes owlWing {
@@ -146,30 +130,12 @@
       animation: owlWing 1.2s ease-in-out infinite reverse;
     }
 
-    @keyframes pageFlip {
-      0%, 100% { transform: scaleX(1); }
-      50% { transform: scaleX(-0.85); }
-    }
-    .owl-page {
-      transform-origin: 60px 80px;
-      animation: pageFlip 1.4s ease-in-out infinite;
-    }
-
     @keyframes koiSwim {
       0%, 100% { transform: translateX(0) rotate(0deg); }
       50% { transform: translateX(6px) rotate(2deg); }
     }
     .koi-swim {
       animation: koiSwim 2.2s ease-in-out infinite;
-    }
-
-    @keyframes foxTail {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(8deg); }
-    }
-    .fox-tail {
-      transform-origin: 34px 54px;
-      animation: foxTail 2s ease-in-out infinite;
     }
 
     @keyframes mothFlutter {
@@ -179,55 +145,6 @@
     .moth-wings {
       transform-origin: 70px 68px;
       animation: mothFlutter 1.1s ease-in-out infinite;
-    }
-    .pet-bounce {
-      animation: petBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes tailWave {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(6deg); }
-    }
-    .refined-tail {
-      transform-origin: 48px 104px;
-      animation: tailWave 3.4s ease-in-out infinite;
-    }
-    .kitten-walk-toast {
-      position: fixed;
-      left: 0;
-      bottom: 0.9rem;
-      width: 220px;
-      z-index: 65;
-      pointer-events: none;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      animation: kittenWalkAcross 11.5s ease-in-out forwards;
-    }
-
-    @keyframes kittenLegStepA {
-      0%, 100% { transform: rotate(6deg); }
-      50% { transform: rotate(-10deg); }
-    }
-    @keyframes kittenLegStepB {
-      0%, 100% { transform: rotate(-8deg); }
-      50% { transform: rotate(8deg); }
-    }
-    .kitten-leg-a {
-      transform-origin: center top;
-      animation: kittenLegStepA 1.3s ease-in-out infinite;
-    }
-    .kitten-leg-b {
-      transform-origin: center top;
-      animation: kittenLegStepB 1.3s ease-in-out infinite;
-    }
-    @keyframes kittenTailSway {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(5deg); }
-    }
-    .kitten-tail-sway {
-      transform-origin: 58px 72px;
-      animation: kittenTailSway 2.8s ease-in-out infinite;
     }
 
     .roaming-pet {
@@ -275,45 +192,14 @@
       0%, 100% { transform: translateY(0) rotate(-3deg); }
       50% { transform: translateY(-6px) rotate(3deg); }
     }
-    .pet-walking {
-      animation: petWalkBob 0.55s ease-in-out infinite;
-    }
+    .pet-walking { animation: petWalkBob 0.55s ease-in-out infinite; }
 
     @keyframes petActionStretch {
       0%, 100% { transform: scale(1, 1) translateY(0); }
       35% { transform: scale(1.26, 0.74) translateY(6px); }
       70% { transform: scale(0.88, 1.18) translateY(-6px); }
     }
-    .pet-action-stretch {
-      transform-origin: center bottom;
-      animation: petActionStretch 1.4s ease-in-out 1;
-    }
-
-    @keyframes petActionScratch {
-      0%, 100% { transform: translateX(0) rotate(0deg); }
-      20% { transform: translateX(-8px) rotate(-14deg); }
-      40% { transform: translateX(8px) rotate(14deg); }
-      60% { transform: translateX(-7px) rotate(-12deg); }
-      80% { transform: translateX(7px) rotate(12deg); }
-    }
-    .pet-action-scratch {
-      animation: petActionScratch 0.65s ease-in-out 2;
-    }
-
-    @keyframes petActionKnock {
-      0% { transform: rotate(0deg) translateX(0); }
-      30% { transform: rotate(-18deg) translateX(-10px); }
-      55% { transform: rotate(28deg) translateX(14px); }
-      80% { transform: rotate(10deg) translateX(4px); }
-      100% { transform: rotate(0deg) translateX(0); }
-    }
-    .pet-action-knock {
-      animation: petActionKnock 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1;
-    }
-    .pet-action-stretch {
-      transform-origin: center bottom;
-      animation: petActionStretch 1.4s ease-in-out 1;
-    }
+    .pet-action-stretch { transform-origin: center bottom; animation: petActionStretch 1.4s ease-in-out 1; }
 
     @keyframes petActionScratch {
       0%, 100% { transform: translateX(0) rotate(0deg); }
@@ -322,9 +208,7 @@
       60% { transform: translateX(-4px) rotate(-6deg); }
       80% { transform: translateX(3px) rotate(6deg); }
     }
-    .pet-action-scratch {
-      animation: petActionScratch 0.7s ease-in-out 2;
-    }
+    .pet-action-scratch { animation: petActionScratch 0.7s ease-in-out 2; }
 
     @keyframes petActionKnock {
       0% { transform: rotate(0deg) translateX(0); }
@@ -333,9 +217,7 @@
       80% { transform: rotate(8deg) translateX(2px); }
       100% { transform: rotate(0deg) translateX(0); }
     }
-    .pet-action-knock {
-      animation: petActionKnock 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1;
-    }
+    .pet-action-knock { animation: petActionKnock 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1; }
 
     @keyframes petActionFlap {
       0%, 100% { transform: translateY(0) scale(1); }
@@ -343,9 +225,7 @@
       50% { transform: translateY(-2px) scale(0.96, 1.04); }
       75% { transform: translateY(-12px) scale(1.06, 0.94); }
     }
-    .pet-action-flap {
-      animation: petActionFlap 1.2s ease-in-out 1;
-    }
+    .pet-action-flap { animation: petActionFlap 1.2s ease-in-out 1; }
 
     @keyframes petActionSplash {
       0%, 100% { transform: rotate(0deg) translateY(0); }
@@ -353,18 +233,13 @@
       50% { transform: rotate(12deg) translateY(2px); }
       75% { transform: rotate(-8deg) translateY(-5px); }
     }
-    .pet-action-splash {
-      animation: petActionSplash 1.1s ease-in-out 1;
-    }
+    .pet-action-splash { animation: petActionSplash 1.1s ease-in-out 1; }
 
     @keyframes petActionNap {
       0%, 100% { transform: scale(1, 0.92); opacity: 0.95; }
       50% { transform: scale(1.05, 0.86); opacity: 0.88; }
     }
-    .pet-action-nap {
-      transform-origin: center bottom;
-      animation: petActionNap 2.6s ease-in-out 2;
-    }
+    .pet-action-nap { transform-origin: center bottom; animation: petActionNap 2.6s ease-in-out 2; }
 
     @keyframes iconBat {
       0% { transform: rotate(0deg) translate(0, 0); }
@@ -373,9 +248,7 @@
       80% { transform: rotate(-8deg) translate(-2px, 0); }
       100% { transform: rotate(0deg) translate(0, 0); }
     }
-    .icon-batted {
-      animation: iconBat 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1;
-    }
+    .icon-batted { animation: iconBat 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1; }
 
     @keyframes scratchFade {
       0% { opacity: 0; transform: scale(0.8); }
@@ -456,10 +329,6 @@
       border-radius: 9999px;
       background: rgba(190, 72, 102, 0.38);
     }
-    @keyframes mouthOpenLick {
-      0%, 100% { transform: scaleY(0.2); opacity: 0; }
-      18%, 78% { transform: scaleY(1); opacity: 1; }
-    }
     @keyframes faceNuzzle {
       0%, 100% { transform: translate(0, 0) rotate(0deg); }
       25% { transform: translate(-8px, 6px) rotate(-2deg); }
@@ -486,15 +355,7 @@
       justify-content: center;
       animation: comfortRunIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .comfort-face-nuzzle {
-      animation: faceNuzzle 2.2s ease-in-out 0.65s infinite;
-    }
-    .comfort-svg-tongue {
-      transform-box: fill-box;
-      transform-origin: center top;
-      opacity: 0;
-      animation: screenLick 1.15s ease-in-out 0.85s 2;
-    }
+    .comfort-face-nuzzle { animation: faceNuzzle 2.2s ease-in-out 0.65s infinite; }
     .comfort-svg-mouth-open {
       transform-box: fill-box;
       transform-origin: center top;
@@ -507,9 +368,7 @@
       55% { transform: scale(0.95) translateY(-2px); }
       75% { transform: scale(1.18) translateY(4px); }
     }
-    .owl-beak-boop-anim {
-      animation: owlBeakBoop 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s 1 forwards;
-    }
+    .owl-beak-boop-anim { animation: owlBeakBoop 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s 1 forwards; }
     @keyframes boopRing {
       0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
       30% { opacity: 0.9; }
@@ -535,9 +394,7 @@
       60% { transform: translateY(-16px) scale(1.05) rotate(-3deg); }
       80% { transform: translateY(0) scale(1) rotate(2deg); }
     }
-    .puppy-happy-jump {
-      animation: puppyHappyJump 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s 2;
-    }
+    .puppy-happy-jump { animation: puppyHappyJump 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s 2; }
     @keyframes koiRippleWave {
       0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
       25% { opacity: 0.75; }
@@ -561,9 +418,7 @@
       35% { transform: scale(1.08) rotate(-4deg); }
       70% { transform: scale(1.06) rotate(4deg); }
     }
-    .fox-tail-wrap {
-      animation: foxTailWrap 2.4s ease-in-out 0.4s infinite;
-    }
+    .fox-tail-wrap { animation: foxTailWrap 2.4s ease-in-out 0.4s infinite; }
     .comfort-quote-pill {
       margin-top: -12px;
       max-width: 22rem;
@@ -690,7 +545,7 @@
       </div>
     </section>
 
-    <!-- Active Day Header + Read-Only Calendar Banner -->
+    <!-- Active Day Header -->
     <div class="soft-card overflow-hidden mb-6">
       <div id="dayWeatherAccentStrip" class="h-2 w-full bg-sand transition-colors duration-300"></div>
       <div class="px-5 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -810,6 +665,17 @@
           <span id="waterStatusText">0 of 8 cups logged</span>
           <button onclick="resetWaterToday()" class="hover:text-ink underline underline-offset-2 transition">Reset today</button>
         </div>
+        <div class="mt-3 pt-2.5 border-t border-borderSoft/70 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-sm">🍵</span>
+            <span class="text-xs text-muted">Cozy drinks (tea / broth):</span>
+            <span id="teaCountText" class="text-xs font-medium text-sageDark">0</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="adjustTeaCount(-1)" class="w-6 h-6 rounded-full bg-cream border border-borderSoft text-xs text-ink hover:bg-sand transition">−</button>
+            <button type="button" onclick="adjustTeaCount(1)" class="px-2.5 h-6 rounded-full bg-sage/65 text-sageDark text-xs font-medium hover:bg-sage transition">+ Sip</button>
+          </div>
+        </div>
       </section>
 
       <!-- 4. Little Wins -->
@@ -826,7 +692,7 @@
         <div id="habitsList" class="space-y-2 mt-3"></div>
       </section>
 
-      <!-- 5. Daily Reading Check (also visible in Low Energy Mode) -->
+      <!-- 5. Daily Reading Check -->
       <section id="widget-reading" class="soft-card p-5 sm:p-6 md:col-span-2">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
@@ -894,6 +760,10 @@
           <span class="text-[11px] text-muted bg-cream px-2.5 py-1 rounded-full">Gentle log</span>
         </div>
         <div id="bodyTags" class="flex flex-wrap gap-2 mb-3"></div>
+        <div class="mb-3">
+          <p class="text-[11px] text-muted mb-1.5">Gentle trigger reminders (optional)</p>
+          <div id="triggerChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
         <textarea id="bodyNoteInput" rows="2" placeholder="Headache, tight shoulders, pain level, or what helped..."
           oninput="updateBodyNote(this.value)"
           class="w-full p-3.5 rounded-2xl bg-cream border border-borderSoft text-sm text-ink leading-relaxed placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-slateSoft transition resize-y"></textarea>
@@ -928,7 +798,7 @@
 
     </main>
 
-    <!-- Interactive Companion Corner (Bottom of Page) -->
+    <!-- Interactive Companion Corner -->
     <section id="companionCorner" class="soft-card p-5 sm:p-6 mt-6">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
@@ -939,6 +809,9 @@
           <span class="text-xs font-medium text-peachDark bg-peach/80 px-3 py-1.5 rounded-full">
             <span id="treatCountBadge">0</span> treats
           </span>
+          <button type="button" onclick="tuckInCompanions()" class="text-xs font-medium text-slateDark bg-slateSoft hover:opacity-90 px-3 py-1.5 rounded-full transition">
+            🌙 Tuck in
+          </button>
           <button id="roamToggleBtn" onclick="toggleRoamingPets()" class="text-xs font-medium text-lavenderDark bg-lavender/70 hover:bg-lavender px-3 py-1.5 rounded-full transition">
             Roaming: On
           </button>
@@ -979,6 +852,10 @@
         <div class="flex items-center gap-2">
           <button onclick="shiftCalendarMonth(-1)" class="p-1.5 rounded-full hover:bg-sand text-muted transition" aria-label="Previous month">‹</button>
           <h3 id="calendarMonthLabel" class="text-lg font-semibold text-ink">December 2026</h3>
+          <button onclick="shiftCalendarMonth(1)" class="p-1.5 rounded-full hover:bg-sand text-muted transition" aria-label="Next month">›</button>
+        </div>
+        <button onclick="closeModal('monthModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
+      </div>
       <p class="text-xs text-muted mb-3">Switch between weather and temperature colors across the month. Tap any day to jump to it.</p>
       <div class="flex items-center gap-2 mb-3">
         <button id="calModeWeatherBtn" type="button" onclick="setCalendarColorMode('weather')" class="px-3 py-1 rounded-full text-xs font-medium border transition">Sky Weather</button>
@@ -1055,13 +932,9 @@
         <button onclick="closeModal('bookLogModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
       </div>
 
-      <!-- Visual Bookshelves -->
       <div id="libraryShelves" class="my-3 overflow-y-auto pr-1 space-y-5 min-h-[120px] max-h-[42vh]"></div>
-
-      <!-- Selected Book Quick Chapter Editor -->
       <div id="selectedBookPanel" class="hidden mb-3 p-3.5 rounded-2xl bg-cream border border-borderSoft space-y-2.5 shrink-0"></div>
 
-      <!-- Add New Book -->
       <div class="pt-3 border-t border-borderSoft/70 space-y-2 shrink-0">
         <input id="newBookTitle" type="text" placeholder="Add a book title to your shelf..."
           class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderSoft text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-lavender" />
@@ -1087,7 +960,11 @@
         <button onclick="closeModal('customizeModal')" class="text-muted hover:text-ink p-1 rounded-full hover:bg-sand">✕</button>
       </div>
       <div id="widgetToggles" class="space-y-2.5 overflow-y-auto pr-1 flex-1 min-h-0"></div>
-      <button onclick="closeModal('customizeModal')" class="mt-5 shrink-0 w-full py-2.5 rounded-full bg-sage text-sageDark font-medium text-sm hover:opacity-90 transition">
+      <div class="mt-3 pt-3 border-t border-borderSoft/70 shrink-0">
+        <p class="text-xs font-medium text-ink mb-2">Seasonal accent tint</p>
+        <div id="seasonTintOptions" class="grid grid-cols-5 gap-1.5"></div>
+      </div>
+      <button onclick="closeModal('customizeModal')" class="mt-4 shrink-0 w-full py-2.5 rounded-full bg-sage text-sageDark font-medium text-sm hover:opacity-90 transition">
         Done
       </button>
     </div>
@@ -1142,6 +1019,7 @@
           <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
         </label>
       </div>
+      <div id="wrappedCard" class="p-3.5 rounded-2xl bg-cream border border-borderSoft text-xs space-y-1.5"></div>
     </div>
   </div>
 
@@ -1155,6 +1033,13 @@
     const BOOK_LOG_KEY = 'softdays_book_log_v1';
     const READING_PREFIX = 'softdays_reading_';
     const DEFAULT_DATE_KEY = '2026-12-31';
+
+    const DEFAULT_HABITS = [
+      { id: 'h_sun', label: 'Stepped outside or by a window', hidden: false },
+      { id: 'h_eat', label: 'Ate something nourishing', hidden: false },
+      { id: 'h_stretch', label: 'Gentle stretch or unclenched jaw', hidden: false },
+      { id: 'h_kind', label: 'One kind word to myself', hidden: false },
+    ];
 
     const WEATHER_OPTIONS = [
       { id: 'sunny',  label: 'Sunny',  emoji: '☀️', bg: '#3B341E', accent: '#C9A84C', text: '#F5DF98' },
@@ -1225,12 +1110,13 @@
     ];
 
     const BODY_TAGS = ['Headache', 'Tight shoulders', 'Fatigue', 'Pain flare', 'Stomach off', 'Calm body'];
-
-    const DEFAULT_HABITS = [
-      { id: 'h1', label: 'Took meds / vitamins', hidden: false },
-      { id: 'h2', label: 'Stepped outside for 2 minutes', hidden: false },
-      { id: 'h3', label: 'Unclenched jaw & shoulders', hidden: false },
-      { id: 'h4', label: 'Rested without guilt', hidden: false },
+    const TRIGGER_CHIPS = ['Crowded', 'Poor sleep', 'Long commute', 'Sensory load', 'Errands', 'Socializing'];
+    const SEASON_TINTS = [
+      { id: 'auto',   label: 'Auto',   accent: '#9CCBA7' },
+      { id: 'spring', label: 'Spring', accent: '#A9DCC4' },
+      { id: 'summer', label: 'Summer', accent: '#F5DF98' },
+      { id: 'autumn', label: 'Autumn', accent: '#E8B396' },
+      { id: 'winter', label: 'Winter', accent: '#A8C0D6' },
     ];
 
     function createEmptyDay() {
@@ -1244,6 +1130,7 @@
         sleep: null,
         nap: false,
         water: 0,
+        tea: 0,
         habitsDone: [],
         focus: [
           { text: '', done: false },
@@ -1252,17 +1139,12 @@
         ],
         note: '',
         bodyTags: [],
+        triggers: [],
         bodyNote: '',
         photo: '',
       };
     }
 
-    let state = loadState();
-    let bookLog = loadBookLog();
-    let selectedDateKey = DEFAULT_DATE_KEY;
-    let currentWeekStart = getMondayOfWeek(parseDateKey(selectedDateKey));
-    let calendarViewDate = new Date(parseDateKey(selectedDateKey).getFullYear(), parseDateKey(selectedDateKey).getMonth(), 1);
-    let calendarColorMode = 'weather';
     function getDefaultState() {
       return {
         days: {},
@@ -1276,6 +1158,7 @@
         activeVariant: { kitten: 'base', owl: 'base', koi: 'base', fox: 'base', puppy: 'base' },
         companionNames: {},
         friendship: { kitten: 0, owl: 0, koi: 0, fox: 0, puppy: 0 },
+        seasonTint: 'auto',
         visibleWidgets: {
           affirmation: true, weather: true, mood: true, energy: true, sleep: true,
           water: true, habits: true, reading: true, focus: true, notes: true, body: true, photo: true,
@@ -1284,6 +1167,13 @@
         windDownMode: false,
       };
     }
+
+    let state = loadState();
+    let bookLog = loadBookLog();
+    let selectedDateKey = DEFAULT_DATE_KEY;
+    let currentWeekStart = getMondayOfWeek(parseDateKey(selectedDateKey));
+    let calendarViewDate = new Date(parseDateKey(selectedDateKey).getFullYear(), parseDateKey(selectedDateKey).getMonth(), 1);
+    let calendarColorMode = 'weather';
 
     function loadState() {
       try {
@@ -1387,400 +1277,98 @@
       el.textContent = msg;
       el.classList.remove('opacity-0');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2000);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2200);
     }
 
-    function renderAll() {
-      renderWeekStrip();
-      renderDayHeader();
-      renderCompanionCorner();
-      renderAffirmation();
-      renderWeather();
-      renderMoods();
-      renderEnergy();
-      renderSleep();
-      renderWater();
-      renderHabits();
-      renderReading();
-      renderFocus();
-      renderNotes();
-      renderBodyCheck();
-      renderDailyPhoto();
-      updateCompanionBadge();
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      if (id === 'companionsModal') renderCompanionsModal();
+      if (id === 'bookLogModal') renderBookLog();
+      if (id === 'customizeModal') renderWidgetToggles();
+      if (id === 'habitsModal') renderHabitsEditor();
+      if (id === 'summaryModal') prepareSummary();
+      if (id === 'monthModal') renderMonthCalendar();
+      if (id === 'soundscapeModal') updateSoundscapeUI();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      if (id === 'breathingModal') stopBreathing();
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target && e.target.id === id) closeModal(id);
+    }
+
+    function toggleLowEnergyMode() {
+      state.lowEnergyMode = !state.lowEnergyMode;
+      if (state.lowEnergyMode) state.windDownMode = false;
+      saveState();
       applyVisibilityAndEnergyMode();
     }
 
-    function renderWeekStrip() {
-      const strip = document.getElementById('weekStrip');
-      const bar = document.getElementById('weeklyWeatherBar');
-      const label = document.getElementById('weekRangeLabel');
+    function toggleWindDownMode() {
+      state.windDownMode = !state.windDownMode;
+      if (state.windDownMode) state.lowEnergyMode = false;
+      saveState();
+      applyVisibilityAndEnergyMode();
+    }
 
-      const days = Array.from({ length: 7 }, (_, i) => {
-        const d = new Date(currentWeekStart);
-        d.setDate(d.getDate() + i);
-        return d;
+    function applyVisibilityAndEnergyMode() {
+      const low = Boolean(state.lowEnergyMode);
+      const wind = Boolean(state.windDownMode);
+
+      const lowBtn = document.getElementById('lowEnergyBtn');
+      const lowDot = document.getElementById('lowEnergyDot');
+      const lowBanner = document.getElementById('lowEnergyBanner');
+      if (lowBtn) lowBtn.classList.toggle('bg-lavender/50', low);
+      if (lowDot) lowDot.classList.toggle('bg-lavenderDark', low);
+      if (lowBanner) lowBanner.classList.toggle('hidden', !low);
+
+      const windBtn = document.getElementById('windDownBtn');
+      const windBanner = document.getElementById('windDownBanner');
+      if (windBtn) windBtn.classList.toggle('bg-slateSoft', wind);
+      if (windBanner) windBanner.classList.toggle('hidden', !wind);
+
+      const lowAllowed = ['weather', 'mood', 'reading', 'habits'];
+      const windAllowed = ['reading', 'sleep', 'notes'];
+
+      WIDGET_META.forEach(w => {
+        const el = document.getElementById('widget-' + w.id);
+        if (!el) return;
+        const userShown = state.visibleWidgets[w.id] !== false;
+        let show = userShown;
+        if (wind) show = userShown && windAllowed.includes(w.id);
+        else if (low) show = userShown && lowAllowed.includes(w.id);
+        el.classList.toggle('hidden', !show);
       });
-
-      label.textContent = `${days[0].toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${days[6].toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
-
-      strip.innerHTML = days.map(d => {
-        const key = formatDateKey(d);
-        const data = state.days[key] || {};
-        const isSelected = key === selectedDateKey;
-        const wObj = WEATHER_OPTIONS.find(w => w.id === data.weather);
-        const mObj = data.moods && data.moods.length ? MOOD_OPTIONS.find(m => m.id === data.moods[0]) : null;
-        const reading = getReading(key);
-        const hasReading = Boolean(reading && reading.state);
-
-        return `
-          <button onclick="selectDay('${key}')"
-            class="flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border transition min-w-0
-            ${isSelected ? 'bg-sand border-ink/35 shadow-sm' : 'bg-cream border-borderSoft/70 hover:bg-sand/60'}">
-            <span class="text-[10px] uppercase tracking-wide text-muted">${d.toLocaleDateString('en-US', { weekday: 'short' })}</span>
-            <span class="text-sm font-medium mt-0.5 text-ink">${d.getDate()}</span>
-            <div class="flex items-center justify-center gap-1 mt-1 h-3.5">
-              <span class="w-2 h-2 rounded-full" style="background:${wObj ? wObj.accent : '#3B3E4A'}"></span>
-              <span class="w-2 h-2 rounded-full" style="background:${mObj ? mObj.dot : '#3B3E4A'}"></span>
-              ${hasReading ? '<span class="text-[10px] leading-none" title="Reading logged">📖</span>' : ''}
-            </div>
-          </button>
-        `;
-      }).join('');
-
-      bar.innerHTML = days.map(d => {
-        const key = formatDateKey(d);
-        const wObj = WEATHER_OPTIONS.find(w => w.id === (state.days[key] || {}).weather);
-        return `<div class="h-full rounded-full" style="background:${wObj ? wObj.accent : '#32353F'}"></div>`;
-      }).join('');
     }
 
-    function renderDayHeader() {
-      const dateObj = parseDateKey(selectedDateKey);
-      document.getElementById('selectedDayLabel').textContent = dateObj.toLocaleDateString('en-US', { weekday: 'long' });
-      document.getElementById('selectedDateLabel').textContent = dateObj.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-
-      const data = getDayData(selectedDateKey);
-      const wObj = WEATHER_OPTIONS.find(w => w.id === data.weather);
-      const tObj = TEMP_OPTIONS.find(t => t.id === data.temp);
-      const strip = document.getElementById('dayWeatherAccentStrip');
-      const pill = document.getElementById('weatherBadgePill');
-
-      if (wObj) {
-        strip.style.backgroundColor = wObj.accent;
-        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium';
-        pill.style.backgroundColor = wObj.bg;
-        pill.style.color = wObj.text;
-        pill.textContent = `${wObj.emoji} ${wObj.label}${tObj ? ` · ${tObj.emoji} ${tObj.label}` : ''}${data.weatherNote ? ` · ${data.weatherNote}` : ''}`;
-      } else if (tObj) {
-        strip.style.backgroundColor = tObj.accent;
-        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium';
-        pill.style.backgroundColor = tObj.bg;
-        pill.style.color = tObj.text;
-        pill.textContent = `${tObj.emoji} ${tObj.label}${data.weatherNote ? ` · ${data.weatherNote}` : ''}`;
-      } else {
-        strip.style.backgroundColor = '#2B2D36';
-        pill.className = 'hidden';
-      }
+    function getCompanionDisplayName(id) {
+      const custom = state.companionNames && state.companionNames[id];
+      if (custom && custom.trim()) return custom.trim();
+      const meta = COMPANION_META.find(c => c.id === id);
+      return meta ? meta.name : id;
     }
 
-    function renderAffirmation() {
-      const data = getDayData(selectedDateKey);
-      const input = document.getElementById('affirmationInput');
-      if (input) input.value = data.affirmation || '';
-    }
-
-    function updateAffirmation(val) {
-      getDayData(selectedDateKey).affirmation = val;
+    function setCompanionNickname(id, val) {
+      state.companionNames = state.companionNames || {};
+      state.companionNames[id] = val;
       saveState();
-    }
-
-    function shuffleAffirmation() {
-      const data = getDayData(selectedDateKey);
-      const current = data.affirmation || '';
-      const pool = AFFIRMATIONS.filter(a => a !== current);
-      const next = pool[Math.floor(Math.random() * pool.length)] || AFFIRMATIONS[0];
-      data.affirmation = next;
-      saveState();
-      renderAffirmation();
-    }
-
-    function renderWeather() {
-      const data = getDayData(selectedDateKey);
-      const active = WEATHER_OPTIONS.find(w => w.id === data.weather);
-      document.getElementById('weatherEmojiPreview').textContent = active ? active.emoji : '☁️';
-      document.getElementById('weatherTempInput').value = data.weatherNote || '';
-
-      document.getElementById('weatherOptions').innerHTML = WEATHER_OPTIONS.map(w => {
-        const selected = data.weather === w.id;
-        return `
-          <button onclick="toggleWeather('${w.id}')"
-            class="flex flex-col items-center justify-center py-2 px-1 rounded-2xl border text-xs transition
-            ${selected ? 'shadow-sm font-medium' : 'bg-cream/60 border-borderSoft hover:bg-sand/60 text-muted'}"
-            style="${selected ? `background:${w.bg};border-color:${w.accent};color:${w.text};` : ''}">
-            <span class="text-base">${w.emoji}</span>
-            <span class="text-[11px] mt-0.5">${w.label}</span>
-          </button>
-        `;
-      }).join('');
-
-      const tempWrap = document.getElementById('tempOptions');
-      if (tempWrap) {
-        tempWrap.innerHTML = TEMP_OPTIONS.map(t => {
-          const selected = data.temp === t.id;
-          return `
-            <button type="button" onclick="toggleTemp('${t.id}')"
-              class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl border text-[11px] transition
-              ${selected ? 'shadow-sm font-medium' : 'bg-cream/60 border-borderSoft hover:bg-sand/60 text-muted'}"
-              style="${selected ? `background:${t.bg};border-color:${t.accent};color:${t.text};` : ''}">
-              <span class="text-sm leading-none">${t.emoji}</span>
-              <span class="mt-0.5 truncate max-w-full">${t.label}</span>
-            </button>
-          `;
-        }).join('');
-      }
-    }
-
-    function toggleTemp(id) {
-      const data = getDayData(selectedDateKey);
-      data.temp = data.temp === id ? null : id;
-      saveState();
-      renderWeather();
-      renderDayHeader();
-      checkWeatherVisitor();
       renderCompanionCorner();
     }
 
-    function toggleWeather(id) {
-      const data = getDayData(selectedDateKey);
-      data.weather = data.weather === id ? null : id;
+    function toggleCompanionVariant(id) {
+      state.activeVariant = state.activeVariant || {};
+      state.activeVariant[id] = state.activeVariant[id] === 'variant' ? 'base' : 'variant';
       saveState();
-      renderWeather();
-      renderDayHeader();
-      renderWeekStrip();
-      checkWeatherVisitor();
-      renderCompanionCorner();
-    }
-
-    function updateWeatherNote(val) {
-      getDayData(selectedDateKey).weatherNote = val;
-      saveState();
-      renderDayHeader();
-    }
-
-    function renderMoods() {
-      const wrap = document.getElementById('moodOptions');
-      const badge = document.getElementById('moodCountBadge');
-      if (!wrap) return;
-      const data = getDayData(selectedDateKey);
-      const moods = Array.isArray(data.moods) ? data.moods : [];
-      if (badge) badge.textContent = `${moods.length} selected`;
-
-      wrap.innerHTML = MOOD_OPTIONS.map(m => {
-        const selected = moods.includes(m.id);
-        return `
-          <button type="button" onclick="toggleMood('${m.id}')"
-            class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm transition text-left
-            ${selected ? 'shadow-sm font-medium' : 'bg-cream/60 border-borderSoft hover:bg-sand/60 text-muted'}"
-            style="${selected ? `background:${m.bg};border-color:${m.dot};color:${m.text};` : ''}">
-            <span class="text-base leading-none">${m.emoji}</span>
-            <span class="truncate">${m.label}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function toggleMood(id) {
-      const data = getDayData(selectedDateKey);
-      data.moods = Array.isArray(data.moods) ? data.moods : [];
-      const exists = data.moods.includes(id);
-      data.moods = exists ? data.moods.filter(m => m !== id) : [...data.moods, id];
-      saveState();
-      renderMoods();
-      renderWeekStrip();
-      if (!exists && ['overwhelmed', 'down', 'tired'].includes(id)) {
-        triggerComfortReaction(id);
-      }
-      renderCompanionCorner();
-    }
-
-    function renderEnergy() {
-      const wrap = document.getElementById('energyOptions');
-      const badge = document.getElementById('energyLabelBadge');
-      const hint = document.getElementById('energyHint');
-      const yearBadge = document.getElementById('spoonsYearTotal');
-      if (!wrap) return;
-
-      const data = getDayData(selectedDateKey);
-      const current = Number(data.energy) || 0;
-      const info = ENERGY_LEVELS.find(e => e.level === current);
-
-      if (badge) badge.textContent = info ? info.label : 'Not set';
-      if (hint) hint.textContent = info ? info.hint : 'Low-spoon days deserve extra gentleness.';
-
-      if (yearBadge) {
-        const yearPrefix = selectedDateKey.slice(0, 4) + '-';
-        const total = Object.entries(state.days || {}).reduce((sum, [k, d]) => {
-          if (!k.startsWith(yearPrefix)) return sum;
-          return sum + (Number(d && d.energy) || 0);
-        }, 0);
-        yearBadge.textContent = `${total} spoons this year`;
-      }
-
-      wrap.innerHTML = ENERGY_LEVELS.map(e => {
-        const selected = current > 0 && e.level <= current;
-        return `
-          <button type="button" onclick="setEnergy(${e.level})"
-            class="flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border text-xs transition
-            ${selected ? 'bg-sage border-sageDark/60 text-sageDark font-semibold shadow-sm' : 'bg-cream/60 border-borderSoft text-muted hover:bg-sand/60'}">
-            <span class="text-base leading-none">🥄</span>
-            <span class="text-[11px] mt-1">${e.level}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function setEnergy(level) {
-      const data = getDayData(selectedDateKey);
-      data.energy = data.energy === level ? 0 : level;
-      saveState();
-      renderEnergy();
+      renderCompanionsModal();
       renderCompanionCorner();
       syncRoamingPets();
-      if (data.energy === 5) {
-        spawnParticles(['✨', '🌿'], 6);
-        showToast('All 5 spoons! Celestial Luna Moth drifted in ✨');
-      } else if (data.energy > 0 && data.energy <= 2) {
-        triggerComfortReaction('low_spoons');
-      }
-    }
-
-    function renderSleep() {
-      const wrap = document.getElementById('sleepOptions');
-      const preview = document.getElementById('sleepEmojiPreview');
-      const napBtn = document.getElementById('napToggleBtn');
-      const napIcon = document.getElementById('napCheckIcon');
-      if (!wrap) return;
-
-      const data = getDayData(selectedDateKey);
-      const active = SLEEP_OPTIONS.find(s => s.id === data.sleep);
-      if (preview) preview.textContent = active ? active.emoji : '🌙';
-
-      wrap.innerHTML = SLEEP_OPTIONS.map(s => {
-        const selected = data.sleep === s.id;
-        return `
-          <button type="button" onclick="setSleep('${s.id}')"
-            class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl border text-xs sm:text-sm transition
-            ${selected ? 'font-medium shadow-sm' : 'bg-cream/60 border-borderSoft text-muted hover:bg-sand/60'}"
-            style="${selected ? `background:${s.bg};border-color:${s.border};color:${s.text};` : ''}">
-            <span>${s.emoji}</span>
-            <span>${s.label}</span>
-          </button>
-        `;
-      }).join('');
-
-      if (napBtn && napIcon) {
-        const napOn = Boolean(data.nap);
-        napIcon.textContent = napOn ? '✓' : '○';
-        napBtn.className = `w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm transition ${
-          napOn ? 'bg-lavender/60 border-lavenderDark/40 text-lavenderDark font-medium' : 'bg-cream/60 border-borderSoft text-muted hover:bg-sand/60'
-        }`;
-      }
-    }
-
-    function setSleep(id) {
-      const data = getDayData(selectedDateKey);
-      const wasRested = data.sleep === 'rested';
-      data.sleep = data.sleep === id ? null : id;
-      if (data.sleep === 'rested') {
-        recordCompanionDay('kitten');
-      } else if (wasRested) {
-        revokeCompanionDay('kitten');
-      }
-      saveState();
-      renderSleep();
-      renderCompanionCorner();
-      updateCompanionBadge();
-      if (data.sleep === 'rough') {
-        triggerComfortReaction('rough_sleep');
-      }
-    }
-
-    function toggleNap() {
-      const data = getDayData(selectedDateKey);
-      data.nap = !data.nap;
-      saveState();
-      renderSleep();
-      if (data.nap) {
-        state.treats = (Number(state.treats) || 0) + 1;
-        saveState();
-        renderCompanionCorner();
-        showToast('Rest break logged (+1 treat)');
-      }
-    }
-
-    function renderWater() {
-      const grid = document.getElementById('waterCupsGrid');
-      const status = document.getElementById('waterStatusText');
-      const sel = document.getElementById('waterGoalSelect');
-      if (!grid) return;
-
-      const goal = Number(state.waterGoal) || 8;
-      if (sel) sel.value = String(goal);
-      const data = getDayData(selectedDateKey);
-      const count = Math.max(0, Number(data.water) || 0);
-
-      grid.innerHTML = Array.from({ length: goal }, (_, i) => {
-        const idx = i + 1;
-        const filled = idx <= count;
-        return `
-          <button type="button" onclick="setWater(${idx})" aria-label="Cup ${idx}"
-            class="w-10 h-12 rounded-xl border flex items-end justify-center overflow-hidden transition relative
-            ${filled ? 'border-slateDark/60 bg-slateSoft/50' : 'border-borderSoft bg-cream/60 hover:bg-sand/60'}">
-            <div class="water-fill w-full ${filled ? 'bg-slateDark/45' : 'bg-transparent'}" style="height:${filled ? '100%' : '0%'}"></div>
-            <span class="relative z-10 text-[11px] font-medium mb-1.5 ${filled ? 'text-ink' : 'text-muted'}">${idx}</span>
-          </button>
-        `;
-      }).join('');
-
-      if (status) status.textContent = `${count} of ${goal} cups logged`;
-    }
-
-    function setWater(cups) {
-      const data = getDayData(selectedDateKey);
-      const goal = Number(state.waterGoal) || 8;
-      const prev = Number(data.water) || 0;
-      data.water = prev === cups ? cups - 1 : cups;
-      if (data.water < 0) data.water = 0;
-
-      if (data.water >= goal && prev < goal) {
-        state.treats = (Number(state.treats) || 0) + 1;
-        recordCompanionDay('koi');
-        showToast('Hydration goal met! Pond Koi stopped by (+1 treat)');
-      } else if (data.water < goal && prev >= goal) {
-        revokeCompanionDay('koi');
-      }
-      saveState();
-      renderWater();
-      renderCompanionCorner();
-      updateCompanionBadge();
-    }
-
-    function changeWaterGoal(val) {
-      state.waterGoal = Number(val) || 8;
-      saveState();
-      renderWater();
-    }
-
-    function resetWaterToday() {
-      const data = getDayData(selectedDateKey);
-      const goal = Number(state.waterGoal) || 8;
-      const hadGoal = (Number(data.water) || 0) >= goal;
-      data.water = 0;
-      if (hadGoal) revokeCompanionDay('koi');
-      saveState();
-      renderWater();
-      renderCompanionCorner();
-      updateCompanionBadge();
     }
 
     function recordCompanionDay(type) {
@@ -1790,12 +1378,13 @@
         list.push(selectedDateKey);
         state.companionDays[type] = list;
       }
-      if (list.length >= 7) {
-        state.companions = state.companions || {};
+      if (list.length >= 7 && !state.companions[type]) {
         state.companions[type] = true;
+        const meta = COMPANION_META.find(c => c.id === type);
+        showToast(`${meta ? meta.name : type} moved in forever! 🏡`);
+        spawnParticles(['💛', '✨', '🌿'], 8);
       }
       if (list.length >= 14) {
-        state.companionVariations = state.companionVariations || {};
         state.companionVariations[type] = true;
       }
     }
@@ -1803,71 +1392,61 @@
     function revokeCompanionDay(type) {
       state.companionDays = state.companionDays || {};
       const list = Array.isArray(state.companionDays[type]) ? state.companionDays[type] : [];
-      const next = list.filter(k => k !== selectedDateKey);
-      state.companionDays[type] = next;
-      if (next.length < 7 && state.companions) {
+      const filtered = list.filter(d => d !== selectedDateKey);
+      state.companionDays[type] = filtered;
+      if (filtered.length < 7 && state.companions) {
         state.companions[type] = false;
       }
-      if (next.length < 14 && state.companionVariations) {
+      if (filtered.length < 14 && state.companionVariations) {
         state.companionVariations[type] = false;
       }
     }
 
     function renderHabits() {
-      const listEl = document.getElementById('habitsList');
-      if (!listEl) return;
+      const wrap = document.getElementById('habitsList');
+      if (!wrap) return;
       const data = getDayData(selectedDateKey);
       const done = Array.isArray(data.habitsDone) ? data.habitsDone : [];
-      const visibleHabits = (state.habits || []).filter(h => !h.hidden);
+      const visible = (state.habits || []).filter(h => !h.hidden);
 
-      if (!visibleHabits.length) {
-        listEl.innerHTML = `<p class="text-xs text-muted py-2">No Little Wins shown — tap Edit list to add one.</p>`;
+      if (!visible.length) {
+        wrap.innerHTML = `<p class="text-xs text-muted">No Little Wins yet — tap Edit list to add one.</p>`;
         return;
       }
 
-      listEl.innerHTML = visibleHabits.map(h => {
-        const isDone = done.includes(h.id);
+      wrap.innerHTML = visible.map(h => {
+        const checked = done.includes(h.id);
         return `
-          <button type="button" onclick="toggleHabitDone('${h.id}', this)"
-            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm transition text-left
-            ${isDone ? 'bg-sage/55 border-sageDark/45 text-sageDark font-medium' : 'bg-cream/65 border-borderSoft text-ink hover:bg-sand/60'}">
-            <span class="flex items-center gap-2.5 min-w-0">
-              <span class="w-5 h-5 rounded-full border flex items-center justify-center text-[11px] shrink-0
-                ${isDone ? 'bg-sageDark text-cream border-sageDark' : 'border-muted/50 text-transparent'}">✓</span>
-              <span class="truncate">${escapeHtml(h.label)}</span>
-            </span>
+          <button type="button" onclick="toggleHabitDone('${h.id}')"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border text-left text-xs sm:text-sm transition
+            ${checked ? 'bg-sage/60 border-sageDark/40 text-sageDark font-medium' : 'bg-cream/65 border-borderSoft text-ink hover:bg-sand/60'}">
+            <span class="w-5 h-5 rounded-full border flex items-center justify-center text-[11px] shrink-0 ${checked ? 'bg-sageDark text-cream border-sageDark' : 'border-muted/60 text-transparent'}">✓</span>
+            <span class="flex-1">${escapeHtml(h.label)}</span>
           </button>
         `;
       }).join('');
     }
 
-    function toggleHabitDone(id, btnEl) {
+    function toggleHabitDone(id) {
       const data = getDayData(selectedDateKey);
       const done = Array.isArray(data.habitsDone) ? [...data.habitsDone] : [];
-      const idx = done.indexOf(id);
-      if (idx >= 0) done.splice(idx, 1);
-      else done.push(id);
-      data.habitsDone = done;
+      const exists = done.includes(id);
+      data.habitsDone = exists ? done.filter(x => x !== id) : [...done, id];
 
-      const visibleHabits = (state.habits || []).filter(h => !h.hidden);
-      const allDone = visibleHabits.length > 0 && visibleHabits.every(h => done.includes(h.id));
-      if (allDone) {
+      if (!exists) {
         state.treats = (Number(state.treats) || 0) + 1;
-        recordCompanionDay('fox');
-        showToast('All Little Wins done! Little Fox stopped by (+1 treat)');
-      } else {
-        revokeCompanionDay('fox');
+        showToast('Little win logged (+1 treat)');
       }
+
+      const visible = (state.habits || []).filter(h => !h.hidden);
+      const allDone = visible.length > 0 && visible.every(h => data.habitsDone.includes(h.id));
+      if (allDone) recordCompanionDay('fox');
+      else revokeCompanionDay('fox');
 
       saveState();
       renderHabits();
       renderCompanionCorner();
       updateCompanionBadge();
-      if (btnEl) {
-        btnEl.classList.remove('pulse-win');
-        void btnEl.offsetWidth;
-        btnEl.classList.add('pulse-win');
-      }
     }
 
     function renderReading() {
@@ -1878,20 +1457,21 @@
       document.querySelectorAll('.reading-pill').forEach(btn => {
         const active = btn.dataset.readState === r.state;
         btn.className = `reading-pill px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm font-medium transition text-left ${
-          active ? 'bg-lavender border-lavenderDark/50 text-lavenderDark shadow-sm' : 'bg-cream/65 border-borderSoft text-muted hover:bg-sand/60'
+          active ? 'bg-lavender/70 border-lavenderDark/50 text-lavenderDark shadow-sm' : 'bg-cream/65 border-borderSoft text-muted hover:bg-sand/60'
         }`;
       });
     }
 
     function setReadingState(val) {
-      const r = getReading(selectedDateKey);
-      const nextState = r.state === val ? null : val;
-      setReading(selectedDateKey, { ...r, state: nextState });
+      const cur = getReading(selectedDateKey);
+      const nextState = cur.state === val ? null : val;
+      setReading(selectedDateKey, { state: nextState, note: cur.note || '' });
+
       if (nextState === 'chapter') {
-        state.treats = (Number(state.treats) || 0) + 1;
         recordCompanionDay('owl');
-        showToast('Chapter logged! Book Owl stopped by (+1 treat)');
-      } else if (r.state === 'chapter') {
+        state.treats = (Number(state.treats) || 0) + 1;
+        showToast('Reading logged (+1 treat)');
+      } else {
         revokeCompanionDay('owl');
       }
       saveState();
@@ -1902,8 +1482,8 @@
     }
 
     function updateReadingNote(val) {
-      const r = getReading(selectedDateKey);
-      setReading(selectedDateKey, { ...r, note: val });
+      const cur = getReading(selectedDateKey);
+      setReading(selectedDateKey, { state: cur.state || null, note: val });
     }
 
     function renderFocus() {
@@ -1912,38 +1492,39 @@
       const data = getDayData(selectedDateKey);
       const slots = Array.isArray(data.focus) ? data.focus : createEmptyDay().focus;
 
-      wrap.innerHTML = slots.map((slot, i) => `
-        <div class="flex items-center gap-2 px-3 py-2.5 rounded-2xl border ${slot.done ? 'bg-sage/40 border-sageDark/35' : 'bg-cream/70 border-borderSoft'}">
-          <button type="button" onclick="toggleFocusDone(${i})" aria-label="Toggle priority ${i + 1}"
-            class="w-5 h-5 rounded-full border flex items-center justify-center text-[11px] shrink-0 transition
-            ${slot.done ? 'bg-sageDark text-cream border-sageDark' : 'border-muted/50 text-transparent hover:border-ink'}">✓</button>
-          <input type="text" value="${escapeHtml(slot.text || '')}" placeholder="Priority ${i + 1}..."
-            oninput="updateFocusText(${i}, this.value)"
-            class="w-full bg-transparent text-xs sm:text-sm text-ink placeholder:text-muted/60 focus:outline-none ${slot.done ? 'opacity-75' : ''}" />
-        </div>
-      `).join('');
+      wrap.innerHTML = [0, 1, 2].map(i => {
+        const slot = slots[i] || { text: '', done: false };
+        return `
+          <div class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-cream border border-borderSoft">
+            <button type="button" onclick="toggleFocusDone(${i})"
+              class="w-5 h-5 rounded-full border flex items-center justify-center text-[11px] shrink-0 transition ${slot.done ? 'bg-sageDark text-cream border-sageDark' : 'border-muted/60 text-transparent'}">✓</button>
+            <input type="text" value="${escapeHtml(slot.text || '')}" placeholder="Priority ${i + 1}..."
+              oninput="updateFocusText(${i}, this.value)"
+              class="flex-1 bg-transparent text-xs sm:text-sm text-ink placeholder:text-muted/60 focus:outline-none min-w-0" />
+          </div>
+        `;
+      }).join('');
     }
 
-    function updateFocusText(index, val) {
+    function updateFocusText(i, val) {
       const data = getDayData(selectedDateKey);
       data.focus = Array.isArray(data.focus) ? data.focus : createEmptyDay().focus;
-      data.focus[index] = { ...(data.focus[index] || { done: false }), text: val };
+      data.focus[i] = { ...(data.focus[i] || { done: false }), text: val };
       saveState();
     }
 
-    function toggleFocusDone(index) {
+    function toggleFocusDone(i) {
       const data = getDayData(selectedDateKey);
       data.focus = Array.isArray(data.focus) ? data.focus : createEmptyDay().focus;
-      const cur = data.focus[index] || { text: '', done: false };
-      cur.done = !cur.done;
-      data.focus[index] = cur;
+      const cur = data.focus[i] || { text: '', done: false };
+      const nextDone = !cur.done;
+      data.focus[i] = { ...cur, done: nextDone };
 
-      const anyDone = data.focus.some(s => s && s.done);
-      if (anyDone) {
+      if (nextDone) {
         state.treats = (Number(state.treats) || 0) + 1;
         recordCompanionDay('puppy');
-        showToast('Priority complete! Cozy Puppy stopped by (+1 treat)');
-      } else {
+        showToast('Gentle priority complete (+1 treat)');
+      } else if (!data.focus.some(f => f && f.done)) {
         revokeCompanionDay('puppy');
       }
       saveState();
@@ -1965,28 +1546,8 @@
       if (ind) {
         ind.classList.remove('opacity-0');
         clearTimeout(noteSaveTimer);
-        noteSaveTimer = setTimeout(() => ind.classList.add('opacity-0'), 1200);
+        noteSaveTimer = setTimeout(() => ind.classList.add('opacity-0'), 1400);
       }
-    }
-
-    function renderBodyCheck() {
-      const wrap = document.getElementById('bodyTags');
-      const noteEl = document.getElementById('bodyNoteInput');
-      const data = getDayData(selectedDateKey);
-      const selected = Array.isArray(data.bodyTags) ? data.bodyTags : [];
-      if (noteEl) noteEl.value = data.bodyNote || '';
-      if (!wrap) return;
-
-      wrap.innerHTML = BODY_TAGS.map(tag => {
-        const on = selected.includes(tag);
-        return `
-          <button type="button" onclick="toggleBodyTag('${escapeHtml(tag)}')"
-            class="px-3 py-1.5 rounded-full text-xs border transition
-            ${on ? 'bg-slateSoft border-slateDark/50 text-slateDark font-medium' : 'bg-cream/65 border-borderSoft text-muted hover:bg-sand/60'}">
-            ${escapeHtml(tag)}
-          </button>
-        `;
-      }).join('');
     }
 
     function toggleBodyTag(tag) {
@@ -1996,10 +1557,7 @@
       data.bodyTags = exists ? list.filter(t => t !== tag) : [...list, tag];
       saveState();
       renderBodyCheck();
-      renderCompanionCorner();
-      if (!exists && tag !== 'Calm body') {
-        triggerComfortReaction('body');
-      }
+      if (!exists && tag !== 'Calm body') triggerComfortReaction('body');
     }
 
     function updateBodyNote(val) {
@@ -2008,29 +1566,25 @@
     }
 
     function renderDailyPhoto() {
-      const data = getDayData(selectedDateKey);
-      const urlInput = document.getElementById('dailyPhotoUrl');
+      const photo = getDayData(selectedDateKey).photo || '';
+      const urlInp = document.getElementById('dailyPhotoUrl');
       const wrap = document.getElementById('dailyPhotoPreviewWrap');
       const img = document.getElementById('dailyPhotoPreview');
-      const remBtn = document.getElementById('removePhotoBtn');
-      const photo = data.photo || '';
+      const rem = document.getElementById('removePhotoBtn');
 
-      if (urlInput) urlInput.value = photo.startsWith('data:') ? '' : photo;
-      if (photo && wrap && img) {
-        img.src = photo;
-        img.onerror = () => {
-          img.src = 'https://placehold.co/800x400/23252C/9A968E?text=Cozy+Moment';
-        };
-        wrap.classList.remove('hidden');
-        if (remBtn) remBtn.classList.remove('hidden');
+      if (urlInp) urlInp.value = photo.startsWith('data:') ? '' : photo;
+      if (photo) {
+        if (img) img.src = photo;
+        if (wrap) wrap.classList.remove('hidden');
+        if (rem) rem.classList.remove('hidden');
       } else {
         if (wrap) wrap.classList.add('hidden');
-        if (remBtn) remBtn.classList.add('hidden');
+        if (rem) rem.classList.add('hidden');
       }
     }
 
     function updateDailyPhotoUrl(val) {
-      getDayData(selectedDateKey).photo = (val || '').trim();
+      getDayData(selectedDateKey).photo = val.trim();
       saveState();
       renderDailyPhoto();
     }
@@ -2045,7 +1599,6 @@
         renderDailyPhoto();
       };
       reader.readAsDataURL(file);
-      e.target.value = '';
     }
 
     function removeDailyPhoto() {
@@ -2054,70 +1607,52 @@
       renderDailyPhoto();
     }
 
-    function toggleLowEnergyMode() {
-      state.lowEnergyMode = !state.lowEnergyMode;
-      if (state.lowEnergyMode) state.windDownMode = false;
+    function setWater(cups) {
+      const data = getDayData(selectedDateKey);
+      const goal = Number(state.waterGoal) || 8;
+      const prev = Number(data.water) || 0;
+      const next = prev === cups ? cups - 1 : cups;
+      data.water = Math.max(0, next);
+      if (data.water > prev) {
+        state.treats = (Number(state.treats) || 0) + 1;
+      }
+      if (data.water >= goal) recordCompanionDay('koi');
+      else revokeCompanionDay('koi');
       saveState();
-      applyVisibilityAndEnergyMode();
+      renderWater();
+      renderCompanionCorner();
+      updateCompanionBadge();
     }
 
-    function toggleWindDownMode() {
-      state.windDownMode = !state.windDownMode;
-      if (state.windDownMode) state.lowEnergyMode = false;
+    function changeWaterGoal(val) {
+      state.waterGoal = Number(val) || 8;
+      const data = getDayData(selectedDateKey);
+      if ((Number(data.water) || 0) >= state.waterGoal) recordCompanionDay('koi');
+      else revokeCompanionDay('koi');
       saveState();
-      applyVisibilityAndEnergyMode();
+      renderWater();
+      renderCompanionCorner();
     }
 
-    function applyVisibilityAndEnergyMode() {
-      const low = Boolean(state.lowEnergyMode);
-      const wind = Boolean(state.windDownMode);
-
-      const lowBtn = document.getElementById('lowEnergyDot');
-      const lowBanner = document.getElementById('lowEnergyBanner');
-      if (lowBtn) lowBtn.className = `w-2.5 h-2.5 rounded-full transition ${low ? 'bg-sageDark' : 'bg-lavenderDark/50'}`;
-      if (lowBanner) lowBanner.classList.toggle('hidden', !low);
-
-      const windBanner = document.getElementById('windDownBanner');
-      if (windBanner) windBanner.classList.toggle('hidden', !wind);
-
-      const lowAllow = new Set(['weather', 'mood', 'reading', 'focus']);
-      const windAllow = new Set(['reading', 'sleep', 'notes']);
-
-      WIDGET_META.forEach(w => {
-        const el = document.getElementById(`widget-${w.id}`);
-        if (!el) return;
-        const userVisible = state.visibleWidgets[w.id] !== false;
-        if (!userVisible) {
-          el.classList.add('hidden');
-          return;
-        }
-        if (low) el.classList.toggle('hidden', !lowAllow.has(w.id));
-        else if (wind) el.classList.toggle('hidden', !windAllow.has(w.id));
-        else el.classList.remove('hidden');
-      });
+    function resetWaterToday() {
+      const data = getDayData(selectedDateKey);
+      data.water = 0;
+      revokeCompanionDay('koi');
+      saveState();
+      renderWater();
+      renderCompanionCorner();
+      updateCompanionBadge();
     }
 
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove('hidden');
-      if (id === 'companionsModal') renderCompanionsModal();
-      if (id === 'monthModal') renderMonthCalendar();
-      if (id === 'soundscapeModal') updateSoundscapeUI();
-      if (id === 'bookLogModal') renderBookLog();
-      if (id === 'customizeModal') renderWidgetToggles();
-      if (id === 'habitsModal') renderHabitsEditor();
-      if (id === 'summaryModal') prepareSummary();
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-      if (id === 'breathingModal') stopBreathing();
-    }
-
-    function closeOnBackdrop(e, id) {
-      if (e.target && e.target.id === id) closeModal(id);
+    function spawnRoamingBubble(x, y, text) {
+      const b = document.createElement('div');
+      b.className = 'roaming-bubble';
+      b.textContent = text;
+      const docWidth = Math.max(document.documentElement.scrollWidth, window.innerWidth);
+      b.style.left = Math.max(8, Math.min(docWidth - 190, x)) + 'px';
+      b.style.top = Math.max(8, y - 28) + 'px';
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 2200);
     }
 
     let breathTimer = null;
@@ -2144,140 +1679,33 @@
       const phase = document.getElementById('breathPhaseText');
       const sub = document.getElementById('breathSubText');
 
-      const runCycle = () => {
+      const step = () => {
         if (!breathRunning) return;
-        if (circle) { circle.style.transitionDuration = '4s'; circle.style.transform = 'scale(1.38)'; }
-        if (phase) phase.textContent = 'Inhale';
-        if (sub) sub.textContent = 'Breathe in gently for 4 seconds...';
+        phase.textContent = 'Inhale';
+        sub.textContent = 'Breathe in gently for 4 seconds...';
+        circle.style.transitionDuration = '4s';
+        circle.style.transform = 'scale(1.45)';
         breathTimer = setTimeout(() => {
           if (!breathRunning) return;
-          if (phase) phase.textContent = 'Hold';
-          if (sub) sub.textContent = 'Rest softly for 7 seconds...';
+          phase.textContent = 'Hold';
+          sub.textContent = 'Softly hold for 7 seconds...';
           breathTimer = setTimeout(() => {
             if (!breathRunning) return;
-            if (circle) { circle.style.transitionDuration = '8s'; circle.style.transform = 'scale(1)'; }
-            if (phase) phase.textContent = 'Exhale';
-            if (sub) sub.textContent = 'Let go slowly for 8 seconds...';
-            breathTimer = setTimeout(runCycle, 8000);
+            phase.textContent = 'Exhale';
+            sub.textContent = 'Let it all out slowly for 8 seconds...';
+            circle.style.transitionDuration = '8s';
+            circle.style.transform = 'scale(1)';
+            breathTimer = setTimeout(step, 8000);
           }, 7000);
         }, 4000);
       };
-      runCycle();
+      step();
     }
 
-    function getCompanionDisplayName(id) {
-      const custom = state.companionNames && state.companionNames[id];
-      if (custom && String(custom).trim()) return String(custom).trim();
-      const meta = COMPANION_META.find(c => c.id === id);
-      return meta ? meta.name : id;
-    }
-
-    function setCompanionNickname(id, val) {
-      state.companionNames = state.companionNames || {};
-      const trimmed = String(val || '').trim();
-      if (trimmed) state.companionNames[id] = trimmed;
-      else delete state.companionNames[id];
-      saveState();
-      renderCompanionCorner();
-    }
-
-    function toggleCompanionVariant(id) {
-      state.activeVariant = state.activeVariant || {};
-      state.activeVariant[id] = state.activeVariant[id] === 'variant' ? 'base' : 'variant';
-      saveState();
-      renderCompanionCorner();
-      renderCompanionsModal();
-      syncRoamingPets();
-    }
-
-    function updateCompanionBadge() {
-      const badge = document.getElementById('companionCountBadge');
-      if (!badge) return;
-      const count = COMPANION_META.filter(c => Boolean(state.companions && state.companions[c.id])).length;
-      badge.textContent = `${count}/${COMPANION_META.length}`;
-    }
-
-    function getRareVisitorSvg(type, size = 78) {
-      if (type === 'moth') {
-        return `
-          <svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g class="moth-wings">
-              <path d="M66 68 C44 26 12 32 16 66 C18 82 42 84 66 74 Z" fill="#89C4B1" stroke="#1E1F24" stroke-width="3.6" stroke-linejoin="round"/>
-              <path d="M74 68 C96 26 128 32 124 66 C122 82 98 84 74 74 Z" fill="#89C4B1" stroke="#1E1F24" stroke-width="3.6" stroke-linejoin="round"/>
-              <path d="M66 74 C44 82 32 108 50 118 C62 122 68 102 70 84 Z" fill="#B5D9CE" stroke="#1E1F24" stroke-width="3.4" stroke-linejoin="round"/>
-              <path d="M74 74 C96 82 108 108 90 118 C78 122 72 102 70 84 Z" fill="#B5D9CE" stroke="#1E1F24" stroke-width="3.4" stroke-linejoin="round"/>
-              <circle cx="42" cy="58" r="7" fill="#F5DF98" opacity="0.85"/>
-              <circle cx="98" cy="58" r="7" fill="#F5DF98" opacity="0.85"/>
-            </g>
-            <path d="M66 50 C58 32 48 26 42 28" stroke="#EDEBE6" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M74 50 C82 32 92 26 98 28" stroke="#EDEBE6" stroke-width="2.4" stroke-linecap="round"/>
-            <ellipse cx="70" cy="74" rx="7.5" ry="24" fill="#F2EFE9" stroke="#1E1F24" stroke-width="3.2"/>
-          </svg>
-        `;
-      }
-      return '';
-    }
-
-    function renderCompanionsModal() {
-      const grid = document.getElementById('companionsGrid');
-      if (!grid) return;
-      grid.innerHTML = COMPANION_META.map(c => {
-        const unlocked = Boolean(state.companions && state.companions[c.id]);
-        const visitedToday = Array.isArray(state.companionDays && state.companionDays[c.id])
-          && state.companionDays[c.id].includes(selectedDateKey);
-        const varUnlocked = Boolean(state.companionVariations && state.companionVariations[c.id]);
-        const rawDays = getRawCompanionDays(c.id);
-        const daysCount = Math.min(7, rawDays);
-        const activeVar = (state.activeVariant && state.activeVariant[c.id]) || 'base';
-        const displayName = getCompanionDisplayName(c.id);
-        const customName = (state.companionNames && state.companionNames[c.id]) || '';
-        const fp = getFriendshipInfo(c.id);
-        return `
-          <div class="p-3.5 rounded-2xl border flex flex-col items-center text-center ${unlocked || visitedToday ? 'bg-cream border-borderSoft' : 'bg-cream/40 border-borderSoft/50 opacity-75'}">
-            ${unlocked || visitedToday
-              ? `<button type="button" onclick="petCompanion('${c.id}', this)" class="active:scale-95 transition">${getCompanionSvg(c.id, 78)}</button>`
-              : `<div class="w-[78px] h-[78px] rounded-2xl bg-sand/70 flex items-center justify-center text-sm font-medium text-muted">${daysCount}/7</div>`
-            }
-            <p class="text-xs font-semibold text-ink mt-1.5">${escapeHtml(displayName)}</p>
-            ${unlocked ? `
-              <input type="text" value="${escapeHtml(customName)}" placeholder="Nickname..."
-                oninput="setCompanionNickname('${c.id}', this.value)"
-                class="mt-1 w-full px-2 py-1 rounded-lg bg-sand/60 border border-borderSoft text-[11px] text-center text-ink placeholder:text-muted/60 focus:outline-none focus:ring-1 focus:ring-sageDark" />
-            ` : ''}
-            <p class="text-[11px] text-muted mt-0.5 leading-snug">
-              ${!unlocked
-                ? `${daysCount}/7 days${visitedToday ? ' · Visiting today!' : ` · ${c.unlockHint}`}`
-                : varUnlocked
-                  ? `${c.variantName} unlocked!`
-                  : `${Math.min(14, rawDays)}/14 days to unlock ${c.variantName}`}
-            </p>
-            ${unlocked ? `
-              <div class="w-full mt-2 px-1">
-                <div class="flex items-center justify-between text-[10px] text-muted mb-1">
-                  <span>Friendship Lv.${fp.level}</span>
-                  <span>${fp.label}</span>
-                </div>
-                <div class="w-full h-1.5 rounded-full bg-sand overflow-hidden">
-                  <div class="h-full rounded-full bg-sageDark transition-all duration-300" style="width:${fp.pct}%"></div>
-                </div>
-              </div>
-            ` : ''}
-            ${unlocked || visitedToday ? `
-              <button type="button" onclick="feedCompanion('${c.id}', this)"
-                class="mt-2 px-3 py-1 rounded-full text-[10px] font-medium bg-peach/80 text-peachDark hover:bg-peach transition">
-                Give treat
-              </button>
-            ` : ''}
-            ${varUnlocked ? `
-              <button type="button" onclick="toggleCompanionVariant('${c.id}')"
-                class="mt-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium bg-lavender/70 text-lavenderDark hover:bg-lavender transition">
-                Switch: ${activeVar === 'variant' ? 'Classic' : c.variantName}
-              </button>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-    }
+    const STORAGE_KEY_REF = STORAGE_KEY;
+    const BOOK_LOG_KEY_REF = BOOK_LOG_KEY;
+    const READING_PREFIX_REF = READING_PREFIX;
+    const DEFAULT_DATE_KEY_REF = DEFAULT_DATE_KEY;
     const COMPANION_META = [
       { id: 'kitten', name: 'Charcoal Kitten', variantName: 'Calico Kitten', unlockHint: 'Log "Rested" in Sleep & Rest Check', reaction: 'Purrr... *slow blink*' },
       { id: 'owl',    name: 'Book Owl',        variantName: 'Snowy Owl',     unlockHint: 'Log "1+ chapter" in Daily Reading',   reaction: 'Hoo! Turning a cozy page.' },
@@ -2291,15 +1719,10 @@
       return list.length;
     }
 
-    function getCompanionProgress(type) {
-      return Math.min(7, getRawCompanionDays(type));
-    }
-
     const FRIENDSHIP_MAX_XP = 100;
     function getFriendshipInfo(id) {
       const xp = Math.max(0, Math.min(FRIENDSHIP_MAX_XP, Number(state.friendship && state.friendship[id]) || 0));
-      let level = 1;
-      let label = 'New pal';
+      let level = 1, label = 'New pal';
       if (xp >= 80) { level = 5; label = 'Bestie · very calm'; }
       else if (xp >= 60) { level = 4; label = 'Trusted · gentle'; }
       else if (xp >= 40) { level = 3; label = 'Cozy · calmer'; }
@@ -2310,8 +1733,7 @@
     function addFriendshipXp(id, amount) {
       state.friendship = state.friendship || {};
       const before = getFriendshipInfo(id);
-      const nextXp = Math.min(FRIENDSHIP_MAX_XP, (Number(state.friendship[id]) || 0) + amount);
-      state.friendship[id] = nextXp;
+      state.friendship[id] = Math.min(FRIENDSHIP_MAX_XP, (Number(state.friendship[id]) || 0) + amount);
       const after = getFriendshipInfo(id);
       if (after.level > before.level) {
         const meta = COMPANION_META.find(c => c.id === id);
@@ -2324,143 +1746,93 @@
       const useVar = forceVariant ? forceVariant === 'variant' : (state.activeVariant && state.activeVariant[type] === 'variant');
       if (type === 'kitten') {
         const bodyFill = useVar ? '#F2EFE9' : '#50535A';
-        const darkFill = useVar ? '#3D4047' : '#3B3E45';
         const bellyFill = useVar ? '#FAF8F4' : '#71757E';
-        const earInner = useVar ? '#E8A7A7' : '#8C6D73';
         const irisColor = useVar ? '#8AB891' : '#E5C07B';
         const tailFill = useVar ? '#D98254' : '#50535A';
-        const patchA = useVar ? '<path d="M74 88 C86 82 98 92 94 106 C86 112 72 104 74 88 Z" fill="#D98254" opacity="0.92"/>' : '';
-        const patchB = useVar ? '<path d="M52 50 C54 34 68 30 74 44 C66 52 56 54 52 50 Z" fill="#3B3E45" opacity="0.92"/>' : '';
         return `
           <svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Soft curled tail with fluffy tip -->
             <g class="refined-tail">
               <path d="M48 112 C22 114 14 92 22 68 C26 56 22 44 31 40 C40 36 47 48 43 63 C39 78 41 96 52 104 Z" fill="${tailFill}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
-              <path d="M31 44 C36 48 37 56 35 66" stroke="#1E1F24" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/>
-              ${useVar ? '<path d="M23 64 C26 54 24 44 31 40 C37 38 41 44 41 52 Z" fill="#3B3E45" opacity="0.85"/>' : ''}
             </g>
-            <!-- Compact sitting body -->
             <path d="M48 112 C48 86 56 68 72 67 C90 66 105 79 107 112 C107 118 100 120 92 120 L58 120 C51 120 48 118 48 112 Z" fill="${bodyFill}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
-            ${patchA}
-            <!-- Cozy chest fur -->
             <ellipse cx="82" cy="96" rx="14" ry="16" fill="${bellyFill}" opacity="0.85"/>
-            <path d="M76 88 Q80 92 84 88 M78 96 Q82 99 86 96" stroke="${darkFill}" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
-            <!-- Tucked paws with tiny toe beans -->
-            <ellipse cx="64" cy="116" rx="8" ry="5.5" fill="${bellyFill}" stroke="#1E1F24" stroke-width="3"/>
-            <ellipse cx="90" cy="116" rx="8.5" ry="5.5" fill="${bellyFill}" stroke="#1E1F24" stroke-width="3"/>
-            <path d="M62 117 V114 M66 117 V114 M88 117 V114 M92 117 V114" stroke="#1E1F24" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
-            <!-- Expressive head & pointed ears -->
             <path d="M51 54 C46 39 50 25 57 21 C62 18 70 26 76 32 C84 26 93 19 99 24 C104 29 106 41 109 54 C113 69 104 80 84 81 C63 82 47 71 51 54 Z" fill="${bodyFill}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
-            ${patchB}
-            <!-- Soft inner ears -->
-            <path d="M57 44 L56 29 L67 37 Z" fill="${earInner}" stroke="#1E1F24" stroke-width="2" stroke-linejoin="round" opacity="0.85"/>
-            <path d="M90 36 L98 28 L100 43 Z" fill="${earInner}" stroke="#1E1F24" stroke-width="2" stroke-linejoin="round" opacity="0.85"/>
-            <!-- Layered eyes with golden/sage irises & catchlights -->
             <circle cx="72" cy="56" r="8" fill="${irisColor}" stroke="#1E1F24" stroke-width="2.8"/>
             <circle cx="96" cy="55" r="7.5" fill="${irisColor}" stroke="#1E1F24" stroke-width="2.8"/>
             <ellipse cx="72.5" cy="56" rx="4" ry="5" fill="#1E1F24"/>
             <ellipse cx="96.2" cy="55" rx="3.8" ry="4.8" fill="#1E1F24"/>
             <circle cx="74.5" cy="53.5" r="2" fill="#FFFFFF"/>
             <circle cx="98" cy="52.5" r="1.8" fill="#FFFFFF"/>
-            <circle cx="70.5" cy="58" r="0.9" fill="#FFFFFF" opacity="0.75"/>
-            <circle cx="94.5" cy="57" r="0.9" fill="#FFFFFF" opacity="0.75"/>
-            <!-- Soft cheek blushes -->
-            <ellipse cx="62" cy="64" rx="5" ry="2.8" fill="#E8A7A7" opacity="0.35"/>
-            <ellipse cx="104" cy="63" rx="4.5" ry="2.5" fill="#E8A7A7" opacity="0.35"/>
-            <!-- Tiny triangle nose & delicate smile -->
             <path d="M82 62 L88 62 L85 66 Z" fill="#D98B96" stroke="#1E1F24" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M85 66 C85 70 81 71 79 69 M85 66 C85 70 89 71 91 69" stroke="#1E1F24" stroke-width="2.2" stroke-linecap="round"/>
-            <!-- Fine curved whiskers -->
-            <path d="M62 60 Q54 58 49 60 M63 64 Q54 65 48 68" stroke="#1E1F24" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
-            <path d="M106 59 Q114 57 120 59 M106 63 Q115 64 121 67" stroke="#1E1F24" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
           </svg>
         `;
       }
       if (type === 'owl') {
         const owlBody = useVar ? '#ECE9E2' : '#5E5869';
         const owlDark = useVar ? '#C9C4BA' : '#433E4D';
-        const owlBelly = useVar ? '#F7F5F0' : '#DED9D2';
-        const eyeRing = useVar ? '#DFDCD5' : '#857E91';
         const irisColor = useVar ? '#D9A74A' : '#E8B858';
         return `
           <svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Soft feathered ear tufts -->
-            <path d="M44 40 C36 28 36 18 42 15 C48 20 53 26 57 34 Z" fill="${owlDark}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
-            <path d="M96 40 C104 28 104 18 98 15 C92 20 87 26 83 34 Z" fill="${owlDark}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
-            <!-- Main rounded owl body -->
             <path d="M36 74 C36 44 50 28 70 28 C90 28 104 44 104 74 C104 98 92 110 70 110 C48 110 36 98 36 74 Z" fill="${owlBody}" stroke="#1E1F24" stroke-width="5" stroke-linejoin="round"/>
-            <!-- Folded scalloped wings -->
-            <g class="owl-wing-left">
-              <path d="M40 58 C27 66 24 88 38 102 C43 96 46 86 44 74 Z" fill="${owlDark}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
-              <path d="M35 76 C38 78 40 81 42 84 M33 86 C36 88 39 91 40 94" stroke="#1E1F24" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
-            </g>
-            <g class="owl-wing-right">
-              <path d="M100 58 C113 66 116 88 102 102 C97 96 94 86 96 74 Z" fill="${owlDark}" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
-              <path d="M105 76 C102 78 100 81 98 84 M107 86 C104 88 101 91 100 94" stroke="#1E1F24" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
-            </g>
-            <!-- Soft oval belly with subtle feather scallops -->
-            <ellipse cx="70" cy="84" rx="22" ry="21" fill="${owlBelly}" opacity="0.92"/>
-            <path d="M58 76 Q62 80 66 76 M74 76 Q78 80 82 76" stroke="${owlDark}" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
-            <path d="M54 84 Q58 88 62 84 M66 84 Q70 88 74 84 M78 84 Q82 88 86 84" stroke="${owlDark}" stroke-width="2.2" stroke-linecap="round" opacity="0.5"/>
-            <path d="M60 92 Q64 96 68 92 M72 92 Q76 96 80 92" stroke="${owlDark}" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
-            <!-- Heart-shaped facial disc -->
-            <path d="M44 52 C44 40 58 37 70 46 C82 37 96 40 96 52 C96 66 84 72 70 69 C56 72 44 66 44 52 Z" fill="${owlBelly}" stroke="${eyeRing}" stroke-width="2.5"/>
-            <!-- Expressive layered eyes -->
+            <g class="owl-wing-left"><path d="M40 58 C27 66 24 88 38 102 C43 96 46 86 44 74 Z" fill="${owlDark}" stroke="#1E1F24" stroke-width="4.5"/></g>
+            <g class="owl-wing-right"><path d="M100 58 C113 66 116 88 102 102 C97 96 94 86 96 74 Z" fill="${owlDark}" stroke="#1E1F24" stroke-width="4.5"/></g>
             <circle cx="57" cy="54" r="9.5" fill="${irisColor}" stroke="#1E1F24" stroke-width="3.2"/>
             <circle cx="83" cy="54" r="9.5" fill="${irisColor}" stroke="#1E1F24" stroke-width="3.2"/>
             <circle cx="57" cy="54" r="5" fill="#1E1F24"/>
             <circle cx="83" cy="54" r="5" fill="#1E1F24"/>
-            <circle cx="59.2" cy="51.8" r="2" fill="#FFFFFF"/>
-            <circle cx="85.2" cy="51.8" r="2" fill="#FFFFFF"/>
-            <circle cx="55.2" cy="56" r="1" fill="#FFFFFF" opacity="0.8"/>
-            <circle cx="81.2" cy="56" r="1" fill="#FFFFFF" opacity="0.8"/>
-            <!-- Curved gentle beak -->
-            <path d="M65.5 60 C68 58 72 58 74.5 60 L70 70 Z" fill="#E6A16E" stroke="#1E1F24" stroke-width="3" stroke-linejoin="round"/>
-            <!-- Cozy talons gripping the book -->
-            <path d="M56 105 C56 101 60 101 60 105 M60 105 C60 101 64 101 64 105" stroke="#D99B66" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M76 105 C76 101 80 101 80 105 M80 105 C80 101 84 101 84 105" stroke="#D99B66" stroke-width="3.5" stroke-linecap="round"/>
-            <!-- Detailed open book -->
-            <path d="M40 116 L70 121 L100 116 L97 104 L70 108 L43 104 Z" fill="#4A5D6E" stroke="#1E1F24" stroke-width="3.5" stroke-linejoin="round"/>
-            <path d="M44 114 L70 118 L70 106 L46 102 Z" fill="#F2EFE9" stroke="#1E1F24" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M96 114 L70 118 L70 106 L94 102 Z" fill="#F2EFE9" stroke="#1E1F24" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M50 107 L65 109 M50 111 L65 113 M75 109 L90 107 M75 113 L90 111" stroke="#9A968E" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M65.5 60 C68 58 72 58 74.5 60 L70 70 Z" fill="#E6A16E" stroke="#1E1F24" stroke-width="3"/>
           </svg>
         `;
       }
       if (type === 'koi') {
         const koiBody = useVar ? '#F5DF98' : '#F4F1EC';
-        const koiFin = useVar ? '#FBECC0' : '#E3E8EC';
         const koiSpotA = useVar ? '#D97B38' : '#E28466';
-        const koiSpotB = useVar ? '#B85A26' : '#C75D44';
         return `
           <svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Gentle pond ripples -->
-            <ellipse cx="70" cy="70" rx="58" ry="34" fill="#1B2F3C" stroke="#7AA4BA" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.5"/>
-            <ellipse cx="70" cy="70" rx="46" ry="25" stroke="#9AC0D4" stroke-width="1.2" opacity="0.3"/>
             <g class="koi-swim">
-              <!-- Flowing pectoral & ventral fins -->
-              <path d="M74 52 C68 34 52 30 44 38 C52 44 58 50 62 56 Z" fill="${koiFin}" stroke="#1E1F24" stroke-width="3" stroke-linejoin="round" opacity="0.9"/>
-              <path d="M74 88 C68 106 52 110 44 102 C52 96 58 90 62 84 Z" fill="${koiFin}" stroke="#1E1F24" stroke-width="3" stroke-linejoin="round" opacity="0.9"/>
-              <!-- Graceful ribbon tail fin -->
-              <path d="M40 70 C28 56 18 48 12 52 C20 62 22 70 12 88 C18 92 28 84 40 70 Z" fill="${koiFin}" stroke="#1E1F24" stroke-width="3.5" stroke-linejoin="round"/>
-              <path d="M36 68 Q26 62 18 58 M36 72 Q26 78 18 82" stroke="${koiSpotA}" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
-              <!-- Sculpted koi body -->
-              <path d="M36 70 C50 45 92 44 114 70 C92 96 50 95 36 70 Z" fill="${koiBody}" stroke="#1E1F24" stroke-width="4.2" stroke-linejoin="round"/>
-              <!-- Calico / Kohaku markings -->
+              <path d="M36 70 C50 45 92 44 114 70 C92 96 50 95 36 70 Z" fill="${koiBody}" stroke="#1E1F24" stroke-width="4.2"/>
               <path d="M56 53 C68 48 84 54 78 68 C72 78 54 72 56 53 Z" fill="${koiSpotA}" opacity="0.92"/>
-              <path d="M88 57 C98 60 100 72 90 77 C84 74 82 63 88 57 Z" fill="${koiSpotB}" opacity="0.88"/>
-              <path d="M44 74 C52 70 58 76 54 84 C48 84 42 80 44 74 Z" fill="${koiSpotA}" opacity="0.8"/>
-              <!-- Subtle layered scale scallops -->
-              <path d="M64 64 Q67 68 70 64 M70 72 Q73 76 76 72 M58 70 Q61 74 64 70" stroke="#1E1F24" stroke-width="1.5" stroke-linecap="round" opacity="0.22"/>
-              <!-- Delicate dorsal ridge line -->
-              <path d="M52 70 Q74 66 96 70" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
-              <!-- Cute expressive eyes & tiny whiskers -->
               <circle cx="99" cy="61" r="3.4" fill="#1E1F24"/>
               <circle cx="99" cy="79" r="3.4" fill="#1E1F24"/>
-              <circle cx="100.2" cy="59.8" r="1.2" fill="#FFFFFF"/>
-              <circle cx="100.2" cy="77.8" r="1.2" fill="#FFFFFF"/>
-              <path d="M111 66 Q118 62 121 64 M111 74 Q118 78 121 76" stroke="${koiSpotA}" stroke-width="2" stroke-linecap="round"/>
             </g>
+          </svg>
+        `;
+      }
+      if (type === 'fox') {
+        const foxBody = useVar ? '#F2EFE9' : '#D97B48';
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="70" cy="84" rx="30" ry="26" fill="${foxBody}" stroke="#1E1F24" stroke-width="4.2"/>
+            <path d="M44 62 L38 28 L66 50 Z" fill="${foxBody}" stroke="#1E1F24" stroke-width="4"/>
+            <path d="M96 62 L102 28 L74 50 Z" fill="${foxBody}" stroke="#1E1F24" stroke-width="4"/>
+            <circle cx="58" cy="78" r="4.5" fill="#1E1F24"/>
+            <circle cx="82" cy="78" r="4.5" fill="#1E1F24"/>
+            <circle cx="70" cy="88" r="4" fill="#1E1F24"/>
+          </svg>
+        `;
+      }
+      const pupBody = useVar ? '#E8C266' : '#B8926A';
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="70" cy="84" rx="30" ry="26" fill="${pupBody}" stroke="#1E1F24" stroke-width="4.2"/>
+          <ellipse cx="42" cy="76" rx="10" ry="20" fill="#7D5A3C" stroke="#1E1F24" stroke-width="3.5"/>
+          <ellipse cx="98" cy="76" rx="10" ry="20" fill="#7D5A3C" stroke="#1E1F24" stroke-width="3.5"/>
+          <circle cx="59" cy="78" r="4.5" fill="#1E1F24"/>
+          <circle cx="81" cy="78" r="4.5" fill="#1E1F24"/>
+          <ellipse cx="70" cy="88" rx="6" ry="4.5" fill="#1E1F24"/>
+        </svg>
+      `;
+    }
+
+    function getRareVisitorSvg(type, size = 78) {
+      if (type === 'moth') {
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g class="moth-wings">
+              <path d="M66 68 C44 26 12 32 16 66 C18 82 42 84 66 74 Z" fill="#89C4B1" stroke="#1E1F24" stroke-width="3.6"/>
+              <path d="M74 68 C96 26 128 32 124 66 C122 82 98 84 74 74 Z" fill="#89C4B1" stroke="#1E1F24" stroke-width="3.6"/>
+            </g>
+            <ellipse cx="70" cy="74" rx="7.5" ry="24" fill="#F2EFE9" stroke="#1E1F24" stroke-width="3.2"/>
           </svg>
         `;
       }
@@ -2468,97 +1840,13 @@
     }
 
     const WEATHER_VISITORS = [
-      {
-        id: 'snowman',
-        name: 'Cozy Snowman',
-        weather: 'snowy',
-        temps: ['freezing'],
-        accent: '#8EB2C4',
-        lines: [
-          'bundle up softly today ❄️',
-          'even frosty days hold warmth',
-          'no rush — melt into the moment',
-          'you are doing cool things, gently',
-        ],
-      },
-      {
-        id: 'frog',
-        name: 'Umbrella Frog',
-        weather: 'rainy',
-        temps: ['cold', 'crisp'],
-        accent: '#76B59C',
-        lines: [
-          'pitter-patter… take it slow 🐸',
-          'rainy days are for cozy tea',
-          'it is okay to stay sheltered today',
-          'little ribbit of encouragement!',
-        ],
-      },
-      {
-        id: 'bee',
-        name: 'Honey Bumblebee',
-        weather: 'sunny',
-        temps: ['warm'],
-        accent: '#E5C07B',
-        lines: [
-          'you are sweet just as you are 🐝',
-          'small sips of sunshine count',
-          'buzzing by to say you’re enough',
-          'rest in the warm patch for a bit',
-        ],
-      },
-      {
-        id: 'leafsprite',
-        name: 'Leaf Sprite',
-        weather: 'windy',
-        temps: ['crisp', 'mild'],
-        accent: '#D99457',
-        lines: [
-          'let the breeze carry the extra 🍂',
-          'change can feel gentle too',
-          'drifting right along with you',
-          'unclench your shoulders, friend',
-        ],
-      },
-      {
-        id: 'cloudpuff',
-        name: 'Cloud Puff',
-        weather: 'stormy',
-        temps: ['mild', 'cold', 'crisp'],
-        accent: '#B6A8D6',
-        lines: [
-          'storms pass — you’re safe here ☁️',
-          'soft rumble, softer heart',
-          'just holding space with you',
-          'even clouds need to let it out',
-        ],
-      },
-      {
-        id: 'butterfly',
-        name: 'Daydream Butterfly',
-        weather: 'partly',
-        temps: ['mild', 'warm'],
-        accent: '#D9A7C7',
-        lines: [
-          'you don’t have to rush blooming 🦋',
-          'a little light, a little shade',
-          'gentle pace is still progress',
-          'floating by with quiet pride',
-        ],
-      },
-      {
-        id: 'gecko',
-        name: 'Sunlit Gecko',
-        weather: 'sunny',
-        temps: ['hot'],
-        accent: '#9CCBA7',
-        lines: [
-          'stay cool & sip some water 🦎',
-          'basking in tiny victories today',
-          'shade breaks are totally valid',
-          'slow movements on warm days',
-        ],
-      },
+      { id: 'snowman', name: 'Cozy Snowman', weather: 'snowy', temps: ['freezing'], accent: '#8EB2C4', lines: ['bundle up softly today ❄️', 'even frosty days hold warmth'] },
+      { id: 'frog', name: 'Umbrella Frog', weather: 'rainy', temps: ['cold', 'crisp'], accent: '#76B59C', lines: ['pitter-patter… take it slow 🐸', 'rainy days are for cozy tea'] },
+      { id: 'bee', name: 'Honey Bumblebee', weather: 'sunny', temps: ['warm'], accent: '#E5C07B', lines: ['you are sweet just as you are 🐝', 'small sips of sunshine count'] },
+      { id: 'leafsprite', name: 'Leaf Sprite', weather: 'windy', temps: ['crisp', 'mild'], accent: '#D99457', lines: ['let the breeze carry the extra 🍂', 'unclench your shoulders, friend'] },
+      { id: 'cloudpuff', name: 'Cloud Puff', weather: 'stormy', temps: ['mild', 'cold', 'crisp'], accent: '#B6A8D6', lines: ['storms pass — you’re safe here ☁️', 'just holding space with you'] },
+      { id: 'butterfly', name: 'Daydream Butterfly', weather: 'partly', temps: ['mild', 'warm'], accent: '#D9A7C7', lines: ['you don’t have to rush blooming 🦋', 'gentle pace is still progress'] },
+      { id: 'gecko', name: 'Sunlit Gecko', weather: 'sunny', temps: ['hot'], accent: '#9CCBA7', lines: ['stay cool & sip some water 🦎', 'basking in tiny victories today'] },
     ];
 
     function getActiveWeatherVisitor() {
@@ -2580,220 +1868,24 @@
     }
 
     function getWeatherVisitorSvg(id, size = 72) {
-      if (id === 'snowman') {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Cozy twig arms with tiny mittens -->
-          <path d="M38 82 L16 68 M22 72 L18 62 M24 73 L14 74" stroke="#6E4E37" stroke-width="4" stroke-linecap="round"/>
-          <path d="M102 82 L124 68 M118 72 L122 62 M116 73 L126 74" stroke="#6E4E37" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="15" cy="67" r="5" fill="#D96B6B" stroke="#1E1F24" stroke-width="2.5"/>
-          <circle cx="125" cy="67" r="5" fill="#D96B6B" stroke="#1E1F24" stroke-width="2.5"/>
-          <!-- Layered snowballs with cool shadow shading -->
-          <ellipse cx="70" cy="119" rx="34" ry="7" fill="#1E1F24" opacity="0.2"/>
-          <circle cx="70" cy="92" r="29" fill="#F4F7FA" stroke="#1E1F24" stroke-width="4.5"/>
-          <path d="M44 96 C49 114 91 114 96 96 C90 109 50 109 44 96 Z" fill="#D5E3EE" opacity="0.8"/>
-          <circle cx="70" cy="54" r="21" fill="#F4F7FA" stroke="#1E1F24" stroke-width="4.5"/>
-          <path d="M51 58 C55 70 85 70 89 58 C83 66 57 66 51 58 Z" fill="#D5E3EE" opacity="0.75"/>
-          <!-- Cozy knit scarf with fringed tail -->
-          <path d="M49 69 Q70 79 91 69" stroke="#C95959" stroke-width="10" stroke-linecap="round"/>
-          <path d="M49 69 Q70 79 91 69" stroke="#E07A7A" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 6" opacity="0.85"/>
-          <path d="M84 72 L91 96 L80 98 L75 74 Z" fill="#C95959" stroke="#1E1F24" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M81 98 L81 103 M85 97 L86 102 M89 96 L91 101" stroke="#EDEBE6" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- Expressive eyes with catchlights & rosy cheeks -->
-          <circle cx="62" cy="50" r="3.8" fill="#1E1F24"/>
-          <circle cx="78" cy="50" r="3.8" fill="#1E1F24"/>
-          <circle cx="63.3" cy="48.8" r="1.3" fill="#FFFFFF"/>
-          <circle cx="79.3" cy="48.8" r="1.3" fill="#FFFFFF"/>
-          <ellipse cx="55" cy="56" rx="4.5" ry="2.6" fill="#E8A7A7" opacity="0.5"/>
-          <ellipse cx="85" cy="56" rx="4.5" ry="2.6" fill="#E8A7A7" opacity="0.5"/>
-          <!-- Sculpted carrot nose -->
-          <path d="M70 53 L87 58 L70 61 Z" fill="#E89A4E" stroke="#1E1F24" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M75 55 V59 M80 56.5 V59" stroke="#B86B27" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
-          <!-- Coal buttons & sweet smile -->
-          <path d="M64 62 Q70 66 76 62" stroke="#1E1F24" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="70" cy="86" r="3.2" fill="#2B2E36"/>
-          <circle cx="70" cy="99" r="3.2" fill="#2B2E36"/>
-          <!-- Dapper top hat with holly berry sprig -->
-          <path d="M46 37 Q70 42 94 37" stroke="#2D3038" stroke-width="6.5" stroke-linecap="round"/>
-          <path d="M54 37 L57 16 Q70 13 83 16 L86 37 Z" fill="#3D404A" stroke="#1E1F24" stroke-width="3.5" stroke-linejoin="round"/>
-          <path d="M55 32 Q70 35 85 32" stroke="#C95959" stroke-width="4.5" stroke-linecap="round"/>
-          <circle cx="80" cy="30" r="2.8" fill="#E85D5D"/>
-          <circle cx="84" cy="32" r="2.4" fill="#E85D5D"/>
-          <path d="M76 28 Q72 22 79 22 Z" fill="#7AB089"/>
-        </svg>`;
-      }
-      if (id === 'frog') {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Leaf umbrella with ribbed veins & tiny raindrops -->
-          <path d="M22 50 C34 18 106 18 118 50 Q70 40 22 50 Z" fill="#6AA88E" stroke="#1E1F24" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M70 24 V44 M54 29 L58 43 M86 29 L82 43" stroke="#467A64" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-          <path d="M26 52 Q24 58 26 60 Q28 58 26 52 Z" fill="#8EB2C4"/>
-          <path d="M114 54 Q112 60 114 62 Q116 60 114 54 Z" fill="#8EB2C4"/>
-          <!-- Wooden umbrella handle -->
-          <path d="M70 45 V84" stroke="#6E4E37" stroke-width="4" stroke-linecap="round"/>
-          <!-- Plump frog body & cozy cream belly -->
-          <ellipse cx="70" cy="116" rx="30" ry="6.5" fill="#1E1F24" opacity="0.2"/>
-          <ellipse cx="70" cy="96" rx="28" ry="22" fill="#86C298" stroke="#1E1F24" stroke-width="4.2"/>
-          <ellipse cx="70" cy="100" rx="19" ry="15" fill="#E9EFE2" opacity="0.92"/>
-          <!-- Cute webbed feet -->
-          <ellipse cx="46" cy="112" rx="10" ry="5" fill="#6FA880" stroke="#1E1F24" stroke-width="3"/>
-          <ellipse cx="94" cy="112" rx="10" ry="5" fill="#6FA880" stroke="#1E1F24" stroke-width="3"/>
-          <!-- Expressive frog head & raised eye bumps -->
-          <circle cx="53" cy="71" r="10.5" fill="#86C298" stroke="#1E1F24" stroke-width="4"/>
-          <circle cx="87" cy="71" r="10.5" fill="#86C298" stroke="#1E1F24" stroke-width="4"/>
-          <ellipse cx="70" cy="83" rx="26" ry="16" fill="#86C298"/>
-          <circle cx="53" cy="70" r="6" fill="#E8C266" stroke="#1E1F24" stroke-width="2.5"/>
-          <circle cx="87" cy="70" r="6" fill="#E8C266" stroke="#1E1F24" stroke-width="2.5"/>
-          <circle cx="53" cy="70" r="3.4" fill="#1E1F24"/>
-          <circle cx="87" cy="70" r="3.4" fill="#1E1F24"/>
-          <circle cx="54.8" cy="68.3" r="1.4" fill="#FFFFFF"/>
-          <circle cx="88.8" cy="68.3" r="1.4" fill="#FFFFFF"/>
-          <!-- Soft rosy cheeks & tiny gentle smile -->
-          <ellipse cx="49" cy="83" rx="5.5" ry="3" fill="#E8A7A7" opacity="0.45"/>
-          <ellipse cx="91" cy="83" rx="5.5" ry="3" fill="#E8A7A7" opacity="0.45"/>
-          <path d="M60 85 Q70 92 80 85" stroke="#1E1F24" stroke-width="2.6" stroke-linecap="round"/>
-          <!-- Little front hand holding umbrella -->
-          <circle cx="70" cy="83" r="5" fill="#86C298" stroke="#1E1F24" stroke-width="2.8"/>
-        </svg>`;
-      }
-      if (id === 'bee') {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Shimmering layered translucent wings -->
-          <g class="moth-wings">
-            <ellipse cx="52" cy="48" rx="22" ry="14" transform="rotate(-24 52 48)" fill="#E9F4FA" stroke="#1E1F24" stroke-width="3.2" opacity="0.92"/>
-            <ellipse cx="86" cy="48" rx="22" ry="14" transform="rotate(24 86 48)" fill="#E9F4FA" stroke="#1E1F24" stroke-width="3.2" opacity="0.92"/>
-            <path d="M40 46 Q52 48 64 52 M98 46 Q86 48 74 52" stroke="#9AC0D4" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
-          </g>
-          <!-- Little curled antennae -->
-          <path d="M92 66 Q100 50 108 54" stroke="#1E1F24" stroke-width="3" stroke-linecap="round"/>
-          <path d="M98 70 Q108 58 114 62" stroke="#1E1F24" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="109" cy="54" r="3" fill="#2D2926"/>
-          <circle cx="115" cy="62" r="3" fill="#2D2926"/>
-          <!-- Tiny stinger -->
-          <path d="M36 82 L24 86 L36 90 Z" fill="#2D2926" stroke="#1E1F24" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Plump golden bumblebee body -->
-          <ellipse cx="70" cy="84" rx="35" ry="26" fill="#F5D978" stroke="#1E1F24" stroke-width="4.5"/>
-          <path d="M40 94 C50 112 90 112 100 94 C90 104 50 104 40 94 Z" fill="#D9AE4E" opacity="0.55"/>
-          <!-- Soft velvet stripes -->
-          <path d="M52 60 C46 76 46 92 52 108" stroke="#2D2926" stroke-width="9" stroke-linecap="round"/>
-          <path d="M70 58 C65 76 65 92 70 110" stroke="#2D2926" stroke-width="9.5" stroke-linecap="round"/>
-          <!-- Fluffy golden collar fur -->
-          <path d="M84 62 C80 76 80 92 84 106" stroke="#FCE8A6" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
-          <!-- Cute expressive face -->
-          <circle cx="91" cy="79" r="5" fill="#1E1F24"/>
-          <circle cx="92.8" cy="77.2" r="1.8" fill="#FFFFFF"/>
-          <ellipse cx="86" cy="89" rx="5.5" ry="3" fill="#E88B8B" opacity="0.45"/>
-          <path d="M89 88 Q94 92 98 87" stroke="#1E1F24" stroke-width="2.4" stroke-linecap="round"/>
-          <!-- Cozy little tucked legs -->
-          <path d="M58 108 Q56 114 53 115 M72 109 Q70 115 67 116" stroke="#1E1F24" stroke-width="3" stroke-linecap="round"/>
-        </svg>`;
-      }
-      if (id === 'leafsprite') {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Swirling autumn breeze ribbon -->
-          <path d="M18 98 C34 114 54 108 62 96" stroke="#D9C4A3" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5" opacity="0.6"/>
-          <path d="M118 40 C108 26 94 28 88 36" stroke="#D9C4A3" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4" opacity="0.55"/>
-          <!-- Tiny stem & curled sprout -->
-          <path d="M70 110 C70 119 64 123 60 120" stroke="#7A421D" stroke-width="4.5" stroke-linecap="round"/>
-          <!-- Layered autumn maple leaf body -->
-          <path d="M70 20 C84 36 96 42 106 42 C100 54 102 62 110 70 C96 76 92 84 92 96 C80 94 74 100 70 108 C66 100 60 94 48 96 C48 84 44 76 30 70 C38 62 40 54 34 42 C44 42 56 36 70 20 Z" fill="#D97F45" stroke="#1E1F24" stroke-width="4.2" stroke-linejoin="round"/>
-          <!-- Warm sunlit inner gradient highlight -->
-          <path d="M70 28 C80 42 88 46 96 48 C90 58 92 64 98 70 C88 74 84 82 84 90 C76 88 72 94 70 100 C68 94 64 88 56 90 C56 82 52 74 42 70 C48 64 50 58 44 48 C52 46 60 42 70 28 Z" fill="#E89E5D" opacity="0.65"/>
-          <!-- Delicate leaf veins -->
-          <path d="M70 30 V102 M70 60 L92 50 M70 60 L48 50 M70 76 L92 72 M70 76 L48 72" stroke="#8C4820" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
-          <!-- Sweet expressive sprite face -->
-          <circle cx="58" cy="68" r="4.8" fill="#1E1F24"/>
-          <circle cx="82" cy="68" r="4.8" fill="#1E1F24"/>
-          <circle cx="59.6" cy="66.2" r="1.6" fill="#FFFFFF"/>
-          <circle cx="83.6" cy="66.2" r="1.6" fill="#FFFFFF"/>
-          <ellipse cx="50" cy="76" rx="5" ry="2.8" fill="#B84B32" opacity="0.35"/>
-          <ellipse cx="90" cy="76" rx="5" ry="2.8" fill="#B84B32" opacity="0.35"/>
-          <path d="M64 77 Q70 83 76 77" stroke="#1E1F24" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>`;
-      }
-      if (id === 'cloudpuff') {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Gentle twinkling stars hanging beneath -->
-          <path d="M46 98 V110 M94 98 V112" stroke="#D0C7EB" stroke-width="1.8" stroke-dasharray="2 3" opacity="0.7"/>
-          <circle cx="46" cy="112" r="3" fill="#F5DF98"/>
-          <circle cx="94" cy="114" r="2.6" fill="#F5DF98"/>
-          <!-- Soft lavender-tinted fluffy cloud -->
-          <path d="M36 96 H104 C118 96 126 84 122 70 C119 59 109 53 99 54 C96 36 80 26 63 30 C49 33 41 44 39 58 C26 57 16 67 19 80 C21 90 28 96 36 96 Z" fill="#D5CFE8" stroke="#1E1F24" stroke-width="4.5" stroke-linejoin="round"/>
-          <!-- Soft cloud underside shading -->
-          <path d="M26 86 C32 95 108 95 114 86 C106 91 34 91 26 86 Z" fill="#B3AAD1" opacity="0.7"/>
-          <!-- Sleepy cozy arcs / eyes with catchlights -->
-          <circle cx="57" cy="68" r="5" fill="#1E1F24"/>
-          <circle cx="83" cy="68" r="5" fill="#1E1F24"/>
-          <circle cx="58.6" cy="66.2" r="1.7" fill="#FFFFFF"/>
-          <circle cx="84.6" cy="66.2" r="1.7" fill="#FFFFFF"/>
-          <ellipse cx="47" cy="76" rx="6" ry="3.2" fill="#E8A7BA" opacity="0.45"/>
-          <ellipse cx="93" cy="76" rx="6" ry="3.2" fill="#E8A7BA" opacity="0.45"/>
-          <path d="M64 76 Q70 81 76 76" stroke="#1E1F24" stroke-width="2.6" stroke-linecap="round"/>
-          <!-- Tiny pastel raindrop curls -->
-          <path d="M64 102 Q62 108 64 110 Q66 108 64 102 Z" fill="#8EB2C4"/>
-          <path d="M76 104 Q74 110 76 112 Q78 110 76 104 Z" fill="#8EB2C4"/>
-        </svg>`;
-      }
-      if (id === 'butterfly') {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g class="moth-wings">
-            <!-- Ornate upper pastel wings -->
-            <path d="M66 66 C48 28 16 28 18 58 C20 76 42 78 66 72 Z" fill="#E2B2CE" stroke="#1E1F24" stroke-width="3.8" stroke-linejoin="round"/>
-            <path d="M74 66 C92 28 124 28 122 58 C120 76 98 78 74 72 Z" fill="#E2B2CE" stroke="#1E1F24" stroke-width="3.8" stroke-linejoin="round"/>
-            <!-- Soft lower lavender wings -->
-            <path d="M66 72 C42 76 28 96 42 110 C54 118 64 102 68 82 Z" fill="#C4B5E6" stroke="#1E1F24" stroke-width="3.8" stroke-linejoin="round"/>
-            <path d="M74 72 C98 76 112 96 98 110 C86 118 76 102 72 82 Z" fill="#C4B5E6" stroke="#1E1F24" stroke-width="3.8" stroke-linejoin="round"/>
-            <!-- Delicate wing sparkles & scalloped markings -->
-            <circle cx="36" cy="52" r="7" fill="#F7E4F0" opacity="0.8"/>
-            <circle cx="104" cy="52" r="7" fill="#F7E4F0" opacity="0.8"/>
-            <circle cx="48" cy="96" r="4.5" fill="#F5DF98" opacity="0.75"/>
-            <circle cx="92" cy="96" r="4.5" fill="#F5DF98" opacity="0.75"/>
-            <circle cx="28" cy="64" r="2.5" fill="#FFFFFF" opacity="0.7"/>
-            <circle cx="112" cy="64" r="2.5" fill="#FFFFFF" opacity="0.7"/>
-          </g>
-          <!-- Graceful antennae -->
-          <path d="M67 48 C62 34 54 28 48 30" stroke="#1E1F24" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M73 48 C78 34 86 28 92 30" stroke="#1E1F24" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="47" cy="30" r="2.5" fill="#3D3647"/>
-          <circle cx="93" cy="30" r="2.5" fill="#3D3647"/>
-          <!-- Velvety slender body -->
-          <ellipse cx="70" cy="74" rx="7" ry="26" fill="#463E52" stroke="#1E1F24" stroke-width="3.5"/>
-          <path d="M65 68 H75 M65 76 H75 M66 84 H74" stroke="#857899" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
-        </svg>`;
-      }
-      return `<svg width="${size}" height="${size}" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Warm sunlit basking rock -->
-        <ellipse cx="70" cy="108" rx="44" ry="12" fill="#3E3A34" stroke="#1E1F24" stroke-width="3.2"/>
-        <ellipse cx="66" cy="105" rx="30" ry="6" fill="#524C44" opacity="0.55"/>
-        <!-- Curled sunlit gecko tail -->
-        <path d="M40 94 C18 96 14 78 26 70 C34 65 34 78 28 80" stroke="#7CB08A" stroke-width="11" stroke-linecap="round" fill="none"/>
-        <!-- Little splayed toes -->
-        <path d="M52 96 L46 105 M76 92 L78 102 M86 80 L96 84" stroke="#689B75" stroke-width="5.5" stroke-linecap="round"/>
-        <!-- Sculpted sage gecko body -->
-        <path d="M36 94 C48 76 74 68 92 56" stroke="#9CCBA7" stroke-width="20" stroke-linecap="round"/>
-        <!-- Soft dorsal spots -->
-        <circle cx="52" cy="83" r="3" fill="#F5DF98" opacity="0.8"/>
-        <circle cx="64" cy="75" r="3.5" fill="#F5DF98" opacity="0.8"/>
-        <circle cx="77" cy="67" r="2.8" fill="#F5DF98" opacity="0.8"/>
-        <!-- Expressive rounded gecko head -->
-        <ellipse cx="98" cy="52" rx="17" ry="14" transform="rotate(-18 98 52)" fill="#9CCBA7" stroke="#1E1F24" stroke-width="3.8"/>
-        <circle cx="101" cy="48" r="5" fill="#E8C266" stroke="#1E1F24" stroke-width="2.2"/>
-        <circle cx="101.5" cy="48" r="2.8" fill="#1E1F24"/>
-        <circle cx="102.8" cy="46.4" r="1.2" fill="#FFFFFF"/>
-        <ellipse cx="94" cy="56" rx="4" ry="2.2" fill="#E8A7A7" opacity="0.45"/>
-        <path d="M104 56 Q109 58 112 53" stroke="#1E1F24" stroke-width="2.2" stroke-linecap="round"/>
-        <!-- Tiny sun sparkle -->
-        <path d="M34 38 V48 M29 43 H39" stroke="#F5DF98" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
-      </svg>`;
+      const map = { snowman: '⛄', frog: '🐸', bee: '🐝', leafsprite: '🍂', cloudpuff: '☁️', butterfly: '🦋', gecko: '🦎' };
+      return `<div style="font-size:${Math.round(size * 0.68)}px;line-height:1;">${map[id] || '✨'}</div>`;
     }
 
     function isToughDay(data) {
       if (!data) return false;
       const moods = Array.isArray(data.moods) ? data.moods : [];
-      const toughMood = moods.some(m => ['overwhelmed', 'down', 'tired'].includes(m));
-      const lowSpoons = Number(data.energy) > 0 && Number(data.energy) <= 2;
-      const roughSleep = data.sleep === 'rough';
-      const toughBody = Array.isArray(data.bodyTags) && data.bodyTags.some(t => t !== 'Calm body');
-      return toughMood || lowSpoons || roughSleep || toughBody;
+      return moods.some(m => ['overwhelmed', 'down', 'tired'].includes(m))
+        || (Number(data.energy) > 0 && Number(data.energy) <= 2)
+        || data.sleep === 'rough'
+        || (Array.isArray(data.bodyTags) && data.bodyTags.some(t => t !== 'Calm body'));
+    }
+
+    function updateCompanionBadge() {
+      const badge = document.getElementById('companionCountBadge');
+      if (!badge) return;
+      const count = COMPANION_META.filter(c => Boolean(state.companions && state.companions[c.id])).length;
+      badge.textContent = `${count}/${COMPANION_META.length}`;
     }
 
     function renderCompanionCorner() {
@@ -2818,13 +1910,10 @@
       );
       const present = [...unlocked, ...visiting];
 
-      // Calculate time remaining in the day for temporary visitors
       const now = new Date();
       const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
       const msLeft = Math.max(0, endOfDay - now);
-      const hoursLeft = Math.floor(msLeft / 3600000);
-      const minsLeft = Math.floor((msLeft % 3600000) / 60000);
-      const timeLeftText = `${hoursLeft}h ${minsLeft}m left`;
+      const timeLeftText = `${Math.floor(msLeft / 3600000)}h ${Math.floor((msLeft % 3600000) / 60000)}m left`;
 
       syncRoamingPets();
 
@@ -2833,15 +1922,11 @@
           ? 'Sending extra softness today — your friends are keeping watch.'
           : (present.length || hasFullSpoons)
             ? 'Pet or give treats to build friendship — besties cause less mischief!'
-            : 'Complete gentle check-ins (like Rested sleep, reading, water, or Little Wins) to welcome friends here.';
+            : 'Complete gentle check-ins to welcome friends here.';
       }
 
       if (!present.length && !hasFullSpoons && !weatherVisitor) {
-        row.innerHTML = `
-          <div class="w-full py-4 px-4 rounded-2xl bg-cream/70 border border-dashed border-borderSoft text-center text-xs text-muted">
-            No companions home yet — log <strong class="text-ink">Rested</strong> sleep, <strong class="text-ink">1+ chapter</strong>, your <strong class="text-ink">water goal</strong>, or all <strong class="text-ink">Little Wins</strong> to invite your first friend.
-          </div>
-        `;
+        row.innerHTML = `<div class="w-full py-4 px-4 rounded-2xl bg-cream/70 border border-dashed border-borderSoft text-center text-xs text-muted">No companions home yet — log check-ins to invite your first friend.</div>`;
         return;
       }
 
@@ -2850,61 +1935,36 @@
         const fp = getFriendshipInfo(c.id);
         const displayName = getCompanionDisplayName(c.id);
         return `
-        <div class="flex flex-col items-center p-3 rounded-2xl border ${tough ? 'bg-lavender/35 border-lavenderDark/25' : 'bg-cream border-borderSoft'} min-w-[126px] flex-1 sm:flex-none transition">
-          <button type="button" onclick="petCompanion('${c.id}', this)" class="active:scale-95 transition cursor-pointer" aria-label="Pet ${escapeHtml(displayName)}">
-            ${getCompanionSvg(c.id, 78)}
-          </button>
-          <span class="text-xs font-medium text-ink mt-1">${escapeHtml(displayName)}</span>
-          ${isUnlocked ? `
-            <div class="w-full mt-1.5 px-1">
-              <div class="flex items-center justify-between text-[10px] text-muted mb-0.5">
-                <span>Lv.${fp.level}</span>
-                <span>${fp.pct}%</span>
+          <div class="flex flex-col items-center p-3 rounded-2xl border ${tough ? 'bg-lavender/35 border-lavenderDark/25' : 'bg-cream border-borderSoft'} min-w-[126px] flex-1 sm:flex-none transition">
+            <button type="button" onclick="petCompanion('${c.id}', this)" class="active:scale-95 transition cursor-pointer">${getCompanionSvg(c.id, 78)}</button>
+            <span class="text-xs font-medium text-ink mt-1">${escapeHtml(displayName)}</span>
+            ${isUnlocked ? `
+              <div class="w-full mt-1.5 px-1">
+                <div class="flex items-center justify-between text-[10px] text-muted mb-0.5"><span>Lv.${fp.level}</span><span>${fp.pct}%</span></div>
+                <div class="w-full h-1.5 rounded-full bg-sand overflow-hidden"><div class="h-full rounded-full bg-sageDark" style="width:${fp.pct}%"></div></div>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-sand overflow-hidden">
-                <div class="h-full rounded-full bg-sageDark transition-all duration-300" style="width:${fp.pct}%"></div>
-              </div>
-            </div>
-          ` : `<span class="text-[10px] text-lavenderDark mt-1 flex items-center gap-1" title="Temporary visit for today"><span>⏳</span>${timeLeftText}</span>`}
-          <button type="button" onclick="feedCompanion('${c.id}', this)"
-            class="mt-2 px-3 py-1 rounded-full text-[11px] font-medium bg-peach/80 text-peachDark hover:bg-peach transition">
-            Give treat
-          </button>
-        </div>
-      `;
+            ` : `<span class="text-[10px] text-lavenderDark mt-1">⏳ ${timeLeftText}</span>`}
+            <button type="button" onclick="feedCompanion('${c.id}', this)" class="mt-2 px-3 py-1 rounded-full text-[11px] font-medium bg-peach/80 text-peachDark hover:bg-peach transition">Give treat</button>
+          </div>
+        `;
       });
 
       if (hasFullSpoons) {
         cardsHtml.push(`
-          <div class="flex flex-col items-center p-3 rounded-2xl border border-[#A9DCC4]/45 bg-[#1B2B26]/60 min-w-[126px] flex-1 sm:flex-none transition">
-            <button type="button" onclick="spawnParticles(['✨', '🌿'], 5); showToast('Luna Moth: enjoy your full spoons softly ✨')" class="active:scale-95 transition cursor-pointer" aria-label="Say hi to Luna Moth">
-              ${getRareVisitorSvg('moth', 78)}
-            </button>
+          <div class="flex flex-col items-center p-3 rounded-2xl border border-[#A9DCC4]/45 bg-[#1B2B26]/60 min-w-[126px]">
+            ${getRareVisitorSvg('moth', 78)}
             <span class="text-xs font-medium text-ink mt-1">Luna Moth</span>
-            <span class="text-[10px] text-[#A9DCC4] mt-1 flex items-center gap-1" title="Rare full-spoons visitor">
-              <span>⏳</span>${timeLeftText}
-            </span>
-            <span class="mt-2 px-2.5 py-1 rounded-full text-[10px] font-medium bg-[#A9DCC4]/15 text-[#A9DCC4]">
-              Rare guest
-            </span>
+            <span class="text-[10px] text-[#A9DCC4] mt-1">⏳ ${timeLeftText}</span>
           </div>
         `);
       }
 
       if (weatherVisitor) {
-        const line = weatherVisitor.lines[Math.floor(Math.random() * weatherVisitor.lines.length)];
         cardsHtml.push(`
-          <div class="flex flex-col items-center p-3 rounded-2xl border min-w-[126px] flex-1 sm:flex-none transition" style="border-color:${weatherVisitor.accent}66;background:${weatherVisitor.accent}1A;">
-            <button type="button" onclick="spawnParticles(['✨', '🌿'], 5); showToast('${escapeHtml(weatherVisitor.name)}: ${escapeHtml(line)}')" class="active:scale-95 transition cursor-pointer" aria-label="Say hi to ${escapeHtml(weatherVisitor.name)}">
-              ${getWeatherVisitorSvg(weatherVisitor.id, 78)}
-            </button>
+          <div class="flex flex-col items-center p-3 rounded-2xl border min-w-[126px]" style="border-color:${weatherVisitor.accent}66;background:${weatherVisitor.accent}1A;">
+            ${getWeatherVisitorSvg(weatherVisitor.id, 78)}
             <span class="text-xs font-medium text-ink mt-1">${escapeHtml(weatherVisitor.name)}</span>
-            <span class="text-[10px] mt-1 flex items-center gap-1" style="color:${weatherVisitor.accent};" title="Weather combo visitor">
-              <span>⏳</span>${timeLeftText}
-            </span>
-            <span class="mt-2 px-2.5 py-1 rounded-full text-[10px] font-medium" style="background:${weatherVisitor.accent}26;color:${weatherVisitor.accent};">
-              Weather guest
-            </span>
+            <span class="text-[10px] mt-1" style="color:${weatherVisitor.accent};">⏳ ${timeLeftText}</span>
           </div>
         `);
       }
@@ -2912,259 +1972,87 @@
       row.innerHTML = cardsHtml.join('');
     }
 
+    function renderCompanionsModal() {
+      const grid = document.getElementById('companionsGrid');
+      if (!grid) return;
+      grid.innerHTML = COMPANION_META.map(c => {
+        const unlocked = Boolean(state.companions && state.companions[c.id]);
+        const visitedToday = Array.isArray(state.companionDays && state.companionDays[c.id]) && state.companionDays[c.id].includes(selectedDateKey);
+        const varUnlocked = Boolean(state.companionVariations && state.companionVariations[c.id]);
+        const rawDays = getRawCompanionDays(c.id);
+        const daysCount = Math.min(7, rawDays);
+        const activeVar = (state.activeVariant && state.activeVariant[c.id]) || 'base';
+        const displayName = getCompanionDisplayName(c.id);
+        const customName = (state.companionNames && state.companionNames[c.id]) || '';
+        const fp = getFriendshipInfo(c.id);
+        return `
+          <div class="p-3.5 rounded-2xl border flex flex-col items-center text-center ${unlocked || visitedToday ? 'bg-cream border-borderSoft' : 'bg-cream/40 border-borderSoft/50 opacity-75'}">
+            ${unlocked || visitedToday
+              ? `<button type="button" onclick="petCompanion('${c.id}', this)" class="active:scale-95 transition">${getCompanionSvg(c.id, 78)}</button>`
+              : `<div class="w-[78px] h-[78px] rounded-2xl bg-sand/70 flex items-center justify-center text-sm font-medium text-muted">${daysCount}/7</div>`
+            }
+            <p class="text-xs font-semibold text-ink mt-1.5">${escapeHtml(displayName)}</p>
+            ${unlocked ? `<input type="text" value="${escapeHtml(customName)}" placeholder="Nickname..." oninput="setCompanionNickname('${c.id}', this.value)" class="mt-1 w-full px-2 py-1 rounded-lg bg-sand/60 border border-borderSoft text-[11px] text-center text-ink" />` : ''}
+            <p class="text-[11px] text-muted mt-0.5">${!unlocked ? `${daysCount}/7 days · ${c.unlockHint}` : varUnlocked ? `${c.variantName} unlocked!` : `${Math.min(14, rawDays)}/14 days to ${c.variantName}`}</p>
+            ${unlocked ? `<div class="w-full mt-2 px-1"><div class="flex justify-between text-[10px] text-muted mb-1"><span>Lv.${fp.level}</span><span>${fp.label}</span></div><div class="w-full h-1.5 rounded-full bg-sand overflow-hidden"><div class="h-full rounded-full bg-sageDark" style="width:${fp.pct}%"></div></div></div>` : ''}
+            ${unlocked || visitedToday ? `<button type="button" onclick="feedCompanion('${c.id}', this)" class="mt-2 px-3 py-1 rounded-full text-[10px] font-medium bg-peach/80 text-peachDark hover:bg-peach transition">Give treat</button>` : ''}
+            ${varUnlocked ? `<button type="button" onclick="toggleCompanionVariant('${c.id}')" class="mt-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium bg-lavender/70 text-lavenderDark">Switch: ${activeVar === 'variant' ? 'Classic' : c.variantName}</button>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
     function feedCompanion(id, btnEl) {
       if ((Number(state.treats) || 0) <= 0) {
-        showToast('No treats yet — check off a Little Win, water cup, or priority to earn one!');
+        showToast('No treats yet — log a win, water cup, or priority!');
         return;
       }
       state.treats -= 1;
       const isUnlocked = Boolean(state.companions && state.companions[id]);
-      if (isUnlocked) {
-        addFriendshipXp(id, 10);
-      }
+      if (isUnlocked) addFriendshipXp(id, 10);
       saveState();
       renderCompanionCorner();
       const modal = document.getElementById('companionsModal');
       if (modal && !modal.classList.contains('hidden')) renderCompanionsModal();
-      const card = btnEl ? btnEl.closest('div') : null;
-      if (card) {
-        card.classList.remove('pet-bounce');
-        void card.offsetWidth;
-        card.classList.add('pet-bounce');
-      }
       const meta = COMPANION_META.find(c => c.id === id);
       spawnParticles(['✨', '💛'], 5);
-      showToast(
-        meta
-          ? isUnlocked
-            ? `${meta.name}: *happy munch* (+10 friendship)`
-            : `${meta.name}: *happy munch* (unlock to build friendship!)`
-          : '*happy munch*'
-      );
+      showToast(meta ? (isUnlocked ? `${meta.name}: *happy munch* (+10)` : `${meta.name}: *happy munch*`) : '*happy munch*');
     }
 
     function petCompanion(id, btnEl) {
       const meta = COMPANION_META.find(c => c.id === id);
       const isUnlocked = Boolean(state.companions && state.companions[id]);
-      if (isUnlocked) {
-        addFriendshipXp(id, 4);
-      }
+      if (isUnlocked) addFriendshipXp(id, 4);
       saveState();
       renderCompanionCorner();
       const modal = document.getElementById('companionsModal');
       if (modal && !modal.classList.contains('hidden')) renderCompanionsModal();
-      if (btnEl) {
-        btnEl.classList.remove('pet-bounce');
-        void btnEl.offsetWidth;
-        btnEl.classList.add('pet-bounce');
-      }
+      if (btnEl) { btnEl.classList.remove('pet-bounce'); void btnEl.offsetWidth; btnEl.classList.add('pet-bounce'); }
       spawnParticles(['✨', '💛'], 4);
-      if (meta) {
-        showToast(isUnlocked ? `${meta.reaction} (+4 friendship)` : `${meta.reaction} (unlock to build friendship!)`);
-      }
-    }
-
-    const COMFORT_MESSAGES = {
-      overwhelmed: {
-        action: '*runs right up to your screen · mlem mlem*',
-        quote: 'One breath, one tiny thing. You do not have to carry everything at once.',
-      },
-      down: {
-        action: '*gentle headbutt & tiny nose kiss*',
-        quote: 'Soft days count too. I am right here sitting with you.',
-      },
-      tired: {
-        action: '*curls up warm right on your screen*',
-        quote: 'Rest is productive. You are allowed to slow all the way down.',
-      },
-      rough_sleep: {
-        action: '*purrs loudly · soft blink*',
-        quote: 'A rough night is heavy. Take today as gently as you possibly can.',
-      },
-      low_spoons: {
-        action: '*gives you a tiny kiss on the screen*',
-        quote: 'Low-spoon days deserve extra kindness. Bare minimum is more than enough.',
-      },
-      body: {
-        action: '*stays extra close & purrs softly*',
-        quote: 'Listening to your body is a quiet kind of strength.',
-      },
-    };
-
-    function pickActiveCompanionId() {
-      const unlocked = COMPANION_META.filter(c => state.companions && state.companions[c.id]).map(c => c.id);
-      if (unlocked.length) return unlocked[Math.floor(Math.random() * unlocked.length)];
-      const visiting = COMPANION_META.filter(c =>
-        Array.isArray(state.companionDays && state.companionDays[c.id]) &&
-        state.companionDays[c.id].includes(selectedDateKey)
-      ).map(c => c.id);
-      if (visiting.length) return visiting[Math.floor(Math.random() * visiting.length)];
-      return null;
-    }
-
-    function getCompanionFaceSvg(type, size = 340) {
-      if (type === 'kitten') {
-        return `
-          <svg width="${size}" height="${size}" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Left & Right Ears -->
-            <path d="M40 72 L30 22 L72 48" fill="#50535A" stroke="#1E1F24" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M140 72 L150 22 L108 48" fill="#50535A" stroke="#1E1F24" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M44 62 L38 36 L64 52" fill="#3C3E45"/>
-            <path d="M136 62 L142 36 L116 52" fill="#3C3E45"/>
-            <!-- Big Front-Facing Round Head -->
-            <ellipse cx="90" cy="100" rx="64" ry="56" fill="#50535A" stroke="#1E1F24" stroke-width="6"/>
-            <!-- Soft Eyes -->
-            <ellipse cx="64" cy="92" rx="9" ry="11" fill="#1E1F24"/>
-            <ellipse cx="116" cy="92" rx="9" ry="11" fill="#1E1F24"/>
-            <circle cx="67" cy="88" r="3" fill="#EDEBE6"/>
-            <circle cx="119" cy="88" r="3" fill="#EDEBE6"/>
-            <!-- Cheek Blushes -->
-            <ellipse cx="48" cy="106" rx="8" ry="4.5" fill="#E87D96" opacity="0.35"/>
-            <ellipse cx="132" cy="106" rx="8" ry="4.5" fill="#E87D96" opacity="0.35"/>
-            <!-- Whiskers -->
-            <path d="M42 102 L18 98 M42 110 L16 112" stroke="#1E1F24" stroke-width="4" stroke-linecap="round"/>
-            <path d="M138 102 L162 98 M138 110 L164 112" stroke="#1E1F24" stroke-width="4" stroke-linecap="round"/>
-            <!-- Centered Nose & Smiling Mouth -->
-            <path d="M84 104 L96 104 L90 111 Z" fill="#1E1F24" stroke="#1E1F24" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M90 111 C90 120 81 122 77 117" stroke="#1E1F24" stroke-width="4" stroke-linecap="round"/>
-            <path d="M90 111 C90 120 99 122 103 117" stroke="#1E1F24" stroke-width="4" stroke-linecap="round"/>
-            <!-- Open mouth positioned lower beneath the nose -->
-            <ellipse class="comfort-svg-mouth-open" cx="90" cy="124" rx="12" ry="9.5" fill="#2A1D22" stroke="#1E1F24" stroke-width="3"/>
-          </svg>
-        `;
-      }
-      return getCompanionSvg(type, size);
+      if (meta) showToast(isUnlocked ? `${meta.reaction} (+4)` : meta.reaction);
     }
 
     function triggerComfortReaction(reason) {
       const existing = document.getElementById('comfortOverlay');
       if (existing) existing.remove();
-
-      const petId = pickActiveCompanionId();
-      const msg = COMFORT_MESSAGES[reason] || COMFORT_MESSAGES.overwhelmed;
+      const quotes = {
+        overwhelmed: 'One breath, one tiny thing. You do not have to carry everything at once.',
+        down: 'Soft days count too. I am right here sitting with you.',
+        tired: 'Rest is productive. You are allowed to slow all the way down.',
+        rough_sleep: 'A rough night is heavy. Take today as gently as you possibly can.',
+        low_spoons: 'Low-spoon days deserve extra kindness. Bare minimum is more than enough.',
+        body: 'Listening to your body is a quiet kind of strength.',
+      };
       const overlay = document.createElement('div');
       overlay.id = 'comfortOverlay';
       overlay.className = 'comfort-overlay';
       overlay.onclick = () => overlay.remove();
-
-      if (!petId) {
-        overlay.innerHTML = `
-          <div class="comfort-quote-pill" style="position: relative; z-index: 75; margin-top: 0; border-radius: 1.5rem; padding: 18px 22px; max-width: 24rem;">
-            <p class="text-xs font-medium text-lavenderDark">🌿 Gentle Note</p>
-            <p class="text-sm text-ink mt-1.5 leading-relaxed">“${msg.quote}”</p>
-            <p class="text-[10px] text-muted mt-2">Tap anywhere to close</p>
-          </div>
-        `;
-        document.body.appendChild(overlay);
-        spawnParticles(['✨', '🌿'], 4);
-        return;
-      }
-
-      const meta = COMPANION_META.find(c => c.id === petId) || COMPANION_META[0];
-      const displayName = getCompanionDisplayName(petId);
-      const isOwl = petId === 'owl';
-      const isKitten = petId === 'kitten';
-      const isPuppy = petId === 'puppy';
-      const isKoi = petId === 'koi';
-      const isFox = petId === 'fox';
-
-      const activeAction = isOwl
-        ? '*gentle beak boop · hoo*'
-        : isPuppy
-          ? '*happy wagging-tail jump!*'
-          : isKoi
-            ? '*calm water-ripple splash*'
-            : isFox
-              ? '*cozy tail-wrap hug*'
-              : msg.action;
-
-      const animClass = isOwl
-        ? 'owl-beak-boop-anim'
-        : isPuppy
-          ? 'puppy-happy-jump'
-          : isFox
-            ? 'fox-tail-wrap'
-            : 'comfort-face-nuzzle';
-
-      const faceSize = Math.min(window.innerWidth * 0.96, window.innerHeight * 0.78, 520);
-
-      overlay.innerHTML = `
-        <div class="comfort-face-wrap">
-          <div class="${animClass}">
-            ${getCompanionFaceSvg(petId, Math.round(faceSize))}
-          </div>
-        </div>
-        ${isKitten ? `
-        <div class="full-screen-tongue" aria-hidden="true">
-          <div class="full-screen-tongue-shape"></div>
-        </div>` : ''}
-        ${isOwl ? `<div class="owl-boop-ring" aria-hidden="true"></div>` : ''}
-        ${isKoi ? `<div class="koi-ripple-ring" aria-hidden="true"></div><div class="koi-ripple-ring" style="animation-delay: 1.1s;" aria-hidden="true"></div>` : ''}
-        <div class="comfort-quote-pill" style="position: relative; z-index: 75;">
-          <p class="text-xs font-medium text-peachDark">${escapeHtml(displayName)} · ${activeAction}</p>
-          <p class="text-xs sm:text-sm text-ink mt-1 leading-snug">“${msg.quote}”</p>
-          <p class="text-[10px] text-muted mt-1">Tap anywhere to tuck me back in</p>
-        </div>
-      `;
-
+      overlay.innerHTML = `<div class="comfort-quote-pill" style="position:relative;z-index:75;margin-top:0;border-radius:1.5rem;padding:18px 22px;max-width:24rem;"><p class="text-xs font-medium text-lavenderDark">🌿 Gentle Note</p><p class="text-sm text-ink mt-1.5 leading-relaxed">“${quotes[reason] || quotes.overwhelmed}”</p><p class="text-[10px] text-muted mt-2">Tap anywhere to close</p></div>`;
       document.body.appendChild(overlay);
-      spawnParticles(
-        isOwl ? ['✨', '🪶', '💛']
-          : isKoi ? ['💧', '🫧', '✨']
-          : isPuppy ? ['💛', '🐾', '✨']
-          : isFox ? ['🧡', '🍂', '✨']
-          : ['💛', '✨'],
-        6
-      );
+      spawnParticles(['✨', '🌿'], 4);
     }
 
     const roamingEntities = {};
-    const PET_ACTIONS = {
-      kitten: [
-        { cls: 'pet-action-stretch', text: 'bigggg stretch' },
-        { cls: 'pet-action-scratch', text: 'scratching the edge' },
-        { cls: 'pet-action-knock',   text: 'bap! knocked a button sideways' },
-        { cls: 'pet-action-nap',     text: 'curled up for a nap' },
-      ],
-      owl: [
-        { cls: 'pet-action-flap',    text: 'flapping gently' },
-        { cls: 'pet-action-stretch', text: 'turning a cozy page' },
-        { cls: 'pet-action-nap',     text: 'dozing off, hoo...' },
-      ],
-      koi: [
-        { cls: 'pet-action-splash',  text: 'happy little splash!' },
-        { cls: 'pet-action-stretch', text: 'gliding in a circle' },
-        { cls: 'pet-action-nap',     text: 'floating peacefully' },
-      ],
-      fox: [
-        { cls: 'pet-action-scratch', text: 'playful pounce!' },
-        { cls: 'pet-action-stretch', text: 'fluffing tail' },
-        { cls: 'pet-action-nap',     text: 'tucked into a warm ball' },
-      ],
-      puppy: [
-        { cls: 'pet-action-flap',    text: 'happy little hop!' },
-        { cls: 'pet-action-scratch', text: 'tail wagging so fast' },
-        { cls: 'pet-action-nap',     text: 'sleepy puppy snooze' },
-      ],
-      moth: [
-        { cls: 'pet-action-flap', text: 'you are glowing today ✨' },
-        { cls: 'pet-action-flap', text: 'enjoy your full spoons softly' },
-        { cls: 'pet-action-flap', text: 'no rush — just fluttering by' },
-        { cls: 'pet-action-flap', text: 'proud of how gently you move' },
-        { cls: 'pet-action-flap', text: 'leave a little room to breathe' },
-      ],
-    };
-
-    const ALL_ACTION_CLASSES = [
-      'pet-walking',
-      'pet-action-stretch',
-      'pet-action-scratch',
-      'pet-action-knock',
-      'pet-action-flap',
-      'pet-action-splash',
-      'pet-action-nap',
-    ];
-
     function toggleRoamingPets() {
       state.roamingEnabled = state.roamingEnabled === false;
       saveState();
@@ -3172,160 +2060,27 @@
       showToast(state.roamingEnabled ? 'Companions are roaming free!' : 'Companions are resting in their corner.');
     }
 
-    function spawnRoamingBubble(x, y, text) {
-      const b = document.createElement('div');
-      b.className = 'roaming-bubble';
-      b.textContent = text;
-      const docWidth = Math.max(document.documentElement.scrollWidth, window.innerWidth);
-      b.style.left = Math.max(12, Math.min(docWidth - 150, x)) + 'px';
-      b.style.top = Math.max(12, y - 20) + 'px';
-      document.body.appendChild(b);
-      setTimeout(() => b.remove(), 1850);
-    }
-
-    function clearPetActionClasses(animEl) {
-      if (!animEl) return;
-      ALL_ACTION_CLASSES.forEach(cls => animEl.classList.remove(cls));
-    }
-
-    function spawnScratchMark(x, y) {
-      const el = document.createElement('div');
-      el.className = 'cat-scratch-mark';
-      const docWidth = Math.max(document.documentElement.scrollWidth, window.innerWidth);
-      const docHeight = Math.max(document.documentElement.scrollHeight, window.innerHeight);
-      el.style.left = Math.max(8, Math.min(docWidth - 60, x - 24)) + 'px';
-      el.style.top = Math.max(8, Math.min(docHeight - 60, y - 24)) + 'px';
-      el.innerHTML = `
-        <svg width="52" height="52" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M6 10 Q18 20 27 32" stroke="#F5DF98" stroke-width="3" stroke-linecap="round" opacity="0.95"/>
-          <path d="M14 6 Q26 16 34 28" stroke="#F5DF98" stroke-width="2.8" stroke-linecap="round" opacity="0.9"/>
-          <path d="M22 5 Q32 15 37 24" stroke="#EDEBE6" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
-        </svg>
-      `;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 6000);
-    }
-
-    function messWithWidgetAt(id, petX, petY) {
-      const cards = Array.from(document.querySelectorAll('main .soft-card:not(.hidden)'));
-      if (!cards.length) return false;
-
-      const petCenterX = petX + 34;
-      const petCenterY = petY + 34;
-
-      if (id === 'kitten' && Math.random() < 0.55) {
-        // Place scratches right near the kitten's paws
-        const scratchX = petCenterX + (Math.random() * 24 - 12);
-        const scratchY = petCenterY + 12 + (Math.random() * 14 - 7);
-        spawnScratchMark(scratchX, scratchY);
-        spawnRoamingBubble(petX, petY, '*scritch scritch*');
-        return true;
-      }
-
-      // Look across ALL visible widget buttons so she doesn't get stuck on Shuffle Reminder
-      const allButtons = cards
-        .flatMap(card => Array.from(card.querySelectorAll('button')))
-        .filter(b => b.offsetParent !== null);
-
-      if (allButtons.length) {
-        // Filter to buttons reasonably close to the pet (within 220px) so it visibly matches where she is
-        const nearby = allButtons.filter(b => {
-          const r = b.getBoundingClientRect();
-          const bx = r.left + window.scrollX + r.width / 2;
-          const by = r.top + window.scrollY + r.height / 2;
-          return Math.hypot(bx - petCenterX, by - petCenterY) <= 220;
-        });
-        if (!nearby.length) return false;
-
-        // Pick the closest un-messed-with nearby button
-        const untouched = nearby.filter(b => !b.classList.contains('icon-knocked') && !b.classList.contains('icon-stolen'));
-        const pool = untouched.length ? untouched : nearby;
-
-        let btn = pool[0];
-        let bestBtnDist = Infinity;
-        pool.forEach(b => {
-          const r = b.getBoundingClientRect();
-          const bx = r.left + window.scrollX + r.width / 2;
-          const by = r.top + window.scrollY + r.height / 2;
-          const d = Math.hypot(bx - petCenterX, by - petCenterY);
-          if (d < bestBtnDist) {
-            bestBtnDist = d;
-            btn = b;
-          }
-        });
-
-        const ent = roamingEntities[id];
-
-        if (!btn.classList.contains('icon-knocked') && !btn.classList.contains('icon-stolen')) {
-          const canSteal = ent && !ent.stolenBtn;
-          if (canSteal && Math.random() < 0.4) {
-            btn.classList.add('icon-stolen');
-            ent.stolenBtn = btn;
-            spawnRoamingBubble(petX, petY, id === 'kitten' ? 'yoink!' : '*borrowed*');
-            return true;
-          } else {
-            btn.classList.add('icon-knocked');
-            spawnRoamingBubble(petX, petY, id === 'kitten' ? 'bap!' : '*boop*');
-            return true;
-          }
-        }
-
-        btn.classList.remove('icon-batted');
-        void btn.offsetWidth;
-        btn.classList.add('icon-batted');
-        setTimeout(() => btn.classList.remove('icon-batted'), 750);
-        spawnRoamingBubble(petX, petY, id === 'kitten' ? 'bap!' : '*boop*');
-        return true;
-      }
-      return false;
+    function tuckInCompanions() {
+      state.roamingEnabled = false;
+      saveState();
+      renderCompanionCorner();
+      spawnParticles(['🌙', '✨', '💤'], 7);
+      showToast('Everyone is tucked in with warm blankets. Sweet dreams 🌙');
     }
 
     function moveRoamingPet(id) {
       const ent = roamingEntities[id];
       if (!ent || !document.body.contains(ent.el)) return;
-      const size = 64;
       const docWidth = Math.max(document.documentElement.scrollWidth, window.innerWidth);
       const docHeight = Math.max(document.documentElement.scrollHeight, window.innerHeight);
-      const maxX = Math.max(20, docWidth - size - 16);
-      const maxY = Math.max(80, docHeight - size - 20);
-      const nextX = Math.round(16 + Math.random() * maxX);
-      const nextY = Math.round(70 + Math.random() * (maxY - 70));
-      const duration = 2.8 + Math.random() * 2.4;
-      const facingLeft = nextX < ent.x;
-
-      ent.el.style.transitionDuration = `${duration.toFixed(1)}s`;
+      const nextX = Math.round(16 + Math.random() * Math.max(20, docWidth - 96));
+      const nextY = Math.round(70 + Math.random() * Math.max(80, docHeight - 160));
+      ent.el.style.transitionDuration = '3.6s';
       ent.el.style.transform = `translate(${nextX}px, ${nextY}px)`;
-      ent.inner.style.transform = facingLeft ? 'scaleX(-1)' : 'scaleX(1)';
+      ent.inner.style.transform = nextX < ent.x ? 'scaleX(-1)' : 'scaleX(1)';
       ent.x = nextX;
       ent.y = nextY;
-
-      clearPetActionClasses(ent.anim);
-      ent.anim.classList.add('pet-walking');
-
-        // The rare Luna Moth & weather visitors are completely peaceful — they only wander and encourage
-        // Higher friendship levels mean companions tear things up much less often!
-        const isPeaceful = id === 'moth' || WEATHER_VISITORS.some(v => v.id === id);
-        const canMess = !isPeaceful;
-        const fp = canMess ? getFriendshipInfo(id) : { level: 5 };
-        const mischiefChance = Math.max(0.12, 0.78 - (fp.level - 1) * 0.16);
-        const messed = canMess && Math.random() < mischiefChance && messWithWidgetAt(id, ent.x, ent.y);
-        const wVisitor = WEATHER_VISITORS.find(v => v.id === id);
-        const actions = wVisitor
-          ? wVisitor.lines.map(text => ({ cls: 'pet-action-flap', text }))
-          : (PET_ACTIONS[id] || PET_ACTIONS.kitten);
-        const pick = actions[Math.floor(Math.random() * actions.length)];
-
-        void ent.anim.offsetWidth;
-        ent.anim.classList.add(messed ? 'pet-action-knock' : pick.cls);
-
-        if (!messed) {
-          spawnRoamingBubble(ent.x, ent.y, pick.text);
-        }
-
-        const restMs = id === 'moth'
-          ? 3600 + Math.random() * 4200
-          : 2400 + Math.random() * 3400;
-        ent.timer = setTimeout(() => moveRoamingPet(id), restMs);
+      ent.timer = setTimeout(() => moveRoamingPet(id), 3400 + Math.random() * 2600);
     }
 
     function syncRoamingPets() {
@@ -3333,7 +2088,6 @@
       const dayData = getDayData(selectedDateKey);
       const hasFullSpoons = Number(dayData.energy) === 5;
       const activeWeatherVisitor = getActiveWeatherVisitor();
-
       const roamList = [
         ...COMPANION_META,
         { id: 'moth', name: 'Luna Moth', reaction: 'fluttering softly by ✨' },
@@ -3344,13 +2098,8 @@
         const isMoth = c.id === 'moth';
         const isWeather = Boolean(c.isWeather);
         const unlocked = !isMoth && !isWeather && Boolean(state.companions && state.companions[c.id]);
-        const visitedToday = !isMoth && !isWeather && Array.isArray(state.companionDays && state.companionDays[c.id])
-          && state.companionDays[c.id].includes(selectedDateKey);
-        const shouldExist = enabled && (
-          isMoth ? hasFullSpoons
-            : isWeather ? (activeWeatherVisitor && activeWeatherVisitor.id === c.id)
-            : (unlocked || visitedToday)
-        );
+        const visitedToday = !isMoth && !isWeather && Array.isArray(state.companionDays && state.companionDays[c.id]) && state.companionDays[c.id].includes(selectedDateKey);
+        const shouldExist = enabled && (isMoth ? hasFullSpoons : isWeather ? (activeWeatherVisitor && activeWeatherVisitor.id === c.id) : (unlocked || visitedToday));
         const existing = roamingEntities[c.id];
 
         if (!shouldExist && existing) {
@@ -3359,64 +2108,23 @@
           delete roamingEntities[c.id];
           return;
         }
-
         if (shouldExist && !existing) {
           const el = document.createElement('button');
           el.type = 'button';
           el.className = 'roaming-pet';
-          el.setAttribute('aria-label', `Pet roaming ${c.name}`);
-
           const inner = document.createElement('span');
           inner.className = 'roaming-pet-inner';
-
-          const anim = document.createElement('span');
-          anim.style.display = 'inline-block';
-          anim.innerHTML = isMoth
-            ? getRareVisitorSvg('moth', 64)
-            : isWeather
-              ? getWeatherVisitorSvg(c.id, 64)
-              : getCompanionSvg(c.id, 64);
-
-          inner.appendChild(anim);
+          inner.innerHTML = isMoth ? getRareVisitorSvg('moth', 64) : isWeather ? getWeatherVisitorSvg(c.id, 64) : getCompanionSvg(c.id, 64);
           el.appendChild(inner);
-          const docWidth = Math.max(document.documentElement.scrollWidth, window.innerWidth);
-          const startX = Math.round(24 + Math.random() * Math.max(40, Math.min(window.innerWidth, docWidth) - 110));
-          const viewTop = window.scrollY;
-          const viewHeight = window.innerHeight || 600;
-          const startY = Math.round(viewTop + 90 + Math.random() * Math.max(80, viewHeight - 220));
+          const startX = Math.round(24 + Math.random() * Math.max(40, window.innerWidth - 110));
+          const startY = Math.round(window.scrollY + 120 + Math.random() * 240);
           el.style.transform = `translate(${startX}px, ${startY}px)`;
-
           el.onclick = () => {
-            clearPetActionClasses(anim);
-            void anim.offsetWidth;
-            anim.classList.add('pet-bounce');
-            setTimeout(() => anim.classList.remove('pet-bounce'), 460);
-            if (isMoth) {
-              const mothLines = PET_ACTIONS.moth;
-              const line = mothLines[Math.floor(Math.random() * mothLines.length)].text;
-              spawnRoamingBubble(roamingEntities[c.id].x, roamingEntities[c.id].y, line);
-              spawnParticles(['✨', '🌿'], 4);
-              return;
-            }
-            if (isWeather) {
-              const wv = WEATHER_VISITORS.find(v => v.id === c.id);
-              const line = wv ? wv.lines[Math.floor(Math.random() * wv.lines.length)] : c.reaction;
-              spawnRoamingBubble(roamingEntities[c.id].x, roamingEntities[c.id].y, line);
-              spawnParticles(['✨', '🌿'], 4);
-              return;
-            }
-            const displayName = getCompanionDisplayName(c.id);
-            if (unlocked) {
-              addFriendshipXp(c.id, 4);
-              saveState();
-              renderCompanionCorner();
-            }
-            spawnRoamingBubble(roamingEntities[c.id].x, roamingEntities[c.id].y, unlocked ? `${displayName}: *happy purr* (+4)` : c.reaction);
+            spawnRoamingBubble(roamingEntities[c.id].x, roamingEntities[c.id].y, c.reaction);
             spawnParticles(['✨', '💛'], 4);
           };
-
           document.body.appendChild(el);
-          roamingEntities[c.id] = { el, inner, anim, x: startX, y: startY, timer: null, stolenBtn: null };
+          roamingEntities[c.id] = { el, inner, x: startX, y: startY, timer: null, stolenBtn: null };
           moveRoamingPet(c.id);
         }
       });
@@ -3450,17 +2158,9 @@
       if (!shelvesEl || !panelEl) return;
 
       if (!bookLog.length) {
-        shelvesEl.innerHTML = `
-          <div class="py-8 px-4 rounded-2xl bg-cream/60 border border-dashed border-borderSoft text-center text-xs text-muted">
-            Your library shelves are waiting! Add a book below to place it on your shelf.
-          </div>
-        `;
+        shelvesEl.innerHTML = `<div class="py-8 px-4 rounded-2xl bg-cream/60 border border-dashed border-borderSoft text-center text-xs text-muted">Your library shelves are waiting! Add a book below.</div>`;
         panelEl.classList.add('hidden');
         return;
-      }
-
-      if (selectedBookId && !bookLog.some(b => b.id === selectedBookId)) {
-        selectedBookId = null;
       }
 
       const readingBooks = bookLog.filter(b => b.status !== 'finished');
@@ -3473,87 +2173,55 @@
             <span class="text-[11px] text-muted">${books.length}</span>
           </div>
           <div class="relative pt-1">
-            <div class="flex items-end gap-1.5 min-h-[104px] pt-5 px-3 pb-0 overflow-x-auto overflow-y-visible">
+            <div class="flex items-end gap-1.5 min-h-[104px] pt-5 px-3 pb-0 overflow-x-auto">
               ${books.length ? books.map((b, idx) => {
                 const col = getBookColor(b.id);
                 const isSelected = b.id === selectedBookId;
-                const baseH = idx % 3 === 0 ? 'h-[76px]' : idx % 3 === 1 ? 'h-[84px]' : 'h-[72px]';
-                const selH = idx % 3 === 0 ? 'h-[84px]' : idx % 3 === 1 ? 'h-[92px]' : 'h-[80px]';
+                const h = idx % 2 === 0 ? 'h-[78px]' : 'h-[86px]';
                 return `
                   <button type="button" onclick="selectLibraryBook('${b.id}')"
-                    class="group relative flex flex-col justify-between px-1.5 py-2 rounded-t-lg border-t-2 border-x text-left transition-all duration-200 shrink-0 w-[56px] ${isSelected ? `${selH} -translate-y-2 ring-2 ring-ink/70 shadow-lg` : `${baseH} hover:-translate-y-1.5 hover:shadow-md`}"
-                    style="background:linear-gradient(135deg, ${col.bg} 0%, rgba(16,17,22,0.55) 100%);border-color:${col.accent};color:${col.text};"
-                    title="${escapeHtml(b.title)}${b.chapter ? ' · ' + escapeHtml(b.chapter) : ''}">
-                    <!-- Cute tiny spine band & ribbon -->
-                    <span class="block w-full h-1 rounded-full opacity-80" style="background:${col.accent};"></span>
-                    <span class="text-[9.5px] font-semibold leading-[1.15] line-clamp-3 break-words my-auto py-0.5">${escapeHtml(b.title)}</span>
-                    <span class="text-[8.5px] font-medium truncate opacity-90 pt-0.5 border-t border-white/10" style="color:${col.accent};">${escapeHtml(b.chapter || (b.status === 'finished' ? 'Done ✓' : 'Ch. ?'))}</span>
-                    ${isSelected ? `<span class="absolute -bottom-1 right-2 w-1.5 h-3 rounded-b-sm shadow-sm" style="background:${col.accent};"></span>` : ''}
+                    class="flex flex-col justify-between px-1.5 py-2 rounded-t-lg border-t-2 border-x text-left transition shrink-0 w-[56px] ${h} ${isSelected ? '-translate-y-2 ring-2 ring-ink/70' : 'hover:-translate-y-1'}"
+                    style="background:${col.bg};border-color:${col.accent};color:${col.text};">
+                    <span class="block w-full h-1 rounded-full" style="background:${col.accent};"></span>
+                    <span class="text-[9.5px] font-semibold line-clamp-3 my-auto">${escapeHtml(b.title)}</span>
+                    <span class="text-[8.5px] truncate" style="color:${col.accent};">${escapeHtml(b.chapter || (b.status === 'finished' ? 'Done ✓' : 'Ch. ?'))}</span>
                   </button>
                 `;
               }).join('') : `<p class="text-xs text-muted/70 italic pb-3">${emptyText}</p>`}
-              <span class="ml-auto pl-2 pb-1 text-base select-none opacity-80 shrink-0" aria-hidden="true">${title === 'Currently Reading' ? '🪴' : '🕯️'}</span>
             </div>
-            <!-- Cozy wooden shelf plank -->
-            <div class="h-3.5 w-full rounded-full bg-gradient-to-b from-[#6B503E] via-[#543E30] to-[#3A2A20] border border-[#80624E]/45 shadow-md"></div>
+            <div class="h-3.5 w-full rounded-full bg-gradient-to-b from-[#6B503E] via-[#543E30] to-[#3A2A20]"></div>
           </div>
         </div>
       `;
 
-      shelvesEl.innerHTML =
-        renderShelf('Currently Reading', readingBooks, 'Nothing on this shelf yet.') +
-        renderShelf('Finished Shelf', finishedBooks, 'Finished books will rest here.');
+      shelvesEl.innerHTML = renderShelf('Currently Reading', readingBooks, 'Nothing on this shelf yet.') + renderShelf('Finished Shelf', finishedBooks, 'Finished books will rest here.');
 
       const active = bookLog.find(b => b.id === selectedBookId);
-      if (!active) {
-        panelEl.classList.add('hidden');
-        return;
-      }
-
+      if (!active) { panelEl.classList.add('hidden'); return; }
       panelEl.classList.remove('hidden');
-      const started = active.startedDate || selectedDateKey;
-      const finished = active.finishedDate || '';
       const stamps = Array.isArray(active.stamps) ? active.stamps : [];
       panelEl.innerHTML = `
         <div class="flex items-center justify-between gap-2">
-          <input type="text" value="${escapeHtml(active.title)}" oninput="editBook('${active.id}','title',this.value)"
-            class="flex-1 bg-transparent text-sm font-semibold text-ink focus:outline-none min-w-0" />
-          <button type="button" onclick="toggleBookStatus('${active.id}')" class="text-[11px] px-2.5 py-1 rounded-full shrink-0 ${active.status === 'finished' ? 'bg-sage text-sageDark' : 'bg-lavender text-lavenderDark'}">
-            ${active.status === 'finished' ? 'Finished ✓' : 'Mark finished'}
-          </button>
-          <button type="button" onclick="deleteBook('${active.id}')" class="text-xs text-muted hover:text-peachDark px-1.5" title="Remove book">✕</button>
+          <input type="text" value="${escapeHtml(active.title)}" oninput="editBook('${active.id}','title',this.value)" class="flex-1 bg-transparent text-sm font-semibold text-ink focus:outline-none" />
+          <button type="button" onclick="toggleBookStatus('${active.id}')" class="text-[11px] px-2.5 py-1 rounded-full ${active.status === 'finished' ? 'bg-sage text-sageDark' : 'bg-lavender text-lavenderDark'}">${active.status === 'finished' ? 'Finished ✓' : 'Mark finished'}</button>
+          <button type="button" onclick="deleteBook('${active.id}')" class="text-xs text-muted hover:text-peachDark px-1.5">✕</button>
         </div>
         <div class="flex items-center gap-2">
-          <label class="text-[11px] text-muted shrink-0">Chapter / Note:</label>
-          <input type="text" value="${escapeHtml(active.chapter || '')}" placeholder="e.g., Ch. 4, p. 82..." oninput="editBook('${active.id}','chapter',this.value)"
-            class="flex-1 bg-card px-3 py-1.5 rounded-xl border border-borderSoft text-xs text-ink focus:outline-none focus:ring-1 focus:ring-lavender min-w-0" />
+          <label class="text-[11px] text-muted">Chapter:</label>
+          <input type="text" value="${escapeHtml(active.chapter || '')}" oninput="editBook('${active.id}','chapter',this.value)" class="flex-1 bg-card px-3 py-1.5 rounded-xl border border-borderSoft text-xs text-ink" />
         </div>
-        <!-- Vintage Library Card / Date Stamp -->
-        <div class="mt-2 p-3 rounded-xl border border-[#C9B89C]/40 bg-[#2C2822] text-[#EDEBE6] shadow-inner">
-          <div class="flex items-center justify-between border-b border-[#C9B89C]/30 pb-1.5 mb-2">
-            <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D9C4A3]">Library Date Card</span>
-            <button type="button" onclick="stampBookToday('${active.id}')" class="text-[10px] px-2 py-0.5 rounded-full bg-[#3F362B] border border-[#C9B89C]/40 text-[#E8D8B3] hover:bg-[#4F4336] transition">
-              Stamp Today
-            </button>
+        <div class="p-3 rounded-xl border border-[#C9B89C]/40 bg-[#2C2822]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-[#D9C4A3]">Library Date Card</span>
+            <button type="button" onclick="stampBookToday('${active.id}')" class="text-[10px] px-2 py-0.5 rounded-full bg-[#3F362B] text-[#E8D8B3]">Stamp Today</button>
           </div>
           <div class="grid grid-cols-2 gap-2 text-[11px]">
-            <label class="flex flex-col gap-0.5">
-              <span class="text-[9.5px] uppercase tracking-wider text-[#B5A58B]">Started / Out</span>
-              <input type="date" value="${escapeHtml(started)}" onchange="editBook('${active.id}','startedDate',this.value)"
-                class="bg-[#211E1A] border border-[#C9B89C]/25 rounded-lg px-2 py-1 text-[11px] text-[#E8DCB3] focus:outline-none focus:ring-1 focus:ring-[#D9C4A3]" />
-            </label>
-            <label class="flex flex-col gap-0.5">
-              <span class="text-[9.5px] uppercase tracking-wider text-[#B5A58B]">Finished / In</span>
-              <input type="date" value="${escapeHtml(finished)}" onchange="editBook('${active.id}','finishedDate',this.value)"
-                class="bg-[#211E1A] border border-[#C9B89C]/25 rounded-lg px-2 py-1 text-[11px] text-[#E8DCB3] focus:outline-none focus:ring-1 focus:ring-[#D9C4A3]" />
-            </label>
+            <input type="date" value="${escapeHtml(active.startedDate || selectedDateKey)}" onchange="editBook('${active.id}','startedDate',this.value)" class="bg-[#211E1A] border border-[#C9B89C]/25 rounded-lg px-2 py-1 text-[#E8DCB3]" />
+            <input type="date" value="${escapeHtml(active.finishedDate || '')}" onchange="editBook('${active.id}','finishedDate',this.value)" class="bg-[#211E1A] border border-[#C9B89C]/25 rounded-lg px-2 py-1 text-[#E8DCB3]" />
           </div>
-          ${stamps.length ? `
-            <div class="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-dashed border-[#C9B89C]/25">
-              ${stamps.map(s => `<span class="inline-block px-2 py-0.5 rounded border border-[#C97B7B]/50 text-[#E89E9E] text-[9.5px] font-mono tracking-tight rotate-[-1.5deg]">${escapeHtml(s)}</span>`).join('')}
-            </div>
-          ` : ''}
+          ${stamps.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${stamps.map(s => `<span class="px-2 py-0.5 rounded border border-[#C97B7B]/50 text-[#E89E9E] text-[9.5px] font-mono">${escapeHtml(s)}</span>`).join('')}</div>` : ''}
         </div>
+        <textarea rows="2" placeholder="Favorite quote or bookmark..." oninput="editBook('${active.id}','quote',this.value)" class="w-full bg-card px-3 py-1.5 rounded-xl border border-borderSoft text-xs text-ink resize-none">${escapeHtml(active.quote || '')}</textarea>
       `;
     }
 
@@ -3561,69 +2229,18 @@
       const t = document.getElementById('newBookTitle');
       const c = document.getElementById('newBookChapter');
       if (!t.value.trim()) return;
-      const newBook = {
-        id: 'b_' + Date.now(),
-        title: t.value.trim(),
-        chapter: c.value.trim(),
-        status: 'reading',
-        startedDate: selectedDateKey,
-        finishedDate: '',
-        stamps: [selectedDateKey],
-      };
+      const newBook = { id: 'b_' + Date.now(), title: t.value.trim(), chapter: c.value.trim(), status: 'reading', startedDate: selectedDateKey, finishedDate: '', stamps: [selectedDateKey], quote: '' };
       bookLog.unshift(newBook);
       selectedBookId = newBook.id;
-      t.value = '';
-      c.value = '';
-      saveBookLog();
-      renderBookLog();
+      t.value = ''; c.value = '';
+      saveBookLog(); renderBookLog();
     }
 
     function stampBookToday(id) {
       const b = bookLog.find(x => x.id === id);
       if (!b) return;
       b.stamps = Array.isArray(b.stamps) ? b.stamps : [];
-      if (!b.stamps.includes(selectedDateKey)) {
-        b.stamps.push(selectedDateKey);
-        saveBookLog();
-        renderBookLog();
-        showToast('Stamped library card!');
-      } else {
-        showToast('Already stamped for this date');
-      }
-    }
-
-    function editBook(id, field, val) {
-      const b = bookLog.find(x => x.id === id);
-      if (b) {
-        b[field] = val;
-        saveBookLog();
-        // Keep the shelf spine label in sync without losing input focus
-        const btn = document.querySelector(`#libraryShelves button[onclick="selectLibraryBook('${id}')"]`);
-        if (btn) {
-          const spans = btn.querySelectorAll('span');
-          if (field === 'title' && spans[1]) spans[1].textContent = val;
-          if (field === 'chapter' && spans[2]) spans[2].textContent = val || (b.status === 'finished' ? 'Done ✓' : 'Ch. ?');
-        }
-      }
-    }
-
-    function toggleBookStatus(id) {
-      const b = bookLog.find(x => x.id === id);
-      if (b) {
-        b.status = b.status === 'finished' ? 'reading' : 'finished';
-        if (b.status === 'finished' && !b.finishedDate) {
-          b.finishedDate = selectedDateKey;
-        }
-        saveBookLog();
-        renderBookLog();
-      }
-    }
-
-    function deleteBook(id) {
-      bookLog = bookLog.filter(x => x.id !== id);
-      if (selectedBookId === id) selectedBookId = null;
-      saveBookLog();
-      renderBookLog();
+      if (!b.stamps.includes(selectedDateKey)) { b.stamps.push(selectedDateKey); saveBookLog(); renderBookLog(); showToast('Stamped library card!'); }
     }
 
     function editBook(id, field, val) {
@@ -3633,375 +2250,206 @@
 
     function toggleBookStatus(id) {
       const b = bookLog.find(x => x.id === id);
-      if (b) { b.status = b.status === 'finished' ? 'reading' : 'finished'; saveBookLog(); renderBookLog(); }
+      if (b) {
+        b.status = b.status === 'finished' ? 'reading' : 'finished';
+        if (b.status === 'finished' && !b.finishedDate) b.finishedDate = selectedDateKey;
+        saveBookLog(); renderBookLog();
+      }
     }
 
     function deleteBook(id) {
       bookLog = bookLog.filter(x => x.id !== id);
-      saveBookLog();
-      renderBookLog();
+      if (selectedBookId === id) selectedBookId = null;
+      saveBookLog(); renderBookLog();
     }
 
     function renderWidgetToggles() {
       document.getElementById('widgetToggles').innerHTML = WIDGET_META.map(w => {
         const on = state.visibleWidgets[w.id] !== false;
-        return `
-          <button onclick="toggleWidgetVisibility('${w.id}')" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl border ${on ? 'bg-sage/40 border-sageDark/20 text-ink' : 'bg-cream border-borderSoft text-muted'}">
-            <span class="text-sm font-medium">${w.label}</span>
-            <span class="text-xs px-2.5 py-1 rounded-full ${on ? 'bg-sageDark text-white' : 'bg-borderSoft text-muted'}">${on ? 'Shown' : 'Hidden'}</span>
-          </button>
-        `;
+        return `<button onclick="toggleWidgetVisibility('${w.id}')" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl border ${on ? 'bg-sage/40 border-sageDark/20 text-ink' : 'bg-cream border-borderSoft text-muted'}"><span class="text-sm font-medium">${w.label}</span><span class="text-xs px-2.5 py-1 rounded-full ${on ? 'bg-sageDark text-cream' : 'bg-borderSoft text-muted'}">${on ? 'Shown' : 'Hidden'}</span></button>`;
       }).join('');
+      renderSeasonTintOptions();
     }
 
-    function toggleWidgetVisibility(id) {
-      state.visibleWidgets[id] = !state.visibleWidgets[id];
-      saveState();
-      renderWidgetToggles();
-      applyVisibilityAndEnergyMode();
+    function getEffectiveSeasonTint() {
+      const choice = state.seasonTint || 'auto';
+      if (choice !== 'auto') return choice;
+      const m = parseDateKey(selectedDateKey).getMonth();
+      if (m >= 2 && m <= 4) return 'spring';
+      if (m >= 5 && m <= 7) return 'summer';
+      if (m >= 8 && m <= 10) return 'autumn';
+      return 'winter';
     }
+
+    function applySeasonTint() {
+      const tint = SEASON_TINTS.find(s => s.id === getEffectiveSeasonTint()) || SEASON_TINTS[0];
+      document.documentElement.style.setProperty('--softdays-season-accent', tint.accent);
+      const leafBtn = document.getElementById('logoLeafBtn');
+      if (leafBtn) leafBtn.style.boxShadow = `0 0 0 1px ${tint.accent}55`;
+    }
+
+    function renderSeasonTintOptions() {
+      const wrap = document.getElementById('seasonTintOptions');
+      if (!wrap) return;
+      const cur = state.seasonTint || 'auto';
+      wrap.innerHTML = SEASON_TINTS.map(s => `<button type="button" onclick="setSeasonTint('${s.id}')" class="py-1.5 px-1 rounded-xl border text-[11px] font-medium ${cur === s.id ? 'bg-sand border-ink/40 text-ink' : 'bg-cream border-borderSoft text-muted'}">${s.label}</button>`).join('');
+    }
+
+    function setSeasonTint(id) { state.seasonTint = id; saveState(); applySeasonTint(); renderSeasonTintOptions(); }
+    function toggleWidgetVisibility(id) { state.visibleWidgets[id] = !state.visibleWidgets[id]; saveState(); renderWidgetToggles(); applyVisibilityAndEnergyMode(); }
 
     function renderHabitsEditor() {
       document.getElementById('habitsEditorList').innerHTML = state.habits.map(h => `
         <div class="flex items-center gap-2 px-3 py-2 rounded-2xl bg-cream border border-borderSoft">
-          <input type="text" value="${escapeHtml(h.label)}" oninput="editHabitLabel('${h.id}',this.value)"
-            class="flex-1 bg-transparent text-sm text-ink focus:outline-none ${h.hidden ? 'opacity-45' : ''}" />
-          <button onclick="toggleHabitHidden('${h.id}')" class="text-[11px] px-2.5 py-1 rounded-full bg-white border border-borderSoft text-muted">${h.hidden ? 'Show' : 'Hide'}</button>
+          <input type="text" value="${escapeHtml(h.label)}" oninput="editHabitLabel('${h.id}',this.value)" class="flex-1 bg-transparent text-sm text-ink focus:outline-none" />
+          <button onclick="toggleHabitHidden('${h.id}')" class="text-[11px] px-2.5 py-1 rounded-full bg-sand text-muted">${h.hidden ? 'Show' : 'Hide'}</button>
           <button onclick="deleteHabit('${h.id}')" class="text-xs text-muted hover:text-peachDark px-1.5">✕</button>
         </div>
       `).join('');
     }
 
-    function addHabit() {
-      const inp = document.getElementById('newHabitInput');
-      if (!inp.value.trim()) return;
-      state.habits.push({ id: 'h_' + Date.now(), label: inp.value.trim(), hidden: false });
-      inp.value = '';
-      saveState();
-      renderHabitsEditor();
-      renderHabits();
-    }
+    function addHabit() { const inp = document.getElementById('newHabitInput'); if (!inp.value.trim()) return; state.habits.push({ id: 'h_' + Date.now(), label: inp.value.trim(), hidden: false }); inp.value = ''; saveState(); renderHabitsEditor(); renderHabits(); }
+    function editHabitLabel(id, val) { const h = state.habits.find(x => x.id === id); if (h) { h.label = val; saveState(); renderHabits(); } }
+    function toggleHabitHidden(id) { const h = state.habits.find(x => x.id === id); if (h) { h.hidden = !h.hidden; saveState(); renderHabitsEditor(); renderHabits(); } }
+    function deleteHabit(id) { state.habits = state.habits.filter(x => x.id !== id); saveState(); renderHabitsEditor(); renderHabits(); }
 
-    function editHabitLabel(id, val) {
-      const h = state.habits.find(x => x.id === id);
-      if (h) { h.label = val; saveState(); renderHabits(); }
-    }
-
-    function toggleHabitHidden(id) {
-      const h = state.habits.find(x => x.id === id);
-      if (h) { h.hidden = !h.hidden; saveState(); renderHabitsEditor(); renderHabits(); }
-    }
-
-    function deleteHabit(id) {
-      state.habits = state.habits.filter(x => x.id !== id);
-      saveState();
-      renderHabitsEditor();
-      renderHabits();
-    }
-
-    function confirmClearDay() {
-      delete state.days[selectedDateKey];
-      localStorage.removeItem(READING_PREFIX + selectedDateKey);
-      saveState();
-      closeModal('clearDayModal');
-      renderAll();
-      showToast('Fresh start ready 🌿');
-    }
+    function confirmClearDay() { delete state.days[selectedDateKey]; localStorage.removeItem(READING_PREFIX + selectedDateKey); saveState(); closeModal('clearDayModal'); renderAll(); showToast('Fresh start ready 🌿'); }
 
     function prepareSummary() {
       const d = getDayData(selectedDateKey);
       const r = getReading(selectedDateKey);
       const w = WEATHER_OPTIONS.find(x => x.id === d.weather);
-      const lines = [
+      document.getElementById('exportPreview').value = [
         `SoftDays — ${selectedDateKey}`,
         `Weather: ${w ? w.label : '—'}${d.weatherNote ? ` (${d.weatherNote})` : ''}`,
         `Moods: ${(d.moods || []).join(', ') || '—'}`,
         `Spoons: ${d.energy ? `${d.energy}/5 🥄` : '—'}`,
         `Water: ${d.water || 0}/${state.waterGoal || 8}`,
         `Reading: ${r.state || '—'}${r.note ? ` (${r.note})` : ''}`,
-        `Priorities: ${(d.focus || []).filter(f => f.text.trim()).map(f => `${f.done ? '✓' : '○'} ${f.text}`).join(' | ') || '—'}`,
-      ];
-      document.getElementById('exportPreview').value = lines.join('\n');
+      ].join('\n');
+      renderWrappedCard();
     }
 
-    function copySummary() {
-      const ta = document.getElementById('exportPreview');
-      ta.select();
-      document.execCommand('copy');
-      showToast('Copied summary ✓');
+    function renderWrappedCard() {
+      const el = document.getElementById('wrappedCard');
+      if (!el) return;
+      const yearPrefix = selectedDateKey.slice(0, 4) + '-';
+      const yearEntries = Object.entries(state.days || {}).filter(([k]) => k.startsWith(yearPrefix));
+      const weatherCounts = {}, tempCounts = {};
+      let totalSpoons = 0;
+      yearEntries.forEach(([, d]) => {
+        if (!d) return;
+        totalSpoons += Number(d.energy) || 0;
+        if (d.weather) weatherCounts[d.weather] = (weatherCounts[d.weather] || 0) + 1;
+        if (d.temp) tempCounts[d.temp] = (tempCounts[d.temp] || 0) + 1;
+      });
+      const topWeather = WEATHER_OPTIONS.find(w => w.id === Object.entries(weatherCounts).sort((a, b) => b[1] - a[1])[0]?.[0]);
+      const topTemp = TEMP_OPTIONS.find(t => t.id === Object.entries(tempCounts).sort((a, b) => b[1] - a[1])[0]?.[0]);
+      const finishedBooks = bookLog.filter(b => b.status === 'finished').length;
+      const movedIn = COMPANION_META.filter(c => state.companions && state.companions[c.id]).map(c => getCompanionDisplayName(c.id));
+      el.innerHTML = `<div class="flex justify-between"><span class="font-semibold text-ink">✨ ${selectedDateKey.slice(0, 4)} Wrapped</span><span class="text-muted">${yearEntries.length} days</span></div><p class="text-muted">Top sky: <strong class="text-ink">${topWeather ? `${topWeather.emoji} ${topWeather.label}` : '—'}</strong> · Top temp: <strong class="text-ink">${topTemp ? `${topTemp.emoji} ${topTemp.label}` : '—'}</strong> · Spoons: <strong class="text-ink">${totalSpoons} 🥄</strong> · Books: <strong class="text-ink">${finishedBooks}</strong></p><p class="text-[11px] text-sageDark">Companions home: ${movedIn.length ? movedIn.join(', ') : 'None yet'}</p>`;
     }
 
+    function copySummary() { const ta = document.getElementById('exportPreview'); ta.select(); document.execCommand('copy'); showToast('Copied summary ✓'); }
     function exportBackupJson() {
       const readings = {};
-      Object.keys(localStorage).forEach(k => {
-        if (k.startsWith(READING_PREFIX)) readings[k] = localStorage.getItem(k);
-      });
-      const payload = JSON.stringify({ planner: state, bookLog, readings }, null, 2);
-      const blob = new Blob([payload], { type: 'application/json' });
+      Object.keys(localStorage).forEach(k => { if (k.startsWith(READING_PREFIX)) readings[k] = localStorage.getItem(k); });
+      const blob = new Blob([JSON.stringify({ planner: state, bookLog, readings }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `softdays-backup-${selectedDateKey}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup exported ✓');
+      const a = document.createElement('a'); a.href = url; a.download = `softdays-backup-${selectedDateKey}.json`; a.click();
+      URL.revokeObjectURL(url); showToast('Backup exported ✓');
     }
-
     function importBackupJson(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
+      const file = e.target.files && e.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const data = JSON.parse(reader.result);
-          if (data.planner) {
-            state = { ...getDefaultState(), ...data.planner, days: data.planner.days || {} };
-            saveState();
-          }
-          if (Array.isArray(data.bookLog)) {
-            bookLog = data.bookLog;
-            saveBookLog();
-          }
-          if (data.readings && typeof data.readings === 'object') {
-            Object.entries(data.readings).forEach(([k, v]) => {
-              if (k.startsWith(READING_PREFIX) && typeof v === 'string') localStorage.setItem(k, v);
-            });
-          }
-          renderAll();
-          showToast('Backup restored ✓');
-        } catch (err) {
-          showToast('Could not read backup file');
-        }
+          if (data.planner) { state = { ...getDefaultState(), ...data.planner, days: data.planner.days || {} }; saveState(); }
+          if (Array.isArray(data.bookLog)) { bookLog = data.bookLog; saveBookLog(); }
+          renderAll(); showToast('Backup restored ✓');
+        } catch (err) { showToast('Could not read backup file'); }
       };
-      reader.readAsText(file);
-      e.target.value = '';
+      reader.readAsText(file); e.target.value = '';
     }
 
-    function escapeHtml(s) {
-      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
+    function escapeHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-    // ==================== MONTHLY CALENDAR / MOOD MOSAIC ====================
-    function setCalendarColorMode(mode) {
-      calendarColorMode = mode === 'temp' ? 'temp' : 'weather';
-      renderMonthCalendar();
-    }
-
-    function shiftCalendarMonth(dir) {
-      calendarViewDate = new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() + dir, 1);
-      renderMonthCalendar();
-    }
-
-    function selectDayFromCalendar(key) {
-      selectedDateKey = key;
-      currentWeekStart = getMondayOfWeek(parseDateKey(key));
-      closeModal('monthModal');
-      renderAll();
-    }
+    function setCalendarColorMode(mode) { calendarColorMode = mode === 'temp' ? 'temp' : 'weather'; renderMonthCalendar(); }
+    function shiftCalendarMonth(dir) { calendarViewDate = new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() + dir, 1); renderMonthCalendar(); }
+    function selectDayFromCalendar(key) { selectedDateKey = key; currentWeekStart = getMondayOfWeek(parseDateKey(key)); closeModal('monthModal'); renderAll(); }
 
     function renderMonthCalendar() {
       const label = document.getElementById('calendarMonthLabel');
       const grid = document.getElementById('monthCalendarGrid');
-      const wBtn = document.getElementById('calModeWeatherBtn');
-      const tBtn = document.getElementById('calModeTempBtn');
-      const legend = document.getElementById('calendarLegendHint');
       if (!label || !grid) return;
-
       const isTemp = calendarColorMode === 'temp';
-      if (wBtn) {
-        wBtn.className = `px-3 py-1 rounded-full text-xs font-medium border transition ${!isTemp ? 'bg-sage border-sageDark/50 text-sageDark' : 'bg-cream border-borderSoft text-muted hover:bg-sand'}`;
-      }
-      if (tBtn) {
-        tBtn.className = `px-3 py-1 rounded-full text-xs font-medium border transition ${isTemp ? 'bg-peach border-peachDark/50 text-peachDark' : 'bg-cream border-borderSoft text-muted hover:bg-sand'}`;
-      }
-      if (legend) {
-        legend.textContent = isTemp
-          ? 'Tile tint = temperature · Dot = mood · 🥄 = spoons'
-          : 'Tile tint = weather · Dot = mood · 🥄 = spoons';
-      }
-
-      const year = calendarViewDate.getFullYear();
-      const month = calendarViewDate.getMonth();
+      const year = calendarViewDate.getFullYear(), month = calendarViewDate.getMonth();
       label.textContent = calendarViewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-
-      const firstDay = new Date(year, month, 1);
-      const startWeekday = (firstDay.getDay() + 6) % 7; // Mon = 0
+      const startWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
       const daysInMonth = new Date(year, month + 1, 0).getDate();
-
       let html = '';
-      for (let i = 0; i < startWeekday; i++) {
-        html += `<div class="h-14 rounded-xl bg-cream/20 border border-transparent"></div>`;
-      }
+      for (let i = 0; i < startWeekday; i++) html += `<div class="h-14 rounded-xl bg-cream/20"></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const key = formatDateKey(new Date(year, month, d));
         const data = state.days[key] || {};
-        const colorObj = isTemp
-          ? TEMP_OPTIONS.find(t => t.id === data.temp)
-          : WEATHER_OPTIONS.find(w => w.id === data.weather);
+        const colorObj = isTemp ? TEMP_OPTIONS.find(t => t.id === data.temp) : WEATHER_OPTIONS.find(w => w.id === data.weather);
         const mObj = data.moods && data.moods.length ? MOOD_OPTIONS.find(m => m.id === data.moods[0]) : null;
-        const spoons = Number(data.energy) || 0;
-        const isSelected = key === selectedDateKey;
-        html += `
-          <button type="button" onclick="selectDayFromCalendar('${key}')"
-            class="h-14 p-1.5 rounded-xl border flex flex-col items-center justify-between transition text-center
-            ${isSelected ? 'ring-2 ring-ink/50' : 'hover:border-ink/30'}"
-            style="background:${colorObj ? colorObj.bg : '#1A1B20'};border-color:${colorObj ? colorObj.accent : '#32353F'};">
-            <span class="text-[11px] font-medium" style="color:${colorObj ? colorObj.text : '#EDEBE6'}">${d}</span>
-            <div class="flex items-center justify-center gap-1 text-[10px]">
-              ${mObj ? `<span class="w-2 h-2 rounded-full" style="background:${mObj.dot}" title="${mObj.label}"></span>` : ''}
-              ${spoons ? `<span class="text-[9px] text-sageDark">${spoons}🥄</span>` : ''}
-            </div>
-          </button>
-        `;
+        html += `<button type="button" onclick="selectDayFromCalendar('${key}')" class="h-14 p-1.5 rounded-xl border flex flex-col items-center justify-between" style="background:${colorObj ? colorObj.bg : '#1A1B20'};border-color:${colorObj ? colorObj.accent : '#32353F'};"><span class="text-[11px] font-medium" style="color:${colorObj ? colorObj.text : '#EDEBE6'}">${d}</span><div class="flex items-center gap-1">${mObj ? `<span class="w-2 h-2 rounded-full" style="background:${mObj.dot}"></span>` : ''}${data.energy ? `<span class="text-[9px] text-sageDark">${data.energy}🥄</span>` : ''}</div></button>`;
       }
       grid.innerHTML = html;
     }
 
-    // ==================== COZY SOUNDSCAPE (WEB AUDIO) ====================
-    let audioCtx = null;
-    let soundGainNode = null;
-    let activeSoundSource = null;
-    let activeSoundType = 'off';
-    let soundVolume = 0.35;
-
-    function ensureAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
+    let audioCtx = null, soundGainNode = null, activeSoundSource = null, activeSoundType = 'off', soundVolume = 0.35;
     function stopCurrentSound() {
-      if (activeSoundSource) {
-        try {
-          if (activeSoundSource.stop) activeSoundSource.stop();
-          if (activeSoundSource.disconnect) activeSoundSource.disconnect();
-        } catch (e) {}
-        activeSoundSource = null;
-      }
-      if (soundGainNode) {
-        try { soundGainNode.disconnect(); } catch (e) {}
-        soundGainNode = null;
-      }
+      if (activeSoundSource) { try { if (activeSoundSource.stop) activeSoundSource.stop(); activeSoundSource.disconnect(); } catch (e) {} activeSoundSource = null; }
+      if (soundGainNode) { try { soundGainNode.disconnect(); } catch (e) {} soundGainNode = null; }
     }
-
     function setSoundscape(type) {
-      stopCurrentSound();
-      activeSoundType = type;
-      updateSoundscapeUI();
+      stopCurrentSound(); activeSoundType = type; updateSoundscapeUI();
       if (type === 'off') return;
-
-      const ctx = ensureAudioCtx();
-      if (!ctx) {
-        showToast('Audio not supported in this browser');
-        return;
-      }
-
-      soundGainNode = ctx.createGain();
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audioCtx = audioCtx || new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      soundGainNode = audioCtx.createGain();
       soundGainNode.gain.value = soundVolume * (type === 'hum' ? 0.18 : 0.32);
-      soundGainNode.connect(ctx.destination);
-
+      soundGainNode.connect(audioCtx.destination);
       if (type === 'hum') {
-        const osc = ctx.createOscillator();
-        osc.type = 'sine';
-        osc.frequency.value = 110;
-        const lfo = ctx.createOscillator();
-        lfo.frequency.value = 0.12;
-        const lfoGain = ctx.createGain();
-        lfoGain.gain.value = 3;
-        lfo.connect(lfoGain).connect(osc.frequency);
-        osc.connect(soundGainNode);
-        osc.start();
-        lfo.start();
-        activeSoundSource = osc;
-        return;
+        const osc = audioCtx.createOscillator(); osc.type = 'sine'; osc.frequency.value = 110;
+        osc.connect(soundGainNode); osc.start(); activeSoundSource = osc; return;
       }
-
-      // Soft pink/brown-like noise buffer for rain or fireplace
-      const bufferSize = ctx.sampleRate * 2;
-      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const buffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
       const data = buffer.getChannelData(0);
       let lastOut = 0;
-      for (let i = 0; i < bufferSize; i++) {
-        const white = Math.random() * 2 - 1;
-        data[i] = (lastOut + 0.02 * white) / 1.02;
-        lastOut = data[i];
-        data[i] *= 3.2;
-      }
-
-      const noise = ctx.createBufferSource();
-      noise.buffer = buffer;
-      noise.loop = true;
-
-      const filter = ctx.createBiquadFilter();
-      if (type === 'rain') {
-        filter.type = 'bandpass';
-        filter.frequency.value = 950;
-        filter.Q.value = 0.6;
-      } else {
-        filter.type = 'lowpass';
-        filter.frequency.value = 360;
-      }
-
-      noise.connect(filter).connect(soundGainNode);
-      noise.start();
-      activeSoundSource = noise;
+      for (let i = 0; i < data.length; i++) { const w = Math.random() * 2 - 1; data[i] = (lastOut + 0.02 * w) / 1.02 * 3.2; lastOut = data[i]; }
+      const noise = audioCtx.createBufferSource(); noise.buffer = buffer; noise.loop = true;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = type === 'rain' ? 'bandpass' : 'lowpass';
+      filter.frequency.value = type === 'rain' ? 950 : 360;
+      noise.connect(filter).connect(soundGainNode); noise.start(); activeSoundSource = noise;
     }
-
     function updateSoundVolume(val) {
       soundVolume = Math.max(0, Math.min(1, Number(val) / 100));
       const label = document.getElementById('soundVolumeLabel');
       if (label) label.textContent = `${Math.round(soundVolume * 100)}%`;
-      if (soundGainNode) {
-        soundGainNode.gain.value = soundVolume * (activeSoundType === 'hum' ? 0.18 : 0.32);
-      }
+      if (soundGainNode) soundGainNode.gain.value = soundVolume * (activeSoundType === 'hum' ? 0.18 : 0.32);
     }
-
     function updateSoundscapeUI() {
-      const icon = document.getElementById('soundscapeIcon');
-      const label = document.getElementById('soundscapeLabel');
-      const btn = document.getElementById('soundscapeBtn');
-      const map = { off: ['🎧', 'Sounds'], rain: ['🌧️', 'Rain'], fire: ['🔥', 'Fire'], hum: ['🌌', 'Hum'] };
-      const [ic, tx] = map[activeSoundType] || map.off;
-      if (icon) icon.textContent = ic;
-      if (label) label.textContent = tx;
-      if (btn) btn.classList.toggle('bg-sage/60', activeSoundType !== 'off');
-
       document.querySelectorAll('.sound-pill').forEach(p => {
         const active = p.dataset.sound === activeSoundType;
-        p.className = `sound-pill px-3.5 py-3 rounded-2xl border text-xs sm:text-sm font-medium transition ${
-          active ? 'bg-sage border-sageDark/50 text-sageDark shadow-sm' : 'bg-cream/80 border-borderSoft text-muted hover:bg-sand hover:text-ink'
-        }`;
+        p.className = `sound-pill px-3.5 py-3 rounded-2xl border text-xs sm:text-sm font-medium transition ${active ? 'bg-sage border-sageDark/50 text-sageDark' : 'bg-cream/80 border-borderSoft text-muted'}`;
       });
     }
 
-    let logoTaps = 0;
-    let logoTapTimer = null;
-    const SECRET_NOTES = [
-      'Secret note: you are doing way better than your brain thinks. 🌿',
-      'Boop! You found the cozy corner of SoftDays. 🫧',
-      'Reminder from the leaf: unclench your jaw for 2 seconds. ✨',
-    ];
+    let logoTaps = 0, logoTapTimer = null;
     function tapLogoEasterEgg() {
       const btn = document.getElementById('logoLeafBtn');
-      if (btn) {
-        btn.classList.remove('leaf-wiggle');
-        void btn.offsetWidth;
-        btn.classList.add('leaf-wiggle');
-      }
+      if (btn) { btn.classList.remove('leaf-wiggle'); void btn.offsetWidth; btn.classList.add('leaf-wiggle'); }
       logoTaps += 1;
       clearTimeout(logoTapTimer);
       logoTapTimer = setTimeout(() => { logoTaps = 0; }, 1600);
-      if (logoTaps >= 5) {
-        logoTaps = 0;
-        const note = SECRET_NOTES[Math.floor(Math.random() * SECRET_NOTES.length)];
-        spawnParticles(['🌿', '✨', '🫧', '💛'], 8);
-        showToast(note);
-      }
+      if (logoTaps >= 5) { logoTaps = 0; spawnParticles(['🌿', '✨', '🫧', '💛'], 8); showToast('Secret note: you are doing way better than your brain thinks. 🌿'); }
     }
 
     function spawnParticles(emojis, count) {
@@ -4011,30 +2459,184 @@
         el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
         el.style.left = (20 + Math.random() * 60) + 'vw';
         el.style.bottom = (15 + Math.random() * 25) + 'vh';
-        el.style.animationDelay = (Math.random() * 0.25) + 's';
         document.body.appendChild(el);
         setTimeout(() => el.remove(), 1700);
       }
     }
 
+    function renderAll() {
+      renderWeekStrip();
+      renderDayHeader();
+      renderCompanionCorner();
+      renderAffirmation();
+      renderWeather();
+      applySeasonTint();
+      renderMoods();
+      renderEnergy();
+      renderSleep();
+      renderWater();
+      renderHabits();
+      renderReading();
+      renderFocus();
+      renderNotes();
+      renderBodyCheck();
+      renderDailyPhoto();
+      updateCompanionBadge();
+      applyVisibilityAndEnergyMode();
+    }
+
+    function renderWeekStrip() {
+      const strip = document.getElementById('weekStrip');
+      const bar = document.getElementById('weeklyWeatherBar');
+      const label = document.getElementById('weekRangeLabel');
+      const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(currentWeekStart); d.setDate(d.getDate() + i); return d; });
+      label.textContent = `${days[0].toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${days[6].toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+      strip.innerHTML = days.map(d => {
+        const key = formatDateKey(d);
+        const data = state.days[key] || {};
+        const isSelected = key === selectedDateKey;
+        const wObj = WEATHER_OPTIONS.find(w => w.id === data.weather);
+        const mObj = data.moods && data.moods.length ? MOOD_OPTIONS.find(m => m.id === data.moods[0]) : null;
+        return `<button onclick="selectDay('${key}')" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border transition ${isSelected ? 'bg-sand border-ink/35' : 'bg-cream border-borderSoft/70'}"><span class="text-[10px] uppercase text-muted">${d.toLocaleDateString('en-US', { weekday: 'short' })}</span><span class="text-sm font-medium mt-0.5 text-ink">${d.getDate()}</span><div class="flex items-center gap-1 mt-1 h-3.5"><span class="w-2 h-2 rounded-full" style="background:${wObj ? wObj.accent : '#3B3E4A'}"></span><span class="w-2 h-2 rounded-full" style="background:${mObj ? mObj.dot : '#3B3E4A'}"></span></div></button>`;
+      }).join('');
+      bar.innerHTML = days.map(d => {
+        const wObj = WEATHER_OPTIONS.find(w => w.id === (state.days[formatDateKey(d)] || {}).weather);
+        return `<div class="h-full rounded-full" style="background:${wObj ? wObj.accent : '#32353F'}"></div>`;
+      }).join('');
+    }
+
+    function renderDayHeader() {
+      const dateObj = parseDateKey(selectedDateKey);
+      document.getElementById('selectedDayLabel').textContent = dateObj.toLocaleDateString('en-US', { weekday: 'long' });
+      document.getElementById('selectedDateLabel').textContent = dateObj.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      const data = getDayData(selectedDateKey);
+      const wObj = WEATHER_OPTIONS.find(w => w.id === data.weather);
+      const tObj = TEMP_OPTIONS.find(t => t.id === data.temp);
+      const strip = document.getElementById('dayWeatherAccentStrip');
+      const pill = document.getElementById('weatherBadgePill');
+      if (wObj) {
+        strip.style.backgroundColor = wObj.accent;
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium';
+        pill.style.backgroundColor = wObj.bg; pill.style.color = wObj.text;
+        pill.textContent = `${wObj.emoji} ${wObj.label}${tObj ? ` · ${tObj.emoji} ${tObj.label}` : ''}`;
+      } else {
+        strip.style.backgroundColor = '#2B2D36';
+        pill.className = 'hidden';
+      }
+    }
+
+    function renderAffirmation() { const i = document.getElementById('affirmationInput'); if (i) i.value = getDayData(selectedDateKey).affirmation || ''; }
+    function updateAffirmation(v) { getDayData(selectedDateKey).affirmation = v; saveState(); }
+    function shuffleAffirmation() { const d = getDayData(selectedDateKey); const pool = AFFIRMATIONS.filter(a => a !== d.affirmation); d.affirmation = pool[Math.floor(Math.random() * pool.length)] || AFFIRMATIONS[0]; saveState(); renderAffirmation(); }
+
+    function renderWeather() {
+      const d = getDayData(selectedDateKey);
+      const active = WEATHER_OPTIONS.find(w => w.id === d.weather);
+      document.getElementById('weatherEmojiPreview').textContent = active ? active.emoji : '☁️';
+      document.getElementById('weatherTempInput').value = d.weatherNote || '';
+      document.getElementById('weatherOptions').innerHTML = WEATHER_OPTIONS.map(w => `<button onclick="toggleWeather('${w.id}')" class="flex flex-col items-center justify-center py-2 px-1 rounded-2xl border text-xs ${d.weather === w.id ? 'font-medium' : 'bg-cream/60 border-borderSoft text-muted'}" style="${d.weather === w.id ? `background:${w.bg};border-color:${w.accent};color:${w.text};` : ''}"><span class="text-base">${w.emoji}</span><span class="text-[11px] mt-0.5">${w.label}</span></button>`).join('');
+      document.getElementById('tempOptions').innerHTML = TEMP_OPTIONS.map(t => `<button type="button" onclick="toggleTemp('${t.id}')" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl border text-[11px] ${d.temp === t.id ? 'font-medium' : 'bg-cream/60 border-borderSoft text-muted'}" style="${d.temp === t.id ? `background:${t.bg};border-color:${t.accent};color:${t.text};` : ''}"><span class="text-sm">${t.emoji}</span><span class="mt-0.5 truncate max-w-full">${t.label}</span></button>`).join('');
+    }
+    function toggleWeather(id) { const d = getDayData(selectedDateKey); d.weather = d.weather === id ? null : id; saveState(); renderWeather(); renderDayHeader(); renderWeekStrip(); checkWeatherVisitor(); renderCompanionCorner(); }
+    function toggleTemp(id) { const d = getDayData(selectedDateKey); d.temp = d.temp === id ? null : id; saveState(); renderWeather(); renderDayHeader(); checkWeatherVisitor(); renderCompanionCorner(); }
+    function updateWeatherNote(v) { getDayData(selectedDateKey).weatherNote = v; saveState(); renderDayHeader(); }
+
+    function renderMoods() {
+      const d = getDayData(selectedDateKey);
+      const moods = Array.isArray(d.moods) ? d.moods : [];
+      document.getElementById('moodCountBadge').textContent = `${moods.length} selected`;
+      document.getElementById('moodOptions').innerHTML = MOOD_OPTIONS.map(m => {
+        const sel = moods.includes(m.id);
+        return `<button type="button" onclick="toggleMood('${m.id}')" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm text-left ${sel ? 'font-medium' : 'bg-cream/60 border-borderSoft text-muted'}" style="${sel ? `background:${m.bg};border-color:${m.dot};color:${m.text};` : ''}"><span class="text-base">${m.emoji}</span><span class="truncate">${m.label}</span></button>`;
+      }).join('');
+    }
+    function toggleMood(id) {
+      const d = getDayData(selectedDateKey);
+      d.moods = Array.isArray(d.moods) ? d.moods : [];
+      const exists = d.moods.includes(id);
+      d.moods = exists ? d.moods.filter(m => m !== id) : [...d.moods, id];
+      saveState(); renderMoods(); renderWeekStrip();
+      if (!exists && ['overwhelmed', 'down', 'tired'].includes(id)) triggerComfortReaction(id);
+      renderCompanionCorner();
+    }
+
+    function renderEnergy() {
+      const d = getDayData(selectedDateKey);
+      const cur = Number(d.energy) || 0;
+      const info = ENERGY_LEVELS.find(e => e.level === cur);
+      document.getElementById('energyLabelBadge').textContent = info ? info.label : 'Not set';
+      document.getElementById('energyHint').textContent = info ? info.hint : 'Low-spoon days deserve extra gentleness.';
+      const yearPrefix = selectedDateKey.slice(0, 4) + '-';
+      const total = Object.entries(state.days || {}).reduce((s, [k, v]) => k.startsWith(yearPrefix) ? s + (Number(v && v.energy) || 0) : s, 0);
+      document.getElementById('spoonsYearTotal').textContent = `${total} spoons this year`;
+      document.getElementById('energyOptions').innerHTML = ENERGY_LEVELS.map(e => `<button type="button" onclick="setEnergy(${e.level})" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border text-xs ${cur > 0 && e.level <= cur ? 'bg-sage border-sageDark/60 text-sageDark font-semibold' : 'bg-cream/60 border-borderSoft text-muted'}"><span class="text-base">🥄</span><span class="text-[11px] mt-1">${e.level}</span></button>`).join('');
+    }
+    function setEnergy(level) {
+      const d = getDayData(selectedDateKey);
+      d.energy = d.energy === level ? 0 : level;
+      saveState(); renderEnergy(); renderCompanionCorner(); syncRoamingPets();
+      if (d.energy === 5) { spawnParticles(['✨', '🌿'], 6); showToast('All 5 spoons! Celestial Luna Moth drifted in ✨'); }
+      else if (d.energy > 0 && d.energy <= 2) triggerComfortReaction('low_spoons');
+    }
+
+    function renderSleep() {
+      const d = getDayData(selectedDateKey);
+      const active = SLEEP_OPTIONS.find(s => s.id === d.sleep);
+      document.getElementById('sleepEmojiPreview').textContent = active ? active.emoji : '🌙';
+      document.getElementById('sleepOptions').innerHTML = SLEEP_OPTIONS.map(s => `<button type="button" onclick="setSleep('${s.id}')" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl border text-xs sm:text-sm ${d.sleep === s.id ? 'font-medium' : 'bg-cream/60 border-borderSoft text-muted'}" style="${d.sleep === s.id ? `background:${s.bg};border-color:${s.border};color:${s.text};` : ''}"><span>${s.emoji}</span><span>${s.label}</span></button>`).join('');
+      const napBtn = document.getElementById('napToggleBtn');
+      const napIcon = document.getElementById('napCheckIcon');
+      napIcon.textContent = d.nap ? '✓' : '○';
+      napBtn.className = `w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm ${d.nap ? 'bg-lavender/60 border-lavenderDark/40 text-lavenderDark font-medium' : 'bg-cream/60 border-borderSoft text-muted'}`;
+    }
+    function setSleep(id) {
+      const d = getDayData(selectedDateKey);
+      const wasRested = d.sleep === 'rested';
+      d.sleep = d.sleep === id ? null : id;
+      if (d.sleep === 'rested') recordCompanionDay('kitten'); else if (wasRested) revokeCompanionDay('kitten');
+      saveState(); renderSleep(); renderCompanionCorner(); updateCompanionBadge();
+      if (d.sleep === 'rough') triggerComfortReaction('rough_sleep');
+    }
+    function toggleNap() { const d = getDayData(selectedDateKey); d.nap = !d.nap; if (d.nap) { state.treats = (Number(state.treats) || 0) + 1; showToast('Rest break logged (+1 treat)'); } saveState(); renderSleep(); renderCompanionCorner(); }
+
+    function renderWater() {
+      const goal = Number(state.waterGoal) || 8;
+      document.getElementById('waterGoalSelect').value = String(goal);
+      const d = getDayData(selectedDateKey);
+      const count = Math.max(0, Number(d.water) || 0);
+      document.getElementById('waterCupsGrid').innerHTML = Array.from({ length: goal }, (_, i) => {
+        const filled = i + 1 <= count;
+        return `
+          <button type="button" onclick="setWater(${i + 1})" title="Cup ${i + 1}"
+            class="relative w-11 h-14 rounded-b-2xl rounded-t-md border-x-2 border-b-2 border-t flex items-end justify-center overflow-hidden transition active:scale-95 ${filled ? 'border-slateDark/80 bg-cream/80 shadow-sm' : 'border-borderSoft bg-cream/40 hover:border-slateDark/40'}">
+            <div class="water-fill absolute inset-x-0 bottom-0 ${filled ? 'h-[78%] bg-gradient-to-t from-[#5C89A8]/80 to-[#A8C0D6]/55' : 'h-0 bg-[#A8C0D6]/30'}"></div>
+            <span class="relative z-10 text-[10px] font-medium mb-1.5 flex items-center gap-0.5 ${filled ? 'text-ink' : 'text-muted'}">
+              ${filled ? '<span class="text-[9px]">💧</span>' : ''}${i + 1}
+            </span>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('waterStatusText').textContent = `${count} of ${goal} cups logged`;
+      document.getElementById('teaCountText').textContent = String(Math.max(0, Number(d.tea) || 0));
+    }
+    function adjustTeaCount(delta) { const d = getDayData(selectedDateKey); d.tea = Math.max(0, (Number(d.tea) || 0) + delta); if (delta > 0) { state.treats = (Number(state.treats) || 0) + 1; showToast('Warm sip logged (+1 treat)'); } saveState(); renderWater(); renderCompanionCorner(); }
+
+    function renderBodyCheck() {
+      const d = getDayData(selectedDateKey);
+      const sel = Array.isArray(d.bodyTags) ? d.bodyTags : [];
+      const trigs = Array.isArray(d.triggers) ? d.triggers : [];
+      document.getElementById('bodyNoteInput').value = d.bodyNote || '';
+      document.getElementById('bodyTags').innerHTML = BODY_TAGS.map(t => `<button type="button" onclick="toggleBodyTag('${escapeHtml(t)}')" class="px-3 py-1.5 rounded-full text-xs border ${sel.includes(t) ? 'bg-slateSoft border-slateDark/50 text-slateDark font-medium' : 'bg-cream/65 border-borderSoft text-muted'}">${escapeHtml(t)}</button>`).join('');
+      document.getElementById('triggerChips').innerHTML = TRIGGER_CHIPS.map(c => `<button type="button" onclick="toggleTriggerChip('${escapeHtml(c)}')" class="px-2.5 py-1 rounded-full text-[11px] border ${trigs.includes(c) ? 'bg-peach/70 border-peachDark/50 text-peachDark font-medium' : 'bg-cream/50 border-borderSoft/80 text-muted'}">${escapeHtml(c)}</button>`).join('');
+    }
+    function toggleTriggerChip(chip) { const d = getDayData(selectedDateKey); const list = Array.isArray(d.triggers) ? [...d.triggers] : []; d.triggers = list.includes(chip) ? list.filter(t => t !== chip) : [...list, chip]; saveState(); renderBodyCheck(); }
+
     window.onload = function () {
       document.addEventListener('click', (e) => {
         const knocked = e.target.closest('.icon-knocked');
-        if (knocked) {
-          knocked.classList.remove('icon-knocked');
-          showToast('Fixed it right back up!');
-          e.stopPropagation();
-          return;
-        }
+        if (knocked) { knocked.classList.remove('icon-knocked'); showToast('Fixed it right back up!'); e.stopPropagation(); return; }
         const stolen = e.target.closest('.icon-stolen');
-        if (stolen) {
-          stolen.classList.remove('icon-stolen');
-          Object.values(roamingEntities).forEach(ent => {
-            if (ent.stolenBtn === stolen) ent.stolenBtn = null;
-          });
-          showToast('Got it back!');
-          e.stopPropagation();
-        }
+        if (stolen) { stolen.classList.remove('icon-stolen'); showToast('Got it back!'); e.stopPropagation(); }
       }, true);
       renderAll();
     };
