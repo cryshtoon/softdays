@@ -76,6 +76,101 @@
       background: rgba(10, 11, 14, 0.65);
       backdrop-filter: blur(5px);
     }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-110px) scale(1.2); opacity: 0; }
+    }
+    .easter-egg-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 1.5rem;
+      animation: floatUp 1.4s ease-out forwards;
+    }
+
+    @keyframes leafWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-14deg); }
+      75% { transform: rotate(14deg); }
+    }
+    .leaf-wiggle {
+      animation: leafWiggle 0.45s ease-in-out;
+    }
+
+    @keyframes cozySlideIn {
+      0% { transform: translate(-50%, 120%); opacity: 0; }
+      14% { transform: translate(-50%, 0); opacity: 1; }
+      84% { transform: translate(-50%, 0); opacity: 1; }
+      100% { transform: translate(-50%, 120%); opacity: 0; }
+    }
+    .animal-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translateX(-50%);
+      z-index: 65;
+      pointer-events: none;
+      animation: cozySlideIn 4.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes kittenStretch {
+      0%, 100% { transform: scaleX(1) translateY(0); }
+      40% { transform: scaleX(1.08) scaleY(0.92) translateY(2px); }
+      70% { transform: scaleX(0.98) scaleY(1.03) translateY(-1px); }
+    }
+    .kitten-stretch {
+      transform-origin: center bottom;
+      animation: kittenStretch 2.2s ease-in-out 2;
+    }
+
+    @keyframes kittenYawn {
+      0%, 25%, 100% { transform: scaleY(0.25); opacity: 0.5; }
+      55%, 75% { transform: scaleY(1.1); opacity: 1; }
+    }
+    .kitten-yawn {
+      transform-origin: center;
+      animation: kittenYawn 2.2s ease-in-out 2;
+    }
+
+    @keyframes owlWing {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    .owl-wing-left {
+      transform-origin: 48px 54px;
+      animation: owlWing 1.2s ease-in-out infinite;
+    }
+    .owl-wing-right {
+      transform-origin: 72px 54px;
+      animation: owlWing 1.2s ease-in-out infinite reverse;
+    }
+
+    @keyframes pageFlip {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(-0.85); }
+    }
+    .owl-page {
+      transform-origin: 60px 80px;
+      animation: pageFlip 1.4s ease-in-out infinite;
+    }
+
+    @keyframes koiSwim {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(6px) rotate(2deg); }
+    }
+    .koi-swim {
+      animation: koiSwim 2.2s ease-in-out infinite;
+    }
+
+    @keyframes foxTail {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(8deg); }
+    }
+    .fox-tail {
+      transform-origin: 34px 54px;
+      animation: foxTail 2s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen pb-16">
@@ -86,7 +181,7 @@
     <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
       <div class="min-w-0">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-2xl bg-sage flex items-center justify-center text-sageDark shadow-sm shrink-0">
+          <div id="logoLeafBtn" onclick="tapLogoEasterEgg()" title="SoftDays" class="w-9 h-9 rounded-2xl bg-sage flex items-center justify-center text-sageDark shadow-sm shrink-0 cursor-pointer select-none active:scale-95 transition">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
               <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
@@ -927,9 +1022,14 @@
 
     function setEnergy(level) {
       const data = getDayData(selectedDateKey);
+      const prev = data.energy || 0;
       data.energy = data.energy === level ? 0 : level;
       saveState();
       renderEnergy();
+      if (data.energy === 5 && prev !== 5) {
+        spawnParticles(['✨', '🥄', '🌿'], 10);
+        showToast('Full spoons unlocked! Pace yourself softly ✨');
+      }
     }
 
     function renderSleep() {
@@ -941,7 +1041,7 @@
         return `
           <button onclick="setSleep('${s.id}')"
             class="flex flex-col items-center justify-center py-2.5 px-2 rounded-2xl border text-xs transition
-            ${selected ? 'font-medium shadow-sm' : 'bg-cream/80 border-borderSoft text-muted hover:bg-sand'}"
+            ${selected ? 'shadow-sm font-medium' : 'bg-cream/80 border-borderSoft text-muted hover:bg-sand'}"
             style="${selected ? `background:${s.bg};border-color:${s.border};color:${s.text};` : ''}">
             <span class="text-base">${s.emoji}</span>
             <span class="mt-0.5">${s.label}</span>
@@ -951,67 +1051,19 @@
 
       const napBtn = document.getElementById('napToggleBtn');
       const napIcon = document.getElementById('napCheckIcon');
-      const hasNap = Boolean(data.nap);
-      napBtn.className = `w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm transition ${
-        hasNap ? 'bg-lavender/70 border-lavenderDark/35 text-lavenderDark font-medium' : 'bg-cream/80 border-borderSoft text-ink/85 hover:bg-sand'
-      }`;
-      napIcon.textContent = hasNap ? '✓' : '○';
+      const napOn = Boolean(data.nap);
+      napBtn.className = `w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm transition ${napOn ? 'bg-lavender border-lavenderDark/40 text-lavenderDark font-medium' : 'bg-cream/80 border-borderSoft text-muted hover:bg-sand'}`;
+      napIcon.textContent = napOn ? '✓' : '○';
     }
 
     function setSleep(id) {
       const data = getDayData(selectedDateKey);
+      const prev = data.sleep;
       data.sleep = data.sleep === id ? null : id;
       saveState();
       renderSleep();
-    }
-
-    function toggleNap() {
-      const data = getDayData(selectedDateKey);
-      data.nap = !data.nap;
-      saveState();
-      renderSleep();
-    }
-
-    function renderBodyCheck() {
-      const data = getDayData(selectedDateKey);
-      const tags = data.bodyTags || [];
-      document.getElementById('bodyTags').innerHTML = BODY_TAGS.map(t => {
-        const selected = tags.includes(t);
-        return `
-          <button onclick="toggleBodyTag('${t}')"
-            class="px-3 py-1.5 rounded-full border text-xs transition
-            ${selected ? 'bg-slateSoft border-slateDark/45 text-slateDark font-medium' : 'bg-cream/80 border-borderSoft text-muted hover:bg-sand'}">
-            ${t}
-          </button>
-        `;
-      }).join('');
-      document.getElementById('bodyNoteInput').value = data.bodyNote || '';
-    }
-
-    function toggleBodyTag(tag) {
-      const data = getDayData(selectedDateKey);
-      data.bodyTags = data.bodyTags || [];
-      const idx = data.bodyTags.indexOf(tag);
-      if (idx > -1) data.bodyTags.splice(idx, 1);
-      else data.bodyTags.push(tag);
-      saveState();
-      renderBodyCheck();
-    }
-
-    function updateBodyNote(val) {
-      getDayData(selectedDateKey).bodyNote = val;
-      saveState();
-    }
-
-    let breathTimer = null;
-    let breathRunning = false;
-    function toggleBreathing() {
-      if (breathRunning) {
-        stopBreathing();
-      } else {
-        breathRunning = true;
-        document.getElementById('breathStartBtn').textContent = 'Stop';
-        runBreathCycle();
+      if (data.sleep === 'rested' && prev !== 'rested') {
+        showAnimalReward('kitten');
       }
     }
 
@@ -1078,9 +1130,14 @@
 
     function setWater(cup) {
       const data = getDayData(selectedDateKey);
+      const goal = state.waterGoal || 8;
+      const prev = data.water || 0;
       data.water = data.water === cup ? cup - 1 : cup;
       saveState();
       renderWater();
+      if (data.water >= goal && prev < goal) {
+        showAnimalReward('koi');
+      }
     }
 
     function changeWaterGoal(val) {
@@ -1097,122 +1154,202 @@
 
     function renderHabits() {
       const data = getDayData(selectedDateKey);
-      const doneList = data.habitsDone || [];
+      const done = data.habitsDone || [];
       const visible = state.habits.filter(h => !h.hidden);
-      document.getElementById('habitsList').innerHTML = visible.map(h => {
-        const done = doneList.includes(h.id);
+      const list = document.getElementById('habitsList');
+      if (!visible.length) {
+        list.innerHTML = '<p class="text-xs text-muted italic">No Little Wins shown. Tap Edit list to add one.</p>';
+        return;
+      }
+      list.innerHTML = visible.map(h => {
+        const isDone = done.includes(h.id);
         return `
-          <button onclick="toggleHabit('${h.id}', this)"
-            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border text-left transition
-            ${done ? 'bg-sage/60 border-sageDark/20 text-sageDark font-medium' : 'bg-cream/60 border-borderSoft hover:bg-sand/60 text-ink'}">
-            <span class="w-5 h-5 rounded-full flex items-center justify-center border ${done ? 'bg-sageDark border-sageDark text-white' : 'bg-white border-muted/40'}">${done ? '✓' : ''}</span>
-            <span class="text-sm">${escapeHtml(h.label)}</span>
+          <button onclick="toggleHabitDone('${h.id}')"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border text-left text-sm transition
+            ${isDone ? 'bg-sage/60 border-sageDark/40 text-sageDark font-medium' : 'bg-cream/80 border-borderSoft text-ink hover:bg-sand'}">
+            <span class="w-5 h-5 rounded-full border flex items-center justify-center text-xs shrink-0 ${isDone ? 'bg-sageDark border-sageDark text-cream' : 'border-muted/50'}">${isDone ? '✓' : ''}</span>
+            <span class="flex-1 break-words">${escapeHtml(h.label)}</span>
           </button>
         `;
       }).join('');
     }
 
-    function toggleHabit(id, el) {
+    function toggleHabitDone(id) {
       const data = getDayData(selectedDateKey);
       data.habitsDone = data.habitsDone || [];
       const idx = data.habitsDone.indexOf(id);
       if (idx > -1) data.habitsDone.splice(idx, 1);
-      else {
-        data.habitsDone.push(id);
-        if (el) { el.classList.add('pulse-win'); setTimeout(() => el.classList.remove('pulse-win'), 400); }
-      }
+      else data.habitsDone.push(id);
       saveState();
       renderHabits();
+      const visible = state.habits.filter(h => !h.hidden);
+      if (visible.length > 0 && visible.every(h => data.habitsDone.includes(h.id))) {
+        showAnimalReward('fox');
+      }
     }
 
     function renderReading() {
       const reading = getReading(selectedDateKey);
+      const noteInput = document.getElementById('readingNoteInput');
+      if (noteInput) noteInput.value = reading.note || '';
+
       document.querySelectorAll('.reading-pill').forEach(btn => {
-        const active = btn.dataset.readState === reading.state;
+        const isActive = btn.dataset.readState === reading.state;
         btn.className = `reading-pill px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm font-medium transition text-left ${
-          active ? 'bg-lavender border-lavenderDark/30 text-lavenderDark shadow-sm' : 'bg-cream/60 border-borderSoft text-ink/80 hover:bg-sand/60'
+          isActive
+            ? 'bg-lavender border-lavenderDark/50 text-lavenderDark shadow-sm'
+            : 'bg-cream/80 border-borderSoft text-muted hover:bg-sand hover:text-ink'
         }`;
       });
-      document.getElementById('readingNoteInput').value = reading.note || '';
     }
 
-    function setReadingState(val) {
-      const cur = getReading(selectedDateKey);
-      const nextState = cur.state === val ? null : val;
-      setReading(selectedDateKey, { state: nextState, note: cur.note || '' });
+    function setReadingState(newState) {
+      const reading = getReading(selectedDateKey);
+      const prev = reading.state;
+      reading.state = prev === newState ? null : newState;
+      setReading(selectedDateKey, reading);
       renderReading();
       renderWeekStrip();
+      if (reading.state === 'chapter' && prev !== 'chapter') {
+        showAnimalReward('owl');
+      }
     }
 
     function updateReadingNote(val) {
-      const cur = getReading(selectedDateKey);
-      setReading(selectedDateKey, { state: cur.state || null, note: val });
+      const reading = getReading(selectedDateKey);
+      reading.note = val;
+      setReading(selectedDateKey, reading);
+    }
+
+    function toggleNap() {
+      const data = getDayData(selectedDateKey);
+      data.nap = !data.nap;
+      saveState();
+      renderSleep();
+    }
+
+    let breathRunning = false;
+    let breathTimer = null;
+
+    function toggleBreathing() {
+      if (breathRunning) {
+        stopBreathing();
+      } else {
+        breathRunning = true;
+        document.getElementById('breathStartBtn').textContent = 'Stop';
+        runBreathCycle();
+      }
     }
 
     function renderFocus() {
       const data = getDayData(selectedDateKey);
-      const isLow = state.lowEnergyMode;
-      const slots = data.focus || [];
-      const count = isLow ? 1 : Math.max(3, slots.length);
-      document.getElementById('focusTitle').textContent = isLow ? '1 Tiny Win for Today' : '1–3 Gentle Priorities';
-      const container = document.getElementById('focusSlots');
-      container.className = isLow ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-1 md:grid-cols-3 gap-3';
-
-      let html = '';
-      for (let i = 0; i < count; i++) {
-        const slot = slots[i] || { text: '', done: false };
-        html += `
-          <div class="flex items-center gap-2.5 px-3.5 py-3 rounded-2xl border ${slot.done ? 'bg-sage/45 border-sageDark/20' : 'bg-cream/60 border-borderSoft'}">
-            <button onclick="toggleFocusDone(${i})" class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center border ${slot.done ? 'bg-sageDark border-sageDark text-white' : 'bg-white border-muted/40'}">${slot.done ? '✓' : ''}</button>
-            <input type="text" value="${escapeHtml(slot.text)}" placeholder="${isLow ? 'One tiny win...' : 'Gentle priority ' + (i + 1)}"
-              oninput="updateFocusText(${i}, this.value)"
-              class="w-full bg-transparent text-sm text-ink placeholder:text-muted/60 focus:outline-none ${slot.done ? 'font-medium text-sageDark' : ''}" />
-          </div>
-        `;
+      if (!Array.isArray(data.focus) || data.focus.length < 3) {
+        data.focus = [
+          { text: '', done: false },
+          { text: '', done: false },
+          { text: '', done: false },
+        ];
       }
-      container.innerHTML = html;
+      const isLow = state.lowEnergyMode;
+      const slotsToShow = isLow ? 1 : 3;
+      document.getElementById('focusTitle').textContent = isLow ? 'One Tiny Win Today' : '1–3 Gentle Priorities';
+      document.getElementById('focusSubtitle').textContent = isLow
+        ? 'Just one gentle anchor is plenty for today'
+        : 'Pick just a few things — leave the rest for another day';
+
+      document.getElementById('focusSlots').innerHTML = data.focus.slice(0, slotsToShow).map((slot, idx) => `
+        <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-cream border border-borderSoft ${slot.done ? 'opacity-80' : ''}">
+          <button onclick="toggleFocusDone(${idx})" aria-label="Toggle priority ${idx + 1}"
+            class="w-6 h-6 rounded-full border flex items-center justify-center text-xs shrink-0 transition
+            ${slot.done ? 'bg-sageDark border-sageDark text-cream' : 'border-muted/50 hover:border-sageDark'}">
+            ${slot.done ? '✓' : ''}
+          </button>
+          <input type="text" value="${escapeHtml(slot.text)}" placeholder="${isLow ? 'One tiny thing...' : `Priority ${idx + 1}...`}"
+            oninput="updateFocusText(${idx}, this.value)"
+            class="flex-1 bg-transparent text-sm text-ink placeholder:text-muted/60 focus:outline-none min-w-0" />
+        </div>
+      `).join('');
     }
 
-    function updateFocusText(i, val) {
+    function toggleFocusDone(idx) {
       const data = getDayData(selectedDateKey);
-      data.focus[i] = data.focus[i] || { text: '', done: false };
-      data.focus[i].text = val;
-      saveState();
-    }
-
-    function toggleFocusDone(i) {
-      const data = getDayData(selectedDateKey);
-      data.focus[i] = data.focus[i] || { text: '', done: false };
-      data.focus[i].done = !data.focus[i].done;
+      if (!data.focus || !data.focus[idx]) return;
+      data.focus[idx].done = !data.focus[idx].done;
       saveState();
       renderFocus();
     }
 
-    let noteTimer = null;
+    function updateFocusText(idx, val) {
+      const data = getDayData(selectedDateKey);
+      if (!data.focus || !data.focus[idx]) return;
+      data.focus[idx].text = val;
+      saveState();
+    }
+
+    let noteSaveTimer = null;
     function renderNotes() {
-      document.getElementById('dailyNoteInput').value = getDayData(selectedDateKey).note || '';
+      const data = getDayData(selectedDateKey);
+      document.getElementById('dailyNoteInput').value = data.note || '';
     }
 
     function updateDailyNote(val) {
       getDayData(selectedDateKey).note = val;
       saveState();
       const ind = document.getElementById('noteSavedIndicator');
-      ind.classList.remove('opacity-0');
-      clearTimeout(noteTimer);
-      noteTimer = setTimeout(() => ind.classList.add('opacity-0'), 1400);
+      if (ind) {
+        ind.classList.remove('opacity-0');
+        clearTimeout(noteSaveTimer);
+        noteSaveTimer = setTimeout(() => ind.classList.add('opacity-0'), 1400);
+      }
+    }
+
+    function renderBodyCheck() {
+      const data = getDayData(selectedDateKey);
+      const activeTags = data.bodyTags || [];
+      document.getElementById('bodyNoteInput').value = data.bodyNote || '';
+      document.getElementById('bodyTags').innerHTML = BODY_TAGS.map(tag => {
+        const selected = activeTags.includes(tag);
+        return `
+          <button onclick="toggleBodyTag('${escapeHtml(tag)}')"
+            class="px-3 py-1.5 rounded-full border text-xs transition
+            ${selected ? 'bg-slateSoft border-slateDark/50 text-slateDark font-medium' : 'bg-cream/80 border-borderSoft text-muted hover:bg-sand hover:text-ink'}">
+            ${escapeHtml(tag)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleBodyTag(tag) {
+      const data = getDayData(selectedDateKey);
+      data.bodyTags = data.bodyTags || [];
+      const idx = data.bodyTags.indexOf(tag);
+      if (idx > -1) data.bodyTags.splice(idx, 1);
+      else data.bodyTags.push(tag);
+      saveState();
+      renderBodyCheck();
+    }
+
+    function updateBodyNote(val) {
+      getDayData(selectedDateKey).bodyNote = val;
+      saveState();
     }
 
     function renderDailyPhoto() {
       const data = getDayData(selectedDateKey);
-      const src = data.photo || '';
+      const photo = data.photo || '';
       const urlInput = document.getElementById('dailyPhotoUrl');
       const wrap = document.getElementById('dailyPhotoPreviewWrap');
       const img = document.getElementById('dailyPhotoPreview');
       const removeBtn = document.getElementById('removePhotoBtn');
 
-      urlInput.value = src.startsWith('data:') ? '' : src;
-      if (src) {
-        img.src = src;
+      if (photo && photo.startsWith('data:')) {
+        urlInput.value = '';
+      } else {
+        urlInput.value = photo;
+      }
+
+      if (photo) {
+        img.src = photo;
         wrap.classList.remove('hidden');
         removeBtn.classList.remove('hidden');
       } else {
@@ -1220,6 +1357,12 @@
         wrap.classList.add('hidden');
         removeBtn.classList.add('hidden');
       }
+    }
+
+    function removeDailyPhoto() {
+      getDayData(selectedDateKey).photo = '';
+      saveState();
+      renderDailyPhoto();
     }
 
     function handleDailyPhotoUpload(e) {
@@ -1499,6 +1642,210 @@
 
     function escapeHtml(s) {
       return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    let logoTaps = 0;
+    let logoTapTimer = null;
+    const SECRET_NOTES = [
+      'Secret note: you are doing way better than your brain thinks. 🌿',
+      'Boop! You found the cozy corner of SoftDays. 🫧',
+      'Reminder from the leaf: unclench your jaw for 2 seconds. ✨',
+    ];
+    function tapLogoEasterEgg() {
+      const btn = document.getElementById('logoLeafBtn');
+      if (btn) {
+        btn.classList.remove('leaf-wiggle');
+        void btn.offsetWidth;
+        btn.classList.add('leaf-wiggle');
+      }
+      logoTaps++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 2000);
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        spawnParticles(['🌿', '✨', '🫧'], 10);
+        showToast(SECRET_NOTES[Math.floor(Math.random() * SECRET_NOTES.length)]);
+      }
+    }
+
+    function spawnParticles(emojis, count) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'easter-egg-particle';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = (20 + Math.random() * 60) + 'vw';
+        el.style.bottom = (15 + Math.random() * 25) + 'vh';
+        el.style.animationDelay = (Math.random() * 0.25) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1700);
+      }
+    }
+
+    function showAnimalReward(type) {
+      const existing = document.getElementById('animalRewardBanner');
+      if (existing) existing.remove();
+
+      const wrap = document.createElement('div');
+      wrap.id = 'animalRewardBanner';
+      wrap.className = 'animal-toast soft-card px-5 py-3.5 flex items-center gap-4 border border-borderSoft bg-card/95 shadow-2xl max-w-xs sm:max-w-sm';
+
+      if (type === 'kitten') {
+        wrap.innerHTML = `
+          <svg width="124" height="72" viewBox="0 0 130 76" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+            <defs>
+              <linearGradient id="catFur" x1="20" y1="20" x2="96" y2="62" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F0C7A8"/>
+                <stop offset="55%" stop-color="#D99C73"/>
+                <stop offset="100%" stop-color="#A86B46"/>
+              </linearGradient>
+              <linearGradient id="catChest" x1="72" y1="30" x2="94" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF5EA"/>
+                <stop offset="100%" stop-color="#E6C9B0"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="64" cy="64" rx="44" ry="5" fill="#0E0F12" opacity="0.55"/>
+            <g class="kitten-stretch">
+              <!-- Fluffy curled tail -->
+              <path d="M26 48 C10 44 6 28 16 20 C22 15 26 22 20 28 C15 33 19 42 30 43" stroke="url(#catFur)" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M16 22 C19 18 22 18 20 22" stroke="#FFF5EA" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <!-- Back legs -->
+              <path d="M30 50 C24 54 20 60 22 63 L32 63 C34 60 36 55 38 51" fill="#B87A54"/>
+              <!-- Body -->
+              <path d="M26 47 C36 28 62 28 76 42 C82 48 80 57 70 57 C54 57 38 56 26 47 Z" fill="url(#catFur)"/>
+              <!-- Tabby stripes -->
+              <path d="M40 34 Q44 39 42 44 M50 32 Q53 38 51 44 M60 33 Q62 39 60 44" stroke="#7A492D" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+              <!-- Front stretched paws -->
+              <path d="M74 50 C86 52 98 56 106 59 C108 60 107 63 103 63 C93 63 82 60 72 56 Z" fill="url(#catFur)"/>
+              <path d="M101 59 C104 59 107 60 106 62 C104 63 101 63 99 61 Z" fill="#FFF5EA"/>
+              <!-- Head -->
+              <ellipse cx="86" cy="36" rx="13" ry="11.5" fill="url(#catFur)"/>
+              <ellipse cx="88" cy="40" rx="7.5" ry="5.5" fill="url(#catChest)"/>
+              <!-- Ears with inner pink -->
+              <path d="M76 28 L73 14 L84 25 Z" fill="#C98860"/>
+              <path d="M77 26 L75.5 17.5 L82 24 Z" fill="#E6A5A0"/>
+              <path d="M90 25 L98 13 L97 29 Z" fill="#C98860"/>
+              <path d="M91.5 24 L96.5 16.5 L95.5 27 Z" fill="#E6A5A0"/>
+              <!-- Forehead stripes -->
+              <path d="M84 27 L84.5 31 M87.5 26.5 L87 30.5 M91 27.5 L89.5 31" stroke="#7A492D" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+              <!-- Sleepy closed eyes -->
+              <path d="M78 35 Q81 32.5 84 35" stroke="#3D2618" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M89 35 Q92 32.5 95 35" stroke="#3D2618" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Nose & yawn -->
+              <path d="M85.5 37.8 L88.5 37.8 L87 39.6 Z" fill="#C97E79"/>
+              <ellipse class="kitten-yawn" cx="87" cy="42.4" rx="3.1" ry="2.8" fill="#8C4742"/>
+              <!-- Whiskers -->
+              <path d="M77 39 L67 37 M77 41 L66 41.5 M96 39 L106 37 M96 41 L107 41.5" stroke="#F4EAE0" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/>
+            </g>
+            <text x="108" y="20" fill="#C4B5E6" font-size="10" font-family="Inter, sans-serif" opacity="0.85">z</text>
+            <text x="115" y="13" fill="#C4B5E6" font-size="8" font-family="Inter, sans-serif" opacity="0.6">z</text>
+          </svg>
+          <div>
+            <p class="text-sm font-medium text-ink">Big morning stretch!</p>
+            <p class="text-xs text-muted mt-0.5">Glad you got some real rest today.</p>
+          </div>
+        `;
+      } else if (type === 'owl') {
+        wrap.innerHTML = `
+          <svg width="108" height="90" viewBox="0 0 120 102" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+            <defs>
+              <linearGradient id="owlBack" x1="36" y1="18" x2="84" y2="82" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8C735B"/>
+                <stop offset="55%" stop-color="#5E4C3E"/>
+                <stop offset="100%" stop-color="#3E3229"/>
+              </linearGradient>
+              <radialGradient id="owlBelly" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#F2E9DD"/>
+                <stop offset="100%" stop-color="#C9B9A6"/>
+              </radialGradient>
+            </defs>
+            <!-- Body -->
+            <ellipse cx="60" cy="54" rx="22" ry="27" fill="url(#owlBack)"/>
+            <ellipse cx="60" cy="60" rx="14.5" ry="18" fill="url(#owlBelly)"/>
+            <!-- Breast feather speckles -->
+            <path d="M52 54 Q54 56 56 54 M60 56 Q62 58 64 56 M50 62 Q52 64 54 62 M58 64 Q60 66 62 64 M65 62 Q67 64 69 62 M54 70 Q56 72 58 70 M62 70 Q64 72 66 70" stroke="#6E5A49" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+            <!-- Layered wings -->
+            <g class="owl-wing-left">
+              <path d="M40 42 C24 49 23 66 36 74 C43 68 44 54 42 42 Z" fill="#4E3F33"/>
+              <path d="M35 50 C29 55 29 64 35 69" stroke="#9E856B" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+            </g>
+            <g class="owl-wing-right">
+              <path d="M80 42 C96 49 97 66 84 74 C77 68 76 54 78 42 Z" fill="#4E3F33"/>
+              <path d="M85 50 C91 55 91 64 85 69" stroke="#9E856B" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+            </g>
+            <!-- Head & ear tufts -->
+            <path d="M45 31 L39 16 L54 27 Z" fill="#4E3F33"/>
+            <path d="M75 31 L81 16 L66 27 Z" fill="#4E3F33"/>
+            <!-- Facial disc -->
+            <ellipse cx="52" cy="39" rx="9" ry="8.5" fill="#EDE4D8"/>
+            <ellipse cx="68" cy="39" rx="9" ry="8.5" fill="#EDE4D8"/>
+            <ellipse cx="52" cy="39" rx="8.5" ry="8" stroke="#6E5A49" stroke-width="1.2" opacity="0.65"/>
+            <ellipse cx="68" cy="39" rx="8.5" ry="8" stroke="#6E5A49" stroke-width="1.2" opacity="0.65"/>
+            <!-- Amber eyes -->
+            <circle cx="52" cy="39" r="4.6" fill="#D99B38"/>
+            <circle cx="68" cy="39" r="4.6" fill="#D99B38"/>
+            <circle cx="52" cy="39" r="2.7" fill="#1B1917"/>
+            <circle cx="68" cy="39" r="2.7" fill="#1B1917"/>
+            <circle cx="53.5" cy="37.5" r="1" fill="#FFFFFF"/>
+            <circle cx="69.5" cy="37.5" r="1" fill="#FFFFFF"/>
+            <!-- Beak -->
+            <path d="M57 43.5 L63 43.5 L60 50.5 Z" fill="#4A423A"/>
+            <!-- Talons gripping book -->
+            <path d="M51 74 L50 78 M54 74 L54 79 M66 74 L66 79 M69 74 L70 78" stroke="#C9A27A" stroke-width="2" stroke-linecap="round"/>
+            <!-- Open book -->
+            <path d="M32 84 L60 88 L88 84 L88 71 L60 75 L32 71 Z" fill="#26382C" stroke="#9CCBA7" stroke-width="1.6"/>
+            <path d="M36 81 L60 85 L84 81 L84 71 L60 75 L36 71 Z" fill="#EDEBE6" opacity="0.92"/>
+            <rect class="owl-page" x="60" y="72" width="21" height="12" rx="1" fill="#F7F5F0"/>
+          </svg>
+          <div>
+            <p class="text-sm font-medium text-ink">Chapter complete!</p>
+            <p class="text-xs text-muted mt-0.5">One more page in the cozy corner.</p>
+          </div>
+        `;
+      } else if (type === 'koi') {
+        wrap.innerHTML = `
+          <svg width="110" height="62" viewBox="0 0 110 62" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+            <ellipse cx="55" cy="31" rx="46" ry="20" fill="#1F3442" opacity="0.85"/>
+            <ellipse cx="55" cy="31" rx="34" ry="13" stroke="#8EB2C4" stroke-width="0.9" opacity="0.45"/>
+            <g class="koi-swim">
+              <path d="M28 31 C38 18 68 18 82 31 C68 44 38 44 28 31 Z" fill="#F2E9E1"/>
+              <path d="M44 23 C52 20 62 24 58 31 C54 36 44 33 44 23 Z" fill="#D97A54"/>
+              <circle cx="72" cy="27" r="1.7" fill="#1B1F24"/>
+              <circle cx="72" cy="35" r="1.7" fill="#1B1F24"/>
+              <path d="M28 31 L14 22 L19 31 L14 40 Z" fill="#E8B396" opacity="0.9"/>
+              <path d="M56 19 C50 11 40 12 40 19" fill="#E8B396" opacity="0.6"/>
+              <path d="M56 43 C50 51 40 50 40 43" fill="#E8B396" opacity="0.6"/>
+            </g>
+          </svg>
+          <div>
+            <p class="text-sm font-medium text-ink">Water goal reached!</p>
+            <p class="text-xs text-muted mt-0.5">A peaceful koi stopped by to say hello.</p>
+          </div>
+        `;
+      } else {
+        wrap.innerHTML = `
+          <svg width="104" height="72" viewBox="0 0 104 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+            <ellipse cx="52" cy="60" rx="34" ry="5" fill="#0E0F12" opacity="0.5"/>
+            <g class="fox-tail">
+              <path d="M36 52 C14 54 10 38 22 30 C28 26 32 34 28 42 C26 46 32 50 40 50 Z" fill="#C96D3B"/>
+              <path d="M18 33 C20 29 25 28 27 32 C24 35 20 35 18 33 Z" fill="#F5EDE6"/>
+            </g>
+            <ellipse cx="52" cy="48" rx="18" ry="11" fill="#D47844"/>
+            <ellipse cx="64" cy="36" rx="11" ry="9.5" fill="#D47844"/>
+            <path d="M55 29 L52 16 L62 27 Z" fill="#B85D2F"/>
+            <path d="M67 27 L74 16 L74 30 Z" fill="#B85D2F"/>
+            <path d="M54 38 C59 42 69 42 74 38 C71 45 57 45 54 38 Z" fill="#F5EDE6"/>
+            <path d="M59 35 Q61 33 63 35 M67 35 Q69 33 71 35" stroke="#2B1C14" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="65" cy="39" r="2" fill="#2B1C14"/>
+          </svg>
+          <div>
+            <p class="text-sm font-medium text-ink">Every little win done!</p>
+            <p class="text-xs text-muted mt-0.5">You found the curled-up fox.</p>
+          </div>
+        `;
+      }
+
+      document.body.appendChild(wrap);
+      setTimeout(() => wrap.remove(), 4600);
     }
 
     window.onload = function () {
