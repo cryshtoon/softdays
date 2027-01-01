@@ -250,34 +250,109 @@
 
     @keyframes stepBob { 0%, 100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
     .roaming-step { animation: stepBob 0.55s ease-in-out infinite; }
-    .roaming-face svg { width: 66px; height: 66px; display: block; overflow: visible; }
-    @keyframes pawSmack {
-      0% { transform: translate(0, 0) rotate(0deg); }
-      35% { transform: translate(22px, -10px) rotate(-32deg); }
-      60% { transform: translate(28px, 6px) rotate(18deg); }
-      100% { transform: translate(0, 0) rotate(0deg); }
+    .roaming-face {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.1rem;
+      line-height: 1;
+      user-select: none;
     }
-    .pet-smacking .smack-paw { transform-origin: 44px 44px; animation: pawSmack 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes wingFlapL {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-36deg); }
+    .roaming-paw {
+      position: absolute;
+      right: -12px;
+      bottom: 2px;
+      font-size: 1.35rem;
+      line-height: 1;
+      opacity: 0;
+      transform-origin: left center;
+      pointer-events: none;
     }
-    @keyframes wingFlapR {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(36deg); }
+    @keyframes emojiPawSmack {
+      0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.7); }
+      25% { opacity: 1; transform: translate(10px, -10px) rotate(-28deg) scale(1.15); }
+      55% { opacity: 1; transform: translate(22px, 4px) rotate(22deg) scale(1.2); }
+      100% { opacity: 0; transform: translate(6px, 8px) rotate(0deg) scale(0.8); }
     }
-    .owl-flying .wing-l { transform-origin: 24px 36px; animation: wingFlapL 0.48s ease-in-out infinite; }
-    .owl-flying .wing-r { transform-origin: 56px 36px; animation: wingFlapR 0.48s ease-in-out infinite; }
+    .pet-smacking .roaming-paw {
+      animation: emojiPawSmack 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes owlFlyBob {
+      0%, 100% { transform: translateY(0px) rotate(-6deg) scaleX(1.06); }
+      50% { transform: translateY(-14px) rotate(6deg) scaleX(0.94); }
+    }
+    .owl-flying .roaming-face {
+      animation: owlFlyBob 0.52s ease-in-out infinite;
+    }
     @keyframes legStepA {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-4px) rotate(16deg); }
+      50% { transform: translateY(-5px) rotate(6deg); }
     }
     @keyframes legStepB {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-4px) rotate(-16deg); }
+      50% { transform: translateY(2px) rotate(-6deg); }
     }
-    .roaming-step .leg-a { transform-origin: center top; animation: legStepA 0.55s ease-in-out infinite; }
-    .roaming-step .leg-b { transform-origin: center top; animation: legStepB 0.55s ease-in-out infinite; }
+    .roaming-step .roaming-face {
+      animation: legStepA 0.55s ease-in-out infinite;
+    }
+
+    #companion-comfort-media {
+      position: fixed;
+      right: 14px;
+      bottom: 84px;
+      z-index: 44;
+      width: 112px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(184, 169, 255, 0.35);
+      background: rgba(35, 37, 44, 0.92);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #companion-comfort-media.comfort-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.95);
+    }
+
+
+    @keyframes kawaiiPeekIn {
+      0% { transform: translate(62px, 34px) scale(0.88); opacity: 0; }
+      25% { transform: translate(12px, 6px) scale(1); opacity: 1; }
+      75% { transform: translate(8px, 4px) scale(1); opacity: 1; }
+      100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes kawaiiBellyWaddle {
+      0%, 100% { transform: translateY(0px) rotate(-2.5deg); }
+      25% { transform: translateY(-4px) rotate(2deg); }
+      50% { transform: translateY(0px) rotate(-1.5deg); }
+      75% { transform: translateY(-4px) rotate(2.5deg); }
+    }
+    @keyframes kawaiiPawStepL {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.12); }
+    }
+    @keyframes kawaiiPawStepR {
+      0%, 100% { transform: translateY(-5px) scale(1.12); }
+      50% { transform: translateY(0px) scale(1); }
+    }
+    @keyframes kawaiiSleepCurl {
+      0% { transform: scale(1.06, 0.94); }
+      100% { transform: scale(1, 1); }
+    }
+    @keyframes zzzFloat {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.8); }
+      40% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate(10px, -22px) scale(1.15); }
+    }
+    .kitty-stage-peek .kitty-rig { animation: kawaiiPeekIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .kitty-stage-walk .kitty-rig { animation: kawaiiBellyWaddle 0.65s ease-in-out infinite; }
+    .kitty-stage-walk .kitty-paw-l { animation: kawaiiPawStepL 0.65s ease-in-out infinite; }
+    .kitty-stage-walk .kitty-paw-r { animation: kawaiiPawStepR 0.65s ease-in-out infinite; }
+    .kitty-stage-sleep .kitty-rig { animation: kawaiiSleepCurl 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .kitty-zzz { position: absolute; right: 10px; top: 6px; font-size: 11px; color: #B8A9FF; font-weight: 600; animation: zzzFloat 2.1s ease-out infinite; opacity: 0; }
+
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-sd-accentDeep/40 selection:text-white">
@@ -1833,7 +1908,186 @@
         state.visitDays[petId] = state.visitDays[petId] || [];
         if (!state.visitDays[petId].includes(dk)) state.visitDays[petId].push(dk);
         if (!state.activeRoamingPets.includes(petId)) state.activeRoamingPets.push(petId);
-        syncCompanionUnlocks();
+  
+      state.comfortGifUrl = state.comfortGifUrl || '';
+      let comfortHideTimer = null;
+
+
+      const COMPANION_COMFORT_ART = {
+        kitten: {
+          accent: '#B8A9FF',
+          zzz: 'zZz',
+          svg: `<svg viewBox="0 0 120 76" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
+            <ellipse cx="60" cy="69" rx="34" ry="5" fill="rgba(0,0,0,0.35)"/>
+            <path d="M30 28 L24 9 L45 19 Z" fill="#F8DEC0" stroke="#16171C" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M90 28 L96 9 L75 19 Z" fill="#F8DEC0" stroke="#16171C" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="60" cy="45" rx="36" ry="22" fill="#F8DEC0" stroke="#16171C" stroke-width="3.2"/>
+            <ellipse cx="60" cy="53" rx="24" ry="12" fill="#FFF3E4"/>
+            <g class="kitty-paw-l"><ellipse cx="38" cy="62" rx="9" ry="6.5" fill="#F3C68F" stroke="#16171C" stroke-width="2.6"/><circle cx="38" cy="63" r="3" fill="#F7B2BD"/></g>
+            <g class="kitty-paw-r"><ellipse cx="82" cy="62" rx="9" ry="6.5" fill="#F3C68F" stroke="#16171C" stroke-width="2.6"/><circle cx="82" cy="63" r="3" fill="#F7B2BD"/></g>
+            <g class="comfort-eyes-awake">
+              <circle cx="47" cy="37" r="3.4" fill="#16171C"/><circle cx="73" cy="37" r="3.4" fill="#16171C"/>
+              <circle cx="48.2" cy="35.6" r="1.2" fill="#FFFFFF"/><circle cx="74.2" cy="35.6" r="1.2" fill="#FFFFFF"/>
+              <ellipse cx="38" cy="42" rx="4.5" ry="2.6" fill="#F7B2BD" opacity="0.65"/><ellipse cx="82" cy="42" rx="4.5" ry="2.6" fill="#F7B2BD" opacity="0.65"/>
+              <path d="M55 43 Q57.5 46.5 60 43 Q62.5 46.5 65 43" stroke="#16171C" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <g class="comfort-eyes-sleep hidden">
+              <path d="M42 37 Q47 41 52 37" stroke="#16171C" stroke-width="2.5" stroke-linecap="round"/><path d="M68 37 Q73 41 78 37" stroke="#16171C" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="38" cy="42" rx="4.5" ry="2.6" fill="#F7B2BD" opacity="0.75"/><ellipse cx="82" cy="42" rx="4.5" ry="2.6" fill="#F7B2BD" opacity="0.75"/>
+              <path d="M56 44 Q60 47 64 44" stroke="#16171C" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+          </svg>`
+        },
+        owl: {
+          accent: '#F3C68F',
+          zzz: 'hoo~',
+          svg: `<svg viewBox="0 0 120 76" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
+            <ellipse cx="60" cy="69" rx="30" ry="4.5" fill="rgba(0,0,0,0.35)"/>
+            <g class="kitty-paw-l"><path d="M28 42 C12 26, 8 44, 22 56 Z" fill="#8C7462" stroke="#16171C" stroke-width="2.8"/></g>
+            <g class="kitty-paw-r"><path d="M92 42 C108 26, 112 44, 98 56 Z" fill="#8C7462" stroke="#16171C" stroke-width="2.8"/></g>
+            <ellipse cx="60" cy="43" rx="26" ry="23" fill="#A9927D" stroke="#16171C" stroke-width="3"/>
+            <ellipse cx="60" cy="52" rx="16" ry="11" fill="#E6D5C3"/>
+            <path d="M38 24 L33 10 L48 19 Z M82 24 L87 10 L72 19 Z" fill="#8C7462" stroke="#16171C" stroke-width="2.8"/>
+            <g class="comfort-eyes-awake">
+              <circle cx="48" cy="36" r="8" fill="#EDEBE6" stroke="#16171C" stroke-width="2.4"/><circle cx="72" cy="36" r="8" fill="#EDEBE6" stroke="#16171C" stroke-width="2.4"/>
+              <circle cx="48" cy="36" r="3.6" fill="#16171C"/><circle cx="72" cy="36" r="3.6" fill="#16171C"/>
+            </g>
+            <g class="comfort-eyes-sleep hidden">
+              <path d="M41 36 Q48 40 55 36" stroke="#16171C" stroke-width="2.6" stroke-linecap="round"/><path d="M65 36 Q72 40 79 36" stroke="#16171C" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+            <path d="M55 43 L65 43 L60 51 Z" fill="#F3C68F" stroke="#16171C" stroke-width="2.2"/>
+          </svg>`
+        },
+        puppy: {
+          accent: '#E6CCB2',
+          zzz: 'zZz',
+          svg: `<svg viewBox="0 0 120 76" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
+            <ellipse cx="60" cy="69" rx="34" ry="5" fill="rgba(0,0,0,0.35)"/>
+            <ellipse cx="60" cy="46" rx="35" ry="21" fill="#E6CCB2" stroke="#16171C" stroke-width="3.2"/>
+            <ellipse cx="60" cy="54" rx="22" ry="11" fill="#FFF6EC"/>
+            <ellipse cx="27" cy="44" rx="8" ry="15" transform="rotate(16 27 44)" fill="#C69C72" stroke="#16171C" stroke-width="2.8"/>
+            <ellipse cx="93" cy="44" rx="8" ry="15" transform="rotate(-16 93 44)" fill="#C69C72" stroke="#16171C" stroke-width="2.8"/>
+            <g class="kitty-paw-l"><ellipse cx="40" cy="62" rx="9.5" ry="6" fill="#C69C72" stroke="#16171C" stroke-width="2.5"/></g>
+            <g class="kitty-paw-r"><ellipse cx="80" cy="62" rx="9.5" ry="6" fill="#C69C72" stroke="#16171C" stroke-width="2.5"/></g>
+            <g class="comfort-eyes-awake">
+              <circle cx="48" cy="37" r="3.4" fill="#16171C"/><circle cx="72" cy="37" r="3.4" fill="#16171C"/>
+              <path d="M55 46 Q60 50 65 46" stroke="#16171C" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <g class="comfort-eyes-sleep hidden">
+              <path d="M43 37 Q48 41 53 37" stroke="#16171C" stroke-width="2.5" stroke-linecap="round"/><path d="M67 37 Q72 41 77 37" stroke="#16171C" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M56 46 Q60 49 64 46" stroke="#16171C" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <ellipse cx="60" cy="42" rx="4.5" ry="3.2" fill="#16171C"/>
+          </svg>`
+        },
+        luna_moth: {
+          accent: '#9FD3B8',
+          zzz: '✦',
+          svg: `<svg viewBox="0 0 120 76" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
+            <g class="kitty-paw-l"><ellipse cx="34" cy="42" rx="24" ry="16" transform="rotate(-16 34 42)" fill="#9FD3B8" stroke="#16171C" stroke-width="2.8"/></g>
+            <g class="kitty-paw-r"><ellipse cx="86" cy="42" rx="24" ry="16" transform="rotate(16 86 42)" fill="#9FD3B8" stroke="#16171C" stroke-width="2.8"/></g>
+            <ellipse cx="60" cy="43" rx="11" ry="22" fill="#D8D0FF" stroke="#16171C" stroke-width="3"/>
+            <path d="M56 22 Q43 7 33 13 M64 22 Q77 7 87 13" stroke="#B8A9FF" stroke-width="2.5" stroke-linecap="round"/>
+            <g class="comfort-eyes-awake"><circle cx="56" cy="34" r="2.6" fill="#16171C"/><circle cx="64" cy="34" r="2.6" fill="#16171C"/></g>
+            <g class="comfort-eyes-sleep hidden"><path d="M53 34 Q56 37 59 34" stroke="#16171C" stroke-width="2.2" stroke-linecap="round"/><path d="M61 34 Q64 37 67 34" stroke="#16171C" stroke-width="2.2" stroke-linecap="round"/></g>
+          </svg>`
+        },
+        snowman: {
+          accent: '#93C5FD',
+          zzz: '❄',
+          svg: `<svg viewBox="0 0 120 76" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
+            <ellipse cx="60" cy="69" rx="30" ry="4.5" fill="rgba(0,0,0,0.35)"/>
+            <circle cx="60" cy="52" r="19" fill="#F1F5F9" stroke="#16171C" stroke-width="3"/>
+            <circle cx="60" cy="29" r="14" fill="#F1F5F9" stroke="#16171C" stroke-width="3"/>
+            <path d="M41 47 L22 39 M79 47 L98 39" stroke="#8C7462" stroke-width="3.6" stroke-linecap="round"/>
+            <g class="comfort-eyes-awake"><circle cx="55" cy="27" r="2.5" fill="#16171C"/><circle cx="65" cy="27" r="2.5" fill="#16171C"/></g>
+            <g class="comfort-eyes-sleep hidden"><path d="M52 27 Q55 30 58 27" stroke="#16171C" stroke-width="2.2" stroke-linecap="round"/><path d="M62 27 Q65 30 68 27" stroke="#16171C" stroke-width="2.2" stroke-linecap="round"/></g>
+            <path d="M60 30 L74 33 L60 36 Z" fill="#FB923C" stroke="#16171C" stroke-width="2"/>
+          </svg>`
+        }
+      };
+
+      let comfortPhaseTimers = [];
+      function showComfortReaction(quote = 'Take it slow — you don’t have to fix it all tonight.', petId = null) {
+        const box = document.getElementById('companion-comfort-media');
+        const img = document.getElementById('companion-comfort-img');
+        const cap = document.getElementById('companion-comfort-caption');
+        const rig = box?.querySelector('.kitty-rig');
+        const zzz = document.getElementById('kitty-zzz-badge');
+        if (!box) return;
+
+        const targetPet = petId || state.companionId || 'kitten';
+        const art = COMPANION_COMFORT_ART[targetPet] || COMPANION_COMFORT_ART.kitten;
+
+        comfortPhaseTimers.forEach(t => clearTimeout(t));
+        comfortPhaseTimers = [];
+        clearTimeout(comfortHideTimer);
+
+        if (rig) rig.innerHTML = art.svg;
+        if (zzz) {
+          zzz.textContent = art.zzz;
+          zzz.style.color = art.accent;
+          zzz.classList.add('hidden');
+        }
+        if (cap) cap.textContent = quote;
+        if (img) {
+          if (state.comfortGifUrl) {
+            img.src = state.comfortGifUrl;
+            img.classList.remove('hidden');
+          } else {
+            img.removeAttribute('src');
+            img.classList.add('hidden');
+          }
+        }
+
+        const awake = rig?.querySelector('.comfort-eyes-awake');
+        const sleep = rig?.querySelector('.comfort-eyes-sleep');
+
+        // Phase 1: Peek from edge
+        box.classList.remove('comfort-hidden', 'kitty-stage-walk', 'kitty-stage-sleep');
+        box.classList.add('kitty-stage-peek');
+        awake?.classList.remove('hidden');
+        sleep?.classList.add('hidden');
+
+        // Phase 2: Low-angle walk / flap / flutter
+        comfortPhaseTimers.push(setTimeout(() => {
+          box.classList.remove('kitty-stage-peek');
+          box.classList.add('kitty-stage-walk');
+        }, 1050));
+
+        // Phase 3: Settle promptly & rest
+        comfortPhaseTimers.push(setTimeout(() => {
+          box.classList.remove('kitty-stage-walk');
+          box.classList.add('kitty-stage-sleep');
+          awake?.classList.add('hidden');
+          sleep?.classList.remove('hidden');
+          zzz?.classList.remove('hidden');
+        }, 2950));
+
+        comfortHideTimer = setTimeout(() => {
+          box.classList.add('comfort-hidden');
+        }, 7200);
+      }
+
+      document.getElementById('dismiss-comfort-media-btn')?.addEventListener('click', () => {
+        document.getElementById('companion-comfort-media')?.classList.add('comfort-hidden');
+      });
+
+      const prevRenderMoods = renderMoods;
+      renderMoods = function () {
+        prevRenderMoods();
+        document.querySelectorAll('#mood-grid button').forEach((btn, idx) => {
+          const m = MOOD_OPTIONS[idx];
+          if (!m || !['tired', 'overwhelmed', 'down'].includes(m.id)) return;
+          btn.addEventListener('click', () => {
+            if (state.moods.includes(m.id)) {
+              showComfortReaction(`${m.label} is heavy — sitting close with you.`, state.companionId);
+            }
+          });
+        });
+      };
+
+      syncCompanionUnlocks();
         saveState();
         spawnRoamingPet(petId, reason);
         renderCompanions();
@@ -1857,26 +2111,27 @@
         let topPx = Math.max(90, window.scrollY + Math.min(window.innerHeight * 0.45, 360));
         el.style.top = topPx + 'px';
         el.style.left = xPct + '%';
-        el.innerHTML = (bubbleText ? `<span class="roaming-bubble">${bubbleText}</span>` : '') + `<span class="roaming-face block">${getAnimalFaceSvg(petId, false)}</span>`;
+        const pawHtml = isMoth ? '' : `<span class="roaming-paw">🐾</span>`;
+        el.innerHTML = (bubbleText ? `<span class="roaming-bubble">${bubbleText}</span>` : '') + `<span class="roaming-face"><span>${comp.emoji}</span>${pawHtml}</span>`;
 
         const triggerSmack = (targetBtn) => {
-          const face = el.querySelector('.roaming-face');
+          const faceEmoji = el.querySelector('.roaming-face > span:first-child');
           el.classList.remove('pet-smacking');
           void el.offsetWidth;
           el.classList.add('pet-smacking');
-          if (face && petId === 'kitten') face.innerHTML = getAnimalFaceSvg('kitten', true);
+          if (faceEmoji && petId === 'kitten') faceEmoji.textContent = '😺';
           if (targetBtn) {
             targetBtn.classList.add('bounce-tap');
             setTimeout(() => targetBtn.classList.remove('bounce-tap'), 420);
           }
           setTimeout(() => {
             el.classList.remove('pet-smacking');
-            if (face && petId === 'kitten') face.innerHTML = getAnimalFaceSvg('kitten', false);
-          }, 460);
+            if (faceEmoji && petId === 'kitten') faceEmoji.textContent = comp.emoji;
+          }, 480);
         };
 
         el.addEventListener('click', () => {
-          const face = el.querySelector('.roaming-face');
+          const faceEmoji = el.querySelector('.roaming-face > span:first-child');
           if (!isMoth) triggerSmack(null);
           const msg = isMoth ? 'You are doing enough today ✦' : 'bap!';
           const b = el.querySelector('.roaming-bubble') || document.createElement('span');
@@ -1886,7 +2141,7 @@
           if (comp.unlocked) { addCompanionXp(petId, 2); renderCompanions(); }
           setTimeout(() => {
             b.remove();
-            if (face && petId === 'kitten') face.innerHTML = getAnimalFaceSvg('kitten', false);
+            if (faceEmoji && petId === 'kitten') faceEmoji.textContent = comp.emoji;
           }, 1600);
         });
         document.body.appendChild(el);
