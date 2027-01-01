@@ -248,6 +248,9 @@
     @keyframes mothFlutter { 0%,100% { transform: translateY(0px) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
     .moth-flutter { animation: mothFlutter 2.8s ease-in-out infinite; }
 
+    @keyframes stepBob { 0%, 100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+    .roaming-step { animation: stepBob 0.55s ease-in-out infinite; }
+    .roaming-face svg { width: 46px; height: 46px; display: block; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-sd-accentDeep/40 selection:text-white">
@@ -376,6 +379,10 @@
         <input id="temp-note-input" type="text" maxlength="28" placeholder="Temp / feel note..." class="w-36 px-2.5 py-1 rounded-xl bg-sd-bg/80 border border-white/10 text-[11px] text-sd-text placeholder:text-sd-muted/50 focus:outline-none focus:border-sd-accent/50" />
       </div>
       <div id="weather-grid" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      <div id="weather-atmosphere-strip" class="mt-2.5 pt-2.5 border-t border-white/5 flex items-center justify-between gap-2 text-[10px]">
+        <span id="weather-mood-summary" class="text-sd-accent font-medium truncate">Clear • Calm night air</span>
+        <div id="weather-week-mosaic" class="flex items-center gap-1 shrink-0" aria-label="7-day weather mosaic"></div>
+      </div>
     </section>
 
     <!-- 2. Mood Check-In -->
@@ -400,7 +407,6 @@
       </div>
       <div id="little-wins-list" class="mt-2 space-y-1.5"></div>
     </section>
-
 
     <!-- Sleep & Rest Check + Tea + Body Check (Merged from Planner & Things) -->
     <section class="rounded-3xl bg-sd-card/95 border border-white/5 p-4 mb-4 shadow-xl">
@@ -1381,7 +1387,7 @@
           const active = level <= state.spoons;
           const btn = document.createElement('button'); btn.type = 'button';
           btn.className = `min-w-0 py-2 px-1 rounded-2xl border transition active:scale-95 flex flex-col items-center justify-center gap-0.5 ${active ? 'bg-sd-accentDeep/30 border-sd-accent/45 text-sd-amber shadow-sm' : 'bg-sd-bg/70 border-white/5 text-sd-muted/45'}`;
-          btn.innerHTML = `<span class="${level >= 4 ? 'text-[10px]' : 'text-xs'} leading-tight tracking-tighter break-all text-center">${'🥄'.repeat(level)}</span><span class="text-[10px] font-medium text-sd-text/80">${level}</span>`;
+          btn.innerHTML = `<span class="text-sm leading-none">🥄</span><span class="text-[10px] font-medium text-sd-text/80">${level}</span>`;
           btn.addEventListener('click', () => { state.spoons = level; saveState(); renderEnergyAndWins(); renderCompanions(); });
           row.appendChild(btn);
         }
@@ -1679,71 +1685,183 @@
         ensureDriveToken().then(() => { document.getElementById('drive-status-label').textContent = 'Connected • SoftDays Photos'; showToast('Google Drive connected!'); }).catch(() => showToast('Drive sign-in cancelled.'));
       });
 
-
-      // --- Merged Planner & Things Enhancements ---
+      // --- Merged Planner & Things Enhancements (v2) ---
       const BODY_TRIGGERS = ['Jaw tension', 'Headache', 'Low light needed', 'Hungry', 'Overstimulated'];
-      state.visitDays = state.visitDays || { kitten: ['2026-12-31'], owl: ['2026-12-30'], puppy: [], luna_moth: [], snowman: [] };
+      const WEATHER_COLORS = {
+        clear: '#B8A9FF', rain: '#60A5FA', overcast: '#9CA3AF',
+        freezing: '#93C5FD', breezy: '#6EE7B7', storm: '#818CF8', warm: '#F3C68F'
+      };
+
+      state.visitDays = state.visitDays || { kitten: ['2026-12-31'], owl: [], puppy: [], luna_moth: [], snowman: [] };
+      state.activeRoamingPets = Array.isArray(state.activeRoamingPets) ? state.activeRoamingPets : ['kitten'];
       state.teaCount = state.teaCount || 0;
       state.bodyTags = state.bodyTags || [];
       state.tuckedInDate = state.tuckedInDate || null;
 
+      function getAnimalFaceSvg(petId, openMouth = false) {
+        if (petId === 'kitten') {
+          return `<svg viewBox="0 0 64 64" fill="none">
+            <path d="M14 28 L10 10 L26 20 Z" fill="#F3C68F" stroke="#16171C" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M50 28 L54 10 L38 20 Z" fill="#F3C68F" stroke="#16171C" stroke-width="3.2" stroke-linejoin="round"/>
+            <ellipse cx="32" cy="36" rx="22" ry="18" fill="#F8DEC0" stroke="#16171C" stroke-width="3.2"/>
+            <ellipse cx="24" cy="35" rx="3.2" ry="4.4" fill="#16171C"/>
+            <ellipse cx="40" cy="35" rx="3.2" ry="4.4" fill="#16171C"/>
+            <path d="M30 40 L34 40 L32 43 Z" fill="#E5989B"/>
+            ${openMouth
+              ? '<ellipse cx="32" cy="46.5" rx="4.2" ry="3.8" fill="#6D2E3B" stroke="#16171C" stroke-width="1.6"/><ellipse cx="32" cy="48" rx="2.4" ry="2.2" fill="#FF9AA2"/>'
+              : '<path d="M26 44 Q29 47 32 44 Q35 47 38 44" stroke="#16171C" stroke-width="2.4" stroke-linecap="round"/>'}
+            <path d="M10 37 L19 38 M10 43 L19 42 M54 37 L45 38 M54 43 L45 42" stroke="#16171C" stroke-width="2" stroke-linecap="round"/>
+          </svg>`;
+        }
+        if (petId === 'owl') {
+          return `<svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="35" rx="21" ry="20" fill="#A9927D" stroke="#16171C" stroke-width="3.2"/>
+            <path d="M16 19 L12 10 L25 16 Z M48 19 L52 10 L39 16 Z" fill="#8C7462" stroke="#16171C" stroke-width="3"/>
+            <circle cx="24" cy="33" r="8" fill="#EDEBE6" stroke="#16171C" stroke-width="2.6"/>
+            <circle cx="40" cy="33" r="8" fill="#EDEBE6" stroke="#16171C" stroke-width="2.6"/>
+            <circle cx="24" cy="33" r="3.8" fill="#16171C"/><circle cx="40" cy="33" r="3.8" fill="#16171C"/>
+            <path d="M29 39 L35 39 L32 46 Z" fill="#F3C68F" stroke="#16171C" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>`;
+        }
+        if (petId === 'puppy') {
+          return `<svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="13" cy="37" rx="7" ry="13" transform="rotate(14 13 37)" fill="#C69C72" stroke="#16171C" stroke-width="3"/>
+            <ellipse cx="51" cy="37" rx="7" ry="13" transform="rotate(-14 51 37)" fill="#C69C72" stroke="#16171C" stroke-width="3"/>
+            <ellipse cx="32" cy="35" rx="20" ry="17" fill="#E6CCB2" stroke="#16171C" stroke-width="3.2"/>
+            <circle cx="25" cy="33" r="3.4" fill="#16171C"/><circle cx="39" cy="33" r="3.4" fill="#16171C"/>
+            <ellipse cx="32" cy="40" rx="4.5" ry="3.2" fill="#16171C"/>
+            <path d="M29 45 Q32 51 35 45" fill="#FF9AA2" stroke="#16171C" stroke-width="2"/>
+          </svg>`;
+        }
+        if (petId === 'luna_moth') {
+          return `<svg viewBox="0 0 64 64" fill="none">
+            <ellipse cx="18" cy="28" rx="13" ry="11" transform="rotate(-18 18 28)" fill="#9FD3B8" stroke="#16171C" stroke-width="2.8"/>
+            <ellipse cx="46" cy="28" rx="13" ry="11" transform="rotate(18 46 28)" fill="#9FD3B8" stroke="#16171C" stroke-width="2.8"/>
+            <ellipse cx="32" cy="34" rx="7" ry="15" fill="#D8D0FF" stroke="#16171C" stroke-width="2.8"/>
+            <circle cx="29.5" cy="26" r="2.2" fill="#16171C"/><circle cx="34.5" cy="26" r="2.2" fill="#16171C"/>
+            <path d="M30 19 Q22 8 16 12 M34 19 Q42 8 48 12" stroke="#B8A9FF" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="35" r="20" fill="#F1F5F9" stroke="#16171C" stroke-width="3.2"/>
+          <circle cx="25" cy="31" r="3" fill="#16171C"/><circle cx="39" cy="31" r="3" fill="#16171C"/>
+          <path d="M32 35 L46 38 L32 41 Z" fill="#FB923C" stroke="#16171C" stroke-width="2"/>
+          <path d="M24 44 Q32 49 40 44" stroke="#16171C" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      function isPetVisitingToday(petId) {
+        const dk = getDayKey();
+        const days = (state.visitDays && state.visitDays[petId]) || [];
+        return days.includes(dk) || state.activeRoamingPets.includes(petId);
+      }
+
       function syncCompanionUnlocks() {
         COMPANIONS.forEach(c => {
-          if (c.id === 'kitten' || c.id === 'owl') { c.unlocked = true; return; }
           const days = (state.visitDays && state.visitDays[c.id]) || [];
-          c.unlocked = days.length >= 7;
+          const xp = state.companionXp[c.id] || 0;
+          // Owned/earned if 7+ visit days OR already earned via XP/default unlock
+          c.unlocked = days.length >= 7 || xp >= 100 || (c.id === 'kitten' && days.length === 0 && xp === 0);
         });
+      }
+
+      function isCompanionEligibleForTable(petId) {
+        const comp = COMPANIONS.find(c => c.id === petId);
+        if (!comp) return false;
+        const days = (state.visitDays && state.visitDays[petId]) || [];
+        const isEarned = Boolean(comp.unlocked || days.length >= 7);
+        const isVisiting = Boolean(isPetVisitingToday(petId) || state.companionId === petId);
+        return isEarned || isVisiting;
       }
 
       function recordCompanionVisit(petId, reason) {
         const dk = getDayKey();
         state.visitDays[petId] = state.visitDays[petId] || [];
         if (!state.visitDays[petId].includes(dk)) state.visitDays[petId].push(dk);
+        if (!state.activeRoamingPets.includes(petId)) state.activeRoamingPets.push(petId);
         syncCompanionUnlocks();
         saveState();
         spawnRoamingPet(petId, reason);
         renderCompanions();
       }
 
+      const roamTimers = {};
       function spawnRoamingPet(petId, bubbleText) {
         const comp = COMPANIONS.find(c => c.id === petId) || COMPANIONS[0];
         const existing = document.getElementById('roam-' + petId);
         if (existing) existing.remove();
+        if (roamTimers[petId]) { clearInterval(roamTimers[petId]); delete roamTimers[petId]; }
+
         const el = document.createElement('button');
         el.id = 'roam-' + petId;
         el.type = 'button';
-        el.className = 'roaming-pet text-3xl select-none' + (petId === 'luna_moth' ? ' moth-flutter' : '');
-        const topPx = Math.max(80, window.scrollY + Math.min(window.innerHeight * 0.45, 360));
-        const leftPct = 12 + Math.random() * 72;
+        const isMoth = petId === 'luna_moth';
+        el.className = 'roaming-pet select-none ' + (isMoth ? 'moth-flutter' : 'roaming-step');
+        let xPct = 14 + Math.random() * 65;
+        let dir = 1;
+        const topPx = Math.max(90, window.scrollY + Math.min(window.innerHeight * 0.45, 360));
         el.style.top = topPx + 'px';
-        el.style.left = leftPct + '%';
-        el.innerHTML = (bubbleText ? `<span class="roaming-bubble">${bubbleText}</span>` : '') + `<span>${comp.emoji}</span>`;
+        el.style.left = xPct + '%';
+        el.innerHTML = (bubbleText ? `<span class="roaming-bubble">${bubbleText}</span>` : '') + `<span class="roaming-face block">${getAnimalFaceSvg(petId, false)}</span>`;
+
         el.addEventListener('click', () => {
           el.classList.remove('pet-bap-anim');
           void el.offsetWidth;
           el.classList.add('pet-bap-anim');
-          const msg = petId === 'luna_moth' ? 'You are doing enough today ✦' : 'bap!';
+          const face = el.querySelector('.roaming-face');
+          if (face && petId === 'kitten') face.innerHTML = getAnimalFaceSvg('kitten', true);
+          const msg = isMoth ? 'You are doing enough today ✦' : 'bap!';
           const b = el.querySelector('.roaming-bubble') || document.createElement('span');
           b.className = 'roaming-bubble';
           b.textContent = msg;
           if (!b.parentElement) el.prepend(b);
           if (comp.unlocked) { addCompanionXp(petId, 2); renderCompanions(); }
-          setTimeout(() => b.remove(), 1400);
+          setTimeout(() => {
+            b.remove();
+            if (face && petId === 'kitten') face.innerHTML = getAnimalFaceSvg('kitten', false);
+          }, 1600);
         });
         document.body.appendChild(el);
-        if (petId !== 'luna_moth') {
-          setTimeout(() => {
-            el.style.left = (leftPct > 50 ? '14%' : '76%');
+
+        roamTimers[petId] = setInterval(() => {
+          if (!document.body.contains(el)) { clearInterval(roamTimers[petId]); return; }
+          const step = (isMoth ? 5 : 9) * dir;
+          xPct += step;
+          if (xPct > 80) { xPct = 80; dir = -1; }
+          if (xPct < 8) { xPct = 8; dir = 1; }
+          const face = el.querySelector('.roaming-face');
+          if (face) face.style.transform = `scaleX(${dir})`;
+          el.style.left = xPct + '%';
+          if (!isMoth && Math.random() < 0.35) {
             const btns = [...document.querySelectorAll('section button')].filter(b => b.offsetParent !== null);
-            if (btns.length && petId === 'kitten') {
+            if (btns.length) {
               const target = btns[Math.floor(Math.random() * btns.length)];
               target.classList.add('bounce-tap');
-              setTimeout(() => target.classList.remove('bounce-tap'), 450);
+              setTimeout(() => target.classList.remove('bounce-tap'), 420);
             }
-          }, 400);
-          setTimeout(() => el.remove(), 9000);
-        }
+          }
+        }, 1700);
       }
+
+      const origRenderWeatherLayer = renderWeatherLayer;
+      renderWeatherLayer = function () {
+        origRenderWeatherLayer();
+        const meta = WEATHER_OPTIONS.find(w => w.id === state.weatherState) || WEATHER_OPTIONS[0];
+        const summary = document.getElementById('weather-mood-summary');
+        if (summary) summary.textContent = `${meta.emoji} ${meta.label}${state.tempNote ? ' • ' + state.tempNote : ' • Gentle sky'}`;
+        const mosaic = document.getElementById('weather-week-mosaic');
+        if (mosaic) {
+          mosaic.innerHTML = '';
+          const keys = Object.keys(WEATHER_COLORS);
+          for (let i = 0; i < 7; i++) {
+            const k = i === 6 ? state.weatherState : keys[(i + state.weatherState.length) % keys.length];
+            const dot = document.createElement('span');
+            dot.className = 'w-2.5 h-2.5 rounded-full border border-white/15';
+            dot.style.backgroundColor = WEATHER_COLORS[k] || '#B8A9FF';
+            mosaic.appendChild(dot);
+          }
+        }
+      };
 
       const origRenderEnergyAndWins = renderEnergyAndWins;
       renderEnergyAndWins = function () {
@@ -1787,28 +1905,34 @@
       renderCompanions = function () {
         syncCompanionUnlocks();
         origRenderCompanions();
-        const active = COMPANIONS.find(c => c.id === state.companionId) || COMPANIONS[0];
-        const days = (state.visitDays && state.visitDays[active.id]) || [];
-        const pill = document.getElementById('companion-unlock-pill');
-        if (pill) {
-          pill.textContent = active.unlocked ? 'Unlocked' : `Visiting ${Math.min(7, days.length)}/7d`;
-        }
+        // Only show companions that are visiting today or owned/earned; exclude inactive/unearned
+        const visibleComps = COMPANIONS.filter(c => isCompanionEligibleForTable(c.id));
         const dock = document.getElementById('companion-dock');
         if (dock) {
-          [...dock.children].forEach((btn, idx) => {
-            const c = COMPANIONS[idx];
-            if (!c || c.unlocked) return;
+          dock.innerHTML = '';
+          (visibleComps.length ? visibleComps : [COMPANIONS[0]]).forEach(c => {
+            const sel = c.id === state.companionId;
             const dCount = ((state.visitDays && state.visitDays[c.id]) || []).length;
-            let badge = btn.querySelector('.visit-badge');
-            if (!badge) { badge = document.createElement('span'); badge.className = 'visit-badge block text-[8px] text-sd-amber leading-none mt-0.5'; btn.appendChild(badge); }
-            badge.textContent = `${dCount}/7`;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `flex-1 py-2 px-1.5 rounded-2xl border transition active:scale-95 relative flex flex-col items-center ${sel ? 'bg-sd-accentDeep/30 border-sd-accent/45 shadow-md' : 'bg-sd-bg/65 border-white/5 opacity-80'}`;
+            btn.innerHTML = `<span class="roaming-face">${getAnimalFaceSvg(c.id, false)}</span><span class="text-[9px] text-sd-text/85 mt-0.5">${c.name}</span>${!c.unlocked ? `<span class="text-[8px] text-sd-amber leading-none">${dCount}/7d</span>` : ''}`;
+            btn.addEventListener('click', () => { state.companionId = c.id; saveState(); renderCompanions(); triggerBounce(); if (fieldOpen) renderFieldAtmosphere(); });
+            dock.appendChild(btn);
           });
         }
+        const active = COMPANIONS.find(c => c.id === state.companionId && isCompanionEligibleForTable(c.id)) || (visibleComps[0] || COMPANIONS[0]);
+        state.companionId = active.id;
+        const emojiBox = document.getElementById('active-companion-emoji');
+        if (emojiBox) emojiBox.innerHTML = `<span class="roaming-face inline-block">${getAnimalFaceSvg(active.id, false)}</span>`;
+        const pill = document.getElementById('companion-unlock-pill');
+        const days = (state.visitDays && state.visitDays[active.id]) || [];
+        if (pill) pill.textContent = active.unlocked ? 'Unlocked' : `Visiting ${Math.min(7, days.length)}/7d`;
       };
 
       document.getElementById('sleep-rested-btn')?.addEventListener('click', () => {
         recordCompanionVisit('kitten', '*stretches & yawns*');
-        showToast('Logged Rested — kitten strolled in to stretch!');
+        showToast('Logged Rested — kitten is strolling around for the day!');
       });
       document.getElementById('sleep-nap-btn')?.addEventListener('click', () => {
         recordCompanionVisit('owl', 'quiet watch');
@@ -1830,6 +1954,7 @@
 
       syncCompanionUnlocks();
       renderAll();
+      (state.activeRoamingPets || []).forEach(id => spawnRoamingPet(id, ''));
 
       initGoogleDriveAuth();
       pullCloudState();
