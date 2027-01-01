@@ -240,6 +240,14 @@
     #sleep-veil.hidden-veil { opacity: 0; pointer-events: none; }
 
     #toast-pill { transition: opacity 0.25s ease, transform 0.25s ease; }
+  
+    .roaming-pet { position: absolute; z-index: 32; pointer-events: auto; cursor: pointer; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45)); }
+    .roaming-bubble { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 6px; padding: 3px 8px; border-radius: 9999px; background: rgba(44,47,56,0.95); border: 1px solid rgba(184,169,255,0.35); color: #EDEBE6; font-size: 10px; white-space: nowrap; pointer-events: none; }
+    @keyframes petBap { 0%,100% { transform: scale(1) rotate(0deg); } 40% { transform: scale(1.18) rotate(-14deg); } 75% { transform: scale(0.95) rotate(8deg); } }
+    .pet-bap-anim { animation: petBap 0.42s ease-out; }
+    @keyframes mothFlutter { 0%,100% { transform: translateY(0px) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
+    .moth-flutter { animation: mothFlutter 2.8s ease-in-out infinite; }
+
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-sd-accentDeep/40 selection:text-white">
@@ -391,6 +399,25 @@
         <span class="text-[10px] text-sd-muted/80">+5 🪙 once/day</span>
       </div>
       <div id="little-wins-list" class="mt-2 space-y-1.5"></div>
+    </section>
+
+
+    <!-- Sleep & Rest Check + Tea + Body Check (Merged from Planner & Things) -->
+    <section class="rounded-3xl bg-sd-card/95 border border-white/5 p-4 mb-4 shadow-xl">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <h2 class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Sleep &amp; Rest Check</h2>
+        <span id="tea-count-badge" class="text-[10px] px-2.5 py-0.5 rounded-full bg-sd-elevated text-sd-amber">🍵 0 teas</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <button id="sleep-rested-btn" type="button" class="py-2 px-2 rounded-2xl bg-sd-bg/80 border border-white/10 text-[11px] text-sd-text hover:border-sd-accent/40 active:scale-95 transition">✨ Rested</button>
+        <button id="sleep-nap-btn" type="button" class="py-2 px-2 rounded-2xl bg-sd-bg/80 border border-white/10 text-[11px] text-sd-text hover:border-sd-accent/40 active:scale-95 transition">☁️ Nap</button>
+        <button id="tuck-in-pet-btn" type="button" class="py-2 px-2 rounded-2xl bg-sd-bg/80 border border-white/10 text-[11px] text-sd-accent hover:border-sd-accent/40 active:scale-95 transition">🛌 Tuck In</button>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-white/5">
+        <span class="text-[11px] text-sd-muted">Body Check &amp; Triggers</span>
+        <button id="add-tea-btn" type="button" class="px-2.5 py-1 rounded-xl bg-sd-bg border border-white/10 text-[10px] text-sd-amber active:scale-95 transition">+ Cozy Tea</button>
+      </div>
+      <div id="body-tags-row" class="flex flex-wrap gap-1.5 mt-2"></div>
     </section>
 
     <!-- 4. Hydration -->
@@ -1652,7 +1679,158 @@
         ensureDriveToken().then(() => { document.getElementById('drive-status-label').textContent = 'Connected • SoftDays Photos'; showToast('Google Drive connected!'); }).catch(() => showToast('Drive sign-in cancelled.'));
       });
 
+
+      // --- Merged Planner & Things Enhancements ---
+      const BODY_TRIGGERS = ['Jaw tension', 'Headache', 'Low light needed', 'Hungry', 'Overstimulated'];
+      state.visitDays = state.visitDays || { kitten: ['2026-12-31'], owl: ['2026-12-30'], puppy: [], luna_moth: [], snowman: [] };
+      state.teaCount = state.teaCount || 0;
+      state.bodyTags = state.bodyTags || [];
+      state.tuckedInDate = state.tuckedInDate || null;
+
+      function syncCompanionUnlocks() {
+        COMPANIONS.forEach(c => {
+          if (c.id === 'kitten' || c.id === 'owl') { c.unlocked = true; return; }
+          const days = (state.visitDays && state.visitDays[c.id]) || [];
+          c.unlocked = days.length >= 7;
+        });
+      }
+
+      function recordCompanionVisit(petId, reason) {
+        const dk = getDayKey();
+        state.visitDays[petId] = state.visitDays[petId] || [];
+        if (!state.visitDays[petId].includes(dk)) state.visitDays[petId].push(dk);
+        syncCompanionUnlocks();
+        saveState();
+        spawnRoamingPet(petId, reason);
+        renderCompanions();
+      }
+
+      function spawnRoamingPet(petId, bubbleText) {
+        const comp = COMPANIONS.find(c => c.id === petId) || COMPANIONS[0];
+        const existing = document.getElementById('roam-' + petId);
+        if (existing) existing.remove();
+        const el = document.createElement('button');
+        el.id = 'roam-' + petId;
+        el.type = 'button';
+        el.className = 'roaming-pet text-3xl select-none' + (petId === 'luna_moth' ? ' moth-flutter' : '');
+        const topPx = Math.max(80, window.scrollY + Math.min(window.innerHeight * 0.45, 360));
+        const leftPct = 12 + Math.random() * 72;
+        el.style.top = topPx + 'px';
+        el.style.left = leftPct + '%';
+        el.innerHTML = (bubbleText ? `<span class="roaming-bubble">${bubbleText}</span>` : '') + `<span>${comp.emoji}</span>`;
+        el.addEventListener('click', () => {
+          el.classList.remove('pet-bap-anim');
+          void el.offsetWidth;
+          el.classList.add('pet-bap-anim');
+          const msg = petId === 'luna_moth' ? 'You are doing enough today ✦' : 'bap!';
+          const b = el.querySelector('.roaming-bubble') || document.createElement('span');
+          b.className = 'roaming-bubble';
+          b.textContent = msg;
+          if (!b.parentElement) el.prepend(b);
+          if (comp.unlocked) { addCompanionXp(petId, 2); renderCompanions(); }
+          setTimeout(() => b.remove(), 1400);
+        });
+        document.body.appendChild(el);
+        if (petId !== 'luna_moth') {
+          setTimeout(() => {
+            el.style.left = (leftPct > 50 ? '14%' : '76%');
+            const btns = [...document.querySelectorAll('section button')].filter(b => b.offsetParent !== null);
+            if (btns.length && petId === 'kitten') {
+              const target = btns[Math.floor(Math.random() * btns.length)];
+              target.classList.add('bounce-tap');
+              setTimeout(() => target.classList.remove('bounce-tap'), 450);
+            }
+          }, 400);
+          setTimeout(() => el.remove(), 9000);
+        }
+      }
+
+      const origRenderEnergyAndWins = renderEnergyAndWins;
+      renderEnergyAndWins = function () {
+        origRenderEnergyAndWins();
+        const row = document.getElementById('spoons-selector');
+        if (row) {
+          [...row.children].forEach((btn, idx) => {
+            const level = idx + 1;
+            const active = level <= state.spoons;
+            const spoonSpan = btn.querySelector('span');
+            if (spoonSpan) { spoonSpan.textContent = '🥄'; spoonSpan.className = 'text-sm leading-none'; }
+            btn.classList.toggle('ring-1', active);
+            btn.classList.toggle('ring-sd-accent/50', active);
+          });
+        }
+        if (state.spoons === 5 && !document.getElementById('roam-luna_moth')) {
+          recordCompanionVisit('luna_moth', '✦ gentle flutter');
+        }
+        const teaBadge = document.getElementById('tea-count-badge');
+        if (teaBadge) teaBadge.textContent = `🍵 ${state.teaCount} teas`;
+        const tagsWrap = document.getElementById('body-tags-row');
+        if (tagsWrap) {
+          tagsWrap.innerHTML = '';
+          BODY_TRIGGERS.forEach(tag => {
+            const on = state.bodyTags.includes(tag);
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `px-2.5 py-1 rounded-full text-[10px] border transition ${on ? 'bg-sd-accentDeep/35 border-sd-accent/45 text-sd-accent' : 'bg-sd-bg/70 border-white/10 text-sd-muted'}`;
+            b.textContent = tag;
+            b.addEventListener('click', () => {
+              state.bodyTags = on ? state.bodyTags.filter(x => x !== tag) : [...state.bodyTags, tag];
+              saveState();
+              renderEnergyAndWins();
+            });
+            tagsWrap.appendChild(b);
+          });
+        }
+      };
+
+      const origRenderCompanions = renderCompanions;
+      renderCompanions = function () {
+        syncCompanionUnlocks();
+        origRenderCompanions();
+        const active = COMPANIONS.find(c => c.id === state.companionId) || COMPANIONS[0];
+        const days = (state.visitDays && state.visitDays[active.id]) || [];
+        const pill = document.getElementById('companion-unlock-pill');
+        if (pill) {
+          pill.textContent = active.unlocked ? 'Unlocked' : `Visiting ${Math.min(7, days.length)}/7d`;
+        }
+        const dock = document.getElementById('companion-dock');
+        if (dock) {
+          [...dock.children].forEach((btn, idx) => {
+            const c = COMPANIONS[idx];
+            if (!c || c.unlocked) return;
+            const dCount = ((state.visitDays && state.visitDays[c.id]) || []).length;
+            let badge = btn.querySelector('.visit-badge');
+            if (!badge) { badge = document.createElement('span'); badge.className = 'visit-badge block text-[8px] text-sd-amber leading-none mt-0.5'; btn.appendChild(badge); }
+            badge.textContent = `${dCount}/7`;
+          });
+        }
+      };
+
+      document.getElementById('sleep-rested-btn')?.addEventListener('click', () => {
+        recordCompanionVisit('kitten', '*stretches & yawns*');
+        showToast('Logged Rested — kitten strolled in to stretch!');
+      });
+      document.getElementById('sleep-nap-btn')?.addEventListener('click', () => {
+        recordCompanionVisit('owl', 'quiet watch');
+        showToast('Logged Nap — owl is keeping watch.');
+      });
+      document.getElementById('tuck-in-pet-btn')?.addEventListener('click', () => {
+        const active = COMPANIONS.find(c => c.id === state.companionId) || COMPANIONS[0];
+        state.tuckedInDate = getDayKey();
+        saveState();
+        spawnParticle('💤');
+        showToast(`${active.name} is tucked in for a cozy rest.`);
+      });
+      document.getElementById('add-tea-btn')?.addEventListener('click', () => {
+        state.teaCount = (state.teaCount || 0) + 1;
+        saveState();
+        renderEnergyAndWins();
+        showToast('Warm tea logged 🍵');
+      });
+
+      syncCompanionUnlocks();
       renderAll();
+
       initGoogleDriveAuth();
       pullCloudState();
     })();
