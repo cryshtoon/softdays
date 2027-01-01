@@ -250,7 +250,34 @@
 
     @keyframes stepBob { 0%, 100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
     .roaming-step { animation: stepBob 0.55s ease-in-out infinite; }
-    .roaming-face svg { width: 46px; height: 46px; display: block; }
+    .roaming-face svg { width: 66px; height: 66px; display: block; overflow: visible; }
+    @keyframes pawSmack {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      35% { transform: translate(22px, -10px) rotate(-32deg); }
+      60% { transform: translate(28px, 6px) rotate(18deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    .pet-smacking .smack-paw { transform-origin: 44px 44px; animation: pawSmack 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes wingFlapL {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-36deg); }
+    }
+    @keyframes wingFlapR {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(36deg); }
+    }
+    .owl-flying .wing-l { transform-origin: 24px 36px; animation: wingFlapL 0.48s ease-in-out infinite; }
+    .owl-flying .wing-r { transform-origin: 56px 36px; animation: wingFlapR 0.48s ease-in-out infinite; }
+    @keyframes legStepA {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(16deg); }
+    }
+    @keyframes legStepB {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(-16deg); }
+    }
+    .roaming-step .leg-a { transform-origin: center top; animation: legStepA 0.55s ease-in-out infinite; }
+    .roaming-step .leg-b { transform-origin: center top; animation: legStepB 0.55s ease-in-out infinite; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-sd-accentDeep/40 selection:text-white">
@@ -1700,53 +1727,80 @@
 
       function getAnimalFaceSvg(petId, openMouth = false) {
         if (petId === 'kitten') {
-          return `<svg viewBox="0 0 64 64" fill="none">
-            <path d="M14 28 L10 10 L26 20 Z" fill="#F3C68F" stroke="#16171C" stroke-width="3.2" stroke-linejoin="round"/>
-            <path d="M50 28 L54 10 L38 20 Z" fill="#F3C68F" stroke="#16171C" stroke-width="3.2" stroke-linejoin="round"/>
-            <ellipse cx="32" cy="36" rx="22" ry="18" fill="#F8DEC0" stroke="#16171C" stroke-width="3.2"/>
-            <ellipse cx="24" cy="35" rx="3.2" ry="4.4" fill="#16171C"/>
-            <ellipse cx="40" cy="35" rx="3.2" ry="4.4" fill="#16171C"/>
-            <path d="M30 40 L34 40 L32 43 Z" fill="#E5989B"/>
+          return `<svg viewBox="0 0 84 74" fill="none">
+            <!-- Fluffy S-curve tail -->
+            <path d="M18 52 C6 50, 4 32, 14 28 C21 25, 19 16, 12 18" stroke="#F3C68F" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+            <path d="M18 52 C6 50, 4 32, 14 28 C21 25, 19 16, 12 18" stroke="#16171C" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0.35"/>
+            <!-- Back legs -->
+            <g class="leg-b"><rect x="22" y="50" width="9" height="16" rx="4.5" fill="#E5B782" stroke="#16171C" stroke-width="2.8"/></g>
+            <g class="leg-a"><rect x="37" y="50" width="9" height="16" rx="4.5" fill="#E5B782" stroke="#16171C" stroke-width="2.8"/></g>
+            <!-- Chubby body -->
+            <ellipse cx="36" cy="48" rx="20" ry="14" fill="#F8DEC0" stroke="#16171C" stroke-width="3"/>
+            <!-- Smacking front paw -->
+            <g class="smack-paw">
+              <rect x="46" y="45" width="11" height="18" rx="5.5" fill="#F8DEC0" stroke="#16171C" stroke-width="2.8"/>
+              <circle cx="51.5" cy="62" r="5.5" fill="#FFE5EC" stroke="#16171C" stroke-width="2.2"/>
+            </g>
+            <!-- Head -->
+            <path d="M36 23 L31 9 L44 18 Z" fill="#F3C68F" stroke="#16171C" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M58 23 L64 9 L50 18 Z" fill="#F3C68F" stroke="#16171C" stroke-width="2.8" stroke-linejoin="round"/>
+            <ellipse cx="49" cy="30" rx="18" ry="15" fill="#F8DEC0" stroke="#16171C" stroke-width="3"/>
+            <ellipse cx="43" cy="29" rx="2.6" ry="3.8" fill="#16171C"/>
+            <ellipse cx="55" cy="29" rx="2.6" ry="3.8" fill="#16171C"/>
+            <path d="M47.5 34 L50.5 34 L49 36.5 Z" fill="#E5989B"/>
             ${openMouth
-              ? '<ellipse cx="32" cy="46.5" rx="4.2" ry="3.8" fill="#6D2E3B" stroke="#16171C" stroke-width="1.6"/><ellipse cx="32" cy="48" rx="2.4" ry="2.2" fill="#FF9AA2"/>'
-              : '<path d="M26 44 Q29 47 32 44 Q35 47 38 44" stroke="#16171C" stroke-width="2.4" stroke-linecap="round"/>'}
-            <path d="M10 37 L19 38 M10 43 L19 42 M54 37 L45 38 M54 43 L45 42" stroke="#16171C" stroke-width="2" stroke-linecap="round"/>
+              ? '<ellipse cx="49" cy="39.5" rx="3.8" ry="3.2" fill="#6D2E3B" stroke="#16171C" stroke-width="1.5"/><ellipse cx="49" cy="41" rx="2" ry="1.8" fill="#FF9AA2"/>'
+              : '<path d="M44 38 Q46.5 40.5 49 38 Q51.5 40.5 54 38" stroke="#16171C" stroke-width="2.1" stroke-linecap="round"/>'}
           </svg>`;
         }
         if (petId === 'owl') {
-          return `<svg viewBox="0 0 64 64" fill="none">
-            <ellipse cx="32" cy="35" rx="21" ry="20" fill="#A9927D" stroke="#16171C" stroke-width="3.2"/>
-            <path d="M16 19 L12 10 L25 16 Z M48 19 L52 10 L39 16 Z" fill="#8C7462" stroke="#16171C" stroke-width="3"/>
-            <circle cx="24" cy="33" r="8" fill="#EDEBE6" stroke="#16171C" stroke-width="2.6"/>
-            <circle cx="40" cy="33" r="8" fill="#EDEBE6" stroke="#16171C" stroke-width="2.6"/>
-            <circle cx="24" cy="33" r="3.8" fill="#16171C"/><circle cx="40" cy="33" r="3.8" fill="#16171C"/>
-            <path d="M29 39 L35 39 L32 46 Z" fill="#F3C68F" stroke="#16171C" stroke-width="2.2" stroke-linejoin="round"/>
+          return `<svg viewBox="0 0 84 74" fill="none">
+            <!-- Left & Right Flying Wings -->
+            <g class="wing-l">
+              <path d="M26 36 C10 22, 4 36, 14 50 C20 56, 26 50, 28 44 Z" fill="#8C7462" stroke="#16171C" stroke-width="2.8" stroke-linejoin="round"/>
+            </g>
+            <g class="wing-r">
+              <path d="M58 36 C74 22, 80 36, 70 50 C64 56, 58 50, 56 44 Z" fill="#8C7462" stroke="#16171C" stroke-width="2.8" stroke-linejoin="round"/>
+            </g>
+            <!-- Talons -->
+            <path d="M35 58 L33 67 M49 58 L51 67" stroke="#F3C68F" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Full owl body -->
+            <ellipse cx="42" cy="41" rx="19" ry="22" fill="#A9927D" stroke="#16171C" stroke-width="3"/>
+            <path d="M28 22 L24 12 L35 19 Z M56 22 L60 12 L49 19 Z" fill="#8C7462" stroke="#16171C" stroke-width="2.8"/>
+            <circle cx="35" cy="36" r="6.8" fill="#EDEBE6" stroke="#16171C" stroke-width="2.4"/>
+            <circle cx="49" cy="36" r="6.8" fill="#EDEBE6" stroke="#16171C" stroke-width="2.4"/>
+            <circle cx="35" cy="36" r="3.2" fill="#16171C"/><circle cx="49" cy="36" r="3.2" fill="#16171C"/>
+            <path d="M39 42 L45 42 L42 49 Z" fill="#F3C68F" stroke="#16171C" stroke-width="2" stroke-linejoin="round"/>
           </svg>`;
         }
         if (petId === 'puppy') {
-          return `<svg viewBox="0 0 64 64" fill="none">
-            <ellipse cx="13" cy="37" rx="7" ry="13" transform="rotate(14 13 37)" fill="#C69C72" stroke="#16171C" stroke-width="3"/>
-            <ellipse cx="51" cy="37" rx="7" ry="13" transform="rotate(-14 51 37)" fill="#C69C72" stroke="#16171C" stroke-width="3"/>
-            <ellipse cx="32" cy="35" rx="20" ry="17" fill="#E6CCB2" stroke="#16171C" stroke-width="3.2"/>
-            <circle cx="25" cy="33" r="3.4" fill="#16171C"/><circle cx="39" cy="33" r="3.4" fill="#16171C"/>
-            <ellipse cx="32" cy="40" rx="4.5" ry="3.2" fill="#16171C"/>
-            <path d="M29 45 Q32 51 35 45" fill="#FF9AA2" stroke="#16171C" stroke-width="2"/>
+          return `<svg viewBox="0 0 84 74" fill="none">
+            <path d="M18 46 Q9 42 12 32" stroke="#C69C72" stroke-width="6.5" stroke-linecap="round"/>
+            <g class="leg-b"><rect x="23" y="49" width="9" height="17" rx="4.5" fill="#C69C72" stroke="#16171C" stroke-width="2.8"/></g>
+            <g class="leg-a"><rect x="47" y="49" width="9" height="17" rx="4.5" fill="#E6CCB2" stroke="#16171C" stroke-width="2.8"/></g>
+            <ellipse cx="38" cy="47" rx="21" ry="14" fill="#E6CCB2" stroke="#16171C" stroke-width="3"/>
+            <ellipse cx="39" cy="27" rx="15" ry="13" fill="#E6CCB2" stroke="#16171C" stroke-width="3"/>
+            <ellipse cx="25" cy="31" rx="5.5" ry="10" transform="rotate(14 25 31)" fill="#C69C72" stroke="#16171C" stroke-width="2.5"/>
+            <ellipse cx="53" cy="31" rx="5.5" ry="10" transform="rotate(-14 53 31)" fill="#C69C72" stroke="#16171C" stroke-width="2.5"/>
+            <circle cx="34" cy="26" r="2.6" fill="#16171C"/><circle cx="44" cy="26" r="2.6" fill="#16171C"/>
+            <ellipse cx="39" cy="31" rx="3.4" ry="2.4" fill="#16171C"/>
           </svg>`;
         }
         if (petId === 'luna_moth') {
-          return `<svg viewBox="0 0 64 64" fill="none">
-            <ellipse cx="18" cy="28" rx="13" ry="11" transform="rotate(-18 18 28)" fill="#9FD3B8" stroke="#16171C" stroke-width="2.8"/>
-            <ellipse cx="46" cy="28" rx="13" ry="11" transform="rotate(18 46 28)" fill="#9FD3B8" stroke="#16171C" stroke-width="2.8"/>
-            <ellipse cx="32" cy="34" rx="7" ry="15" fill="#D8D0FF" stroke="#16171C" stroke-width="2.8"/>
-            <circle cx="29.5" cy="26" r="2.2" fill="#16171C"/><circle cx="34.5" cy="26" r="2.2" fill="#16171C"/>
-            <path d="M30 19 Q22 8 16 12 M34 19 Q42 8 48 12" stroke="#B8A9FF" stroke-width="2.4" stroke-linecap="round"/>
+          return `<svg viewBox="0 0 84 74" fill="none">
+            <g class="wing-l"><ellipse cx="24" cy="36" rx="17" ry="13" transform="rotate(-18 24 36)" fill="#9FD3B8" stroke="#16171C" stroke-width="2.8"/></g>
+            <g class="wing-r"><ellipse cx="60" cy="36" rx="17" ry="13" transform="rotate(18 60 36)" fill="#9FD3B8" stroke="#16171C" stroke-width="2.8"/></g>
+            <ellipse cx="42" cy="39" rx="7" ry="18" fill="#D8D0FF" stroke="#16171C" stroke-width="2.8"/>
+            <circle cx="39.5" cy="27" r="2.2" fill="#16171C"/><circle cx="44.5" cy="27" r="2.2" fill="#16171C"/>
+            <path d="M40 21 Q30 9 22 14 M44 21 Q54 9 62 14" stroke="#B8A9FF" stroke-width="2.4" stroke-linecap="round"/>
           </svg>`;
         }
-        return `<svg viewBox="0 0 64 64" fill="none">
-          <circle cx="32" cy="35" r="20" fill="#F1F5F9" stroke="#16171C" stroke-width="3.2"/>
-          <circle cx="25" cy="31" r="3" fill="#16171C"/><circle cx="39" cy="31" r="3" fill="#16171C"/>
-          <path d="M32 35 L46 38 L32 41 Z" fill="#FB923C" stroke="#16171C" stroke-width="2"/>
-          <path d="M24 44 Q32 49 40 44" stroke="#16171C" stroke-width="2.5" stroke-linecap="round"/>
+        return `<svg viewBox="0 0 84 74" fill="none">
+          <circle cx="42" cy="50" r="17" fill="#F1F5F9" stroke="#16171C" stroke-width="3"/>
+          <circle cx="42" cy="28" r="12" fill="#F1F5F9" stroke="#16171C" stroke-width="3"/>
+          <path d="M24 46 L12 40 M60 46 L72 40" stroke="#8C7462" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="38" cy="26" r="2.4" fill="#16171C"/><circle cx="46" cy="26" r="2.4" fill="#16171C"/>
+          <path d="M42 29 L55 32 L42 35 Z" fill="#FB923C" stroke="#16171C" stroke-width="2"/>
         </svg>`;
       }
 
@@ -1796,20 +1850,34 @@
         el.id = 'roam-' + petId;
         el.type = 'button';
         const isMoth = petId === 'luna_moth';
-        el.className = 'roaming-pet select-none ' + (isMoth ? 'moth-flutter' : 'roaming-step');
+        const isOwl = petId === 'owl';
+        el.className = 'roaming-pet select-none ' + (isMoth ? 'moth-flutter' : (isOwl ? 'owl-flying' : 'roaming-step'));
         let xPct = 14 + Math.random() * 65;
         let dir = 1;
-        const topPx = Math.max(90, window.scrollY + Math.min(window.innerHeight * 0.45, 360));
+        let topPx = Math.max(90, window.scrollY + Math.min(window.innerHeight * 0.45, 360));
         el.style.top = topPx + 'px';
         el.style.left = xPct + '%';
         el.innerHTML = (bubbleText ? `<span class="roaming-bubble">${bubbleText}</span>` : '') + `<span class="roaming-face block">${getAnimalFaceSvg(petId, false)}</span>`;
 
-        el.addEventListener('click', () => {
-          el.classList.remove('pet-bap-anim');
-          void el.offsetWidth;
-          el.classList.add('pet-bap-anim');
+        const triggerSmack = (targetBtn) => {
           const face = el.querySelector('.roaming-face');
+          el.classList.remove('pet-smacking');
+          void el.offsetWidth;
+          el.classList.add('pet-smacking');
           if (face && petId === 'kitten') face.innerHTML = getAnimalFaceSvg('kitten', true);
+          if (targetBtn) {
+            targetBtn.classList.add('bounce-tap');
+            setTimeout(() => targetBtn.classList.remove('bounce-tap'), 420);
+          }
+          setTimeout(() => {
+            el.classList.remove('pet-smacking');
+            if (face && petId === 'kitten') face.innerHTML = getAnimalFaceSvg('kitten', false);
+          }, 460);
+        };
+
+        el.addEventListener('click', () => {
+          const face = el.querySelector('.roaming-face');
+          if (!isMoth) triggerSmack(null);
           const msg = isMoth ? 'You are doing enough today ✦' : 'bap!';
           const b = el.querySelector('.roaming-bubble') || document.createElement('span');
           b.className = 'roaming-bubble';
@@ -1825,22 +1893,27 @@
 
         roamTimers[petId] = setInterval(() => {
           if (!document.body.contains(el)) { clearInterval(roamTimers[petId]); return; }
-          const step = (isMoth ? 5 : 9) * dir;
+          const step = (isMoth ? 5 : (isOwl ? 10 : 9)) * dir;
           xPct += step;
-          if (xPct > 80) { xPct = 80; dir = -1; }
+          if (xPct > 78) { xPct = 78; dir = -1; }
           if (xPct < 8) { xPct = 8; dir = 1; }
+          if (isOwl || isMoth) {
+            const minY = Math.max(70, window.scrollY + 70);
+            const maxY = Math.max(minY + 80, window.scrollY + window.innerHeight - 160);
+            topPx = Math.max(minY, Math.min(maxY, topPx + (Math.random() - 0.5) * 70));
+            el.style.top = topPx + 'px';
+          }
           const face = el.querySelector('.roaming-face');
           if (face) face.style.transform = `scaleX(${dir})`;
           el.style.left = xPct + '%';
-          if (!isMoth && Math.random() < 0.35) {
+          if (!isMoth && !isOwl && Math.random() < 0.4) {
             const btns = [...document.querySelectorAll('section button')].filter(b => b.offsetParent !== null);
             if (btns.length) {
               const target = btns[Math.floor(Math.random() * btns.length)];
-              target.classList.add('bounce-tap');
-              setTimeout(() => target.classList.remove('bounce-tap'), 420);
+              triggerSmack(target);
             }
           }
-        }, 1700);
+        }, 1650);
       }
 
       const origRenderWeatherLayer = renderWeatherLayer;
@@ -1916,7 +1989,7 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = `flex-1 py-2 px-1.5 rounded-2xl border transition active:scale-95 relative flex flex-col items-center ${sel ? 'bg-sd-accentDeep/30 border-sd-accent/45 shadow-md' : 'bg-sd-bg/65 border-white/5 opacity-80'}`;
-            btn.innerHTML = `<span class="roaming-face">${getAnimalFaceSvg(c.id, false)}</span><span class="text-[9px] text-sd-text/85 mt-0.5">${c.name}</span>${!c.unlocked ? `<span class="text-[8px] text-sd-amber leading-none">${dCount}/7d</span>` : ''}`;
+            btn.innerHTML = `<span class="text-xl leading-none">${c.emoji}</span><span class="text-[9px] text-sd-text/85 mt-0.5">${c.name}</span>${!c.unlocked ? `<span class="text-[8px] text-sd-amber leading-none">${dCount}/7d</span>` : ''}`;
             btn.addEventListener('click', () => { state.companionId = c.id; saveState(); renderCompanions(); triggerBounce(); if (fieldOpen) renderFieldAtmosphere(); });
             dock.appendChild(btn);
           });
@@ -1924,7 +1997,7 @@
         const active = COMPANIONS.find(c => c.id === state.companionId && isCompanionEligibleForTable(c.id)) || (visibleComps[0] || COMPANIONS[0]);
         state.companionId = active.id;
         const emojiBox = document.getElementById('active-companion-emoji');
-        if (emojiBox) emojiBox.innerHTML = `<span class="roaming-face inline-block">${getAnimalFaceSvg(active.id, false)}</span>`;
+        if (emojiBox) emojiBox.textContent = active.emoji;
         const pill = document.getElementById('companion-unlock-pill');
         const days = (state.visitDays && state.visitDays[active.id]) || [];
         if (pill) pill.textContent = active.unlocked ? 'Unlocked' : `Visiting ${Math.min(7, days.length)}/7d`;
