@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#16171C" />
-  <title>SoftDays — Gentle Self-Care & Reading Tracker</title>
+  <title>SoftDays — Gentle Self-Care &amp; Reading Tracker</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
@@ -53,6 +57,12 @@
       overflow-x: hidden;
     }
 
+    button, a, label, select, [role="button"] {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -87,17 +97,16 @@
       position: absolute;
       top: -10%;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(226, 242, 255, 0.8), rgba(184, 169, 255, 0.14));
+      background: radial-gradient(circle, rgba(226, 242, 255, 0.85), rgba(184, 169, 255, 0.14));
       animation: frostDrift var(--dur, 8.5s) ease-in-out infinite;
       animation-delay: var(--delay, 0s);
     }
     @keyframes frostDrift {
       0% { transform: translate3d(0, 0, 0); opacity: 0; }
-      20% { opacity: 0.6; }
+      20% { opacity: 0.65; }
       100% { transform: translate3d(-16px, 115vh, 0); opacity: 0; }
     }
 
-    /* Freezing window-frost vignette overlay */
     .frost-vignette {
       position: absolute;
       inset: 0;
@@ -113,7 +122,6 @@
       50% { opacity: 1; }
     }
 
-    /* Overcast drifting cloud shadows (right to left) */
     .cloud-shadow {
       position: absolute;
       border-radius: 9999px;
@@ -123,19 +131,12 @@
       animation-delay: var(--delay, 0s);
     }
     @keyframes cloudShadowDrift {
-      0% { transform: translate3d(105vw, 0, 0); opacity: 0; }
-      8% { opacity: 1; }
-      92% { opacity: 1; }
-      100% { transform: translate3d(-55vw, 0, 0); opacity: 0; }
-    }
-    @keyframes cloudShadowDrift {
       0% { transform: translate3d(115vw, 0, 0); opacity: 0; }
       10% { opacity: 0.85; }
       90% { opacity: 0.85; }
       100% { transform: translate3d(-65vw, 0, 0); opacity: 0; }
     }
 
-    /* Breezy leaves & wind streaks */
     .breeze-leaf {
       position: absolute;
       font-size: 1rem;
@@ -151,7 +152,6 @@
       100% { transform: translate3d(-15vw, 15px, 0) rotate(320deg); opacity: 0; }
     }
 
-    /* Subtle storm lightning flash */
     .storm-flash {
       position: absolute;
       inset: 0;
@@ -167,7 +167,6 @@
       91% { opacity: 0.7; }
     }
 
-    /* Warm golden sunbeam glow */
     .warm-sunbeam {
       position: absolute;
       top: -140px;
@@ -202,12 +201,7 @@
       0%, 100% { transform: scale(1); opacity: 0.78; }
       50% { transform: scale(1.1); opacity: 1; }
     }
-    @keyframes warmGlowPulse {
-      0%, 100% { transform: scale(1); opacity: 0.7; }
-      50% { transform: scale(1.12); opacity: 1; }
-    }
 
-    /* Clear sky gentle sparkles */
     .clear-twinkle {
       position: absolute;
       border-radius: 9999px;
@@ -217,7 +211,6 @@
       animation-delay: var(--tw-delay, 0s);
     }
 
-    /* In-flow companion stage styling (never fixed/sticky to viewport scroll) */
     .companion-anchor-stage {
       position: relative;
       display: flex;
@@ -230,10 +223,6 @@
       line-height: 1;
       transition: transform 0.28s ease;
     }
-    .companion-anchor-glyph.walk { animation: petWalkBob 0.9s ease-in-out infinite; }
-    .companion-anchor-glyph.stretch { animation: petStretch 1.35s ease-in-out 1; }
-    .companion-anchor-glyph.bap { animation: petBap 0.65s ease-in-out 2; }
-    .companion-anchor-glyph.flutter { animation: mothFlutter 2.4s ease-in-out infinite; }
 
     @keyframes petWalkBob {
       0%, 100% { transform: translateY(0); }
@@ -252,7 +241,6 @@
       50% { transform: translateY(-7px) scale(1.05); }
     }
 
-    /* Page-anchored Neko roaming companions (absolute to document, never fixed/sticky) */
     #roaming-pet-layer {
       position: absolute;
       top: 0;
@@ -263,7 +251,6 @@
       z-index: 40;
       overflow: visible;
     }
-    /* Free-placement page stickers & active toys layer */
     #page-props-layer {
       position: absolute;
       top: 0;
@@ -290,38 +277,32 @@
       z-index: 55;
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
     }
-    .placed-sticker {
-      font-size: 1.75rem;
-      line-height: 1;
-    }
-    .placed-toy {
-      font-size: 1.85rem;
-      line-height: 1;
-    }
-    .placed-toy.toy-bounced {
-      animation: toyBounce 0.6s ease-out;
-    }
+    .placed-sticker { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; }
+    .placed-toy { font-size: 1.85rem; line-height: 1; }
+    .placed-toy.toy-bounced { animation: toyBounce 0.6s ease-out; }
     @keyframes toyBounce {
       0%, 100% { transform: scale(1) rotate(0deg); }
       35% { transform: scale(1.22) rotate(-14deg); }
       70% { transform: scale(0.95) rotate(10deg); }
     }
+
     .prop-remove-btn {
       position: absolute;
       top: -8px;
       right: -8px;
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 9999px;
-      background: rgba(22, 23, 28, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(22, 23, 28, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: #EDEBE6;
-      font-size: 10px;
+      font-size: 11px;
       line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
+      pointer-events: none;
       transition: opacity 0.15s ease;
       cursor: pointer;
     }
@@ -332,7 +313,9 @@
     .placed-sticker.show-remove .prop-remove-btn,
     .placed-toy.show-remove .prop-remove-btn {
       opacity: 1;
+      pointer-events: auto;
     }
+
     .roaming-pet {
       position: absolute;
       left: 0;
@@ -359,40 +342,11 @@
       font-size: 1.65rem;
       line-height: 1;
     }
-    .roaming-pet.is-moth .roaming-pet-inner {
-      animation: mothFlutter 3.8s ease-in-out infinite;
-    }
-    .roaming-pet.is-stepping .roaming-pet-inner {
-      animation: petWalkBob 1.35s ease-in-out infinite;
-    }
-    .roaming-pet.is-stretching .roaming-pet-inner {
-      animation: petStretch 2.2s ease-in-out 1;
-    }
-    .roaming-pet.is-bapping .roaming-pet-inner {
-      animation: petBap 0.45s ease-in-out 2;
-    }
-    .roaming-pet.is-napping .roaming-pet-inner {
-      opacity: 0.75;
-      transform: scale(0.92);
-    }
-    .roaming-paw {
-      position: absolute;
-      right: -24px;
-      top: 10px;
-      font-size: 0.9rem;
-      opacity: 0;
-      transform: translate(0, 0) rotate(0deg);
-      transition: opacity 0.18s ease, transform 0.28s ease;
-      pointer-events: none;
-    }
-    .roaming-pet.is-bapping .roaming-paw {
-      opacity: 1;
-      transform: translate(6px, 4px) rotate(18deg);
-    }
-    .roaming-pet.is-bapping .roaming-paw {
-      opacity: 1;
-      transform: translate(-10px, 4px) rotate(-26deg);
-    }
+    .roaming-pet.is-moth .roaming-pet-inner { animation: mothFlutter 3.8s ease-in-out infinite; }
+    .roaming-pet.is-stepping .roaming-pet-inner { animation: petWalkBob 1.35s ease-in-out infinite; }
+    .roaming-pet.is-stretching .roaming-pet-inner { animation: petStretch 2.2s ease-in-out 1; }
+    .roaming-pet.is-bapping .roaming-pet-inner { animation: petBap 0.45s ease-in-out 2; }
+    .roaming-pet.is-napping .roaming-pet-inner { opacity: 0.78; transform: scale(0.92); }
     .roaming-bubble {
       position: absolute;
       bottom: calc(100% + 6px);
@@ -410,11 +364,8 @@
       opacity: 0;
       transition: opacity 0.2s ease;
     }
-    .roaming-bubble.show {
-      opacity: 1;
-    }
+    .roaming-bubble.show { opacity: 1; }
 
-    /* Hydration cups with weather ripple & frost */
     .water-cup {
       position: relative;
       height: 48px;
@@ -451,7 +402,6 @@
       100% { transform: scale(1.25); opacity: 0; }
     }
 
-    /* Bookshelf spine glow & stamp */
     .spine-glow {
       box-shadow: 0 0 16px rgba(184, 169, 255, 0.35), inset 0 0 10px rgba(243, 198, 143, 0.16);
     }
@@ -463,7 +413,6 @@
       transform: rotate(-5deg);
     }
 
-    /* Sleep veil */
     #sleep-veil {
       position: fixed;
       inset: 0;
@@ -472,44 +421,22 @@
       backdrop-filter: blur(5px);
       transition: opacity 0.35s ease;
     }
-    #sleep-veil.hidden-veil {
-      opacity: 0;
-      pointer-events: none;
-    }
+    #sleep-veil.hidden-veil { opacity: 0; pointer-events: none; }
 
-    /* Downward-sweeping tongue comfort overlay */
     @keyframes tongueSweep {
       0% { transform: translateY(-120%) scaleY(0.4); opacity: 0; }
       28% { transform: translateY(0%) scaleY(1.05); opacity: 0.95; }
       72% { transform: translateY(14%) scaleY(1); opacity: 0.92; }
       100% { transform: translateY(-120%) scaleY(0.4); opacity: 0; }
     }
-    .tongue-sweep-anim {
-      animation: tongueSweep 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .tongue-sweep-anim { animation: tongueSweep 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Open Field animations */
     @keyframes floatUpFar {
-      0% {
-        transform: translate3d(-50%, 0, 0) scale(1);
-        opacity: 0.95;
-      }
-      25% {
-        transform: translate3d(calc(-50% + 6px), -68px, 0) scale(0.82);
-        opacity: 0.92;
-      }
-      55% {
-        transform: translate3d(calc(-50% - 5px), -155px, 0) scale(0.56);
-        opacity: 0.78;
-      }
-      80% {
-        transform: translate3d(calc(-50% + 3px), -235px, 0) scale(0.32);
-        opacity: 0.4;
-      }
-      100% {
-        transform: translate3d(-50%, -295px, 0) scale(0.16);
-        opacity: 0;
-      }
+      0% { transform: translate3d(-50%, 0, 0) scale(1); opacity: 0.95; }
+      25% { transform: translate3d(calc(-50% + 6px), -68px, 0) scale(0.82); opacity: 0.92; }
+      55% { transform: translate3d(calc(-50% - 5px), -155px, 0) scale(0.56); opacity: 0.78; }
+      80% { transform: translate3d(calc(-50% + 3px), -235px, 0) scale(0.32); opacity: 0.4; }
+      100% { transform: translate3d(-50%, -295px, 0) scale(0.16); opacity: 0; }
     }
     .field-balloon-far {
       position: absolute;
@@ -545,29 +472,7 @@
       left: 50%;
       top: 46%;
       pointer-events: none;
-      animation: popShardFly var(--dur, 3.0s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes popShardFly {
-      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.25) rotate(var(--rot)); opacity: 0; }
-    }
-    .field-pop-shard {
-      position: absolute;
-      left: 50%;
-      top: 46%;
-      pointer-events: none;
-      animation: popShardFly var(--dur, 1.9s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes popShardFly {
-      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.25) rotate(var(--rot)); opacity: 0; }
-    }
-    .field-pop-shard {
-      position: absolute;
-      left: 50%;
-      top: 46%;
-      pointer-events: none;
-      animation: popShardFly var(--dur, 0.85s) cubic-bezier(0.15, 0.85, 0.35, 1) forwards;
+      animation: popShardFly var(--dur, 2.4s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes cloudDriftIn {
@@ -612,7 +517,6 @@
       animation-delay: var(--delay, 0s);
     }
 
-    /* Open Field miniature preview & full-screen meadow */
     .meadow-blade {
       transform-origin: bottom center;
       animation: grassSway var(--sway-dur, 3.6s) ease-in-out infinite;
@@ -649,37 +553,13 @@
       15% { opacity: 1; }
       100% { transform: translate3d(-180px, 95px, 0) rotate(-28deg); opacity: 0; }
     }
-    .paused-meadow * {
-      animation-play-state: paused !important;
-    }
+    .paused-meadow * { animation-play-state: paused !important; }
 
-    /* Cozy Bookshelf Room: hanging vines, flickering candles & hearth */
-    @keyframes vineSway {
-      0%, 100% { transform: rotate(-3.2deg); }
-      50% { transform: rotate(3.2deg); }
-    }
-    .hanging-plant {
-      transform-origin: top center;
-      animation: vineSway var(--vine-dur, 5.2s) ease-in-out infinite;
-      animation-delay: var(--vine-delay, 0s);
-    }
-    @keyframes candleFlicker {
-      0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); opacity: 0.95; }
-      35% { transform: scaleY(1.16) scaleX(0.94) translateY(-1px); opacity: 1; }
-      70% { transform: scaleY(0.9) scaleX(1.06) translateY(0.5px); opacity: 0.86; }
-    }
-    .candle-flame {
-      transform-origin: bottom center;
-      animation: candleFlicker var(--flk-dur, 1.8s) ease-in-out infinite;
-      animation-delay: var(--flk-delay, 0s);
-    }
     @keyframes hearthGlow {
       0%, 100% { opacity: 0.65; transform: scale(1); }
       50% { opacity: 0.92; transform: scale(1.06); }
     }
-    .hearth-fire-glow {
-      animation: hearthGlow 3.2s ease-in-out infinite;
-    }
+    .hearth-fire-glow { animation: hearthGlow 3.2s ease-in-out infinite; }
     @keyframes fireLick {
       0%, 100% { transform: scaleY(1) skewX(0deg); }
       30% { transform: scaleY(1.14) skewX(-3deg); }
@@ -690,11 +570,8 @@
       animation: fireLick var(--fire-dur, 1.6s) ease-in-out infinite;
       animation-delay: var(--fire-delay, 0s);
     }
-    .paused-library * {
-      animation-play-state: paused !important;
-    }
+    .paused-library * { animation-play-state: paused !important; }
 
-    /* Cozy Stationery Postcards Room */
     .stationery-bg {
       background-color: #1F1B18;
       background-image:
@@ -744,6 +621,55 @@
       transform: rotate(-8deg);
     }
 
+    .breath-circle {
+      width: 148px;
+      height: 148px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(184, 169, 255, 0.34), rgba(159, 211, 184, 0.12));
+      border: 2px solid rgba(184, 169, 255, 0.6);
+      transition: transform 4s ease-in-out;
+    }
+
+    /* Subtle accent theme tints (keeps cozy charcoal base) */
+    body[data-tint="matcha"] .text-sd-accent { color: #9FD3B8 !important; }
+    body[data-tint="matcha"] .bg-sd-accentDeep { background-color: #4F8F6F !important; }
+    body[data-tint="matcha"] .border-sd-accent\/50,
+    body[data-tint="matcha"] .border-sd-accent\/55,
+    body[data-tint="matcha"] .border-sd-accent\/45,
+    body[data-tint="matcha"] .border-sd-accent\/40 { border-color: rgba(159, 211, 184, 0.52) !important; }
+    body[data-tint="matcha"] .breath-circle { background: radial-gradient(circle, rgba(159, 211, 184, 0.36), rgba(243, 198, 143, 0.12)); border-color: rgba(159, 211, 184, 0.65); }
+
+    body[data-tint="hearth"] .text-sd-accent { color: #F3C68F !important; }
+    body[data-tint="hearth"] .bg-sd-accentDeep { background-color: #B8793E !important; }
+    body[data-tint="hearth"] .border-sd-accent\/50,
+    body[data-tint="hearth"] .border-sd-accent\/55,
+    body[data-tint="hearth"] .border-sd-accent\/45,
+    body[data-tint="hearth"] .border-sd-accent\/40 { border-color: rgba(243, 198, 143, 0.52) !important; }
+    body[data-tint="hearth"] .breath-circle { background: radial-gradient(circle, rgba(243, 198, 143, 0.36), rgba(224, 122, 95, 0.12)); border-color: rgba(243, 198, 143, 0.65); }
+
+    body[data-tint="slate"] .text-sd-accent { color: #8BB8E8 !important; }
+    body[data-tint="slate"] .bg-sd-accentDeep { background-color: #4D79A8 !important; }
+    body[data-tint="slate"] .border-sd-accent\/50,
+    body[data-tint="slate"] .border-sd-accent\/55,
+    body[data-tint="slate"] .border-sd-accent\/45,
+    body[data-tint="slate"] .border-sd-accent\/40 { border-color: rgba(139, 184, 232, 0.52) !important; }
+    body[data-tint="slate"] .breath-circle { background: radial-gradient(circle, rgba(139, 184, 232, 0.36), rgba(184, 169, 255, 0.12)); border-color: rgba(139, 184, 232, 0.65); }
+
+    /* Sensory Fidget Glow Bubbles */
+    .fidget-bubble {
+      width: 52px;
+      height: 52px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.28), 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, box-shadow 0.22s ease;
+    }
+    .fidget-bubble.popped {
+      transform: scale(0.76);
+      opacity: 0.26;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.001ms !important;
@@ -755,25 +681,25 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-sd-accentDeep/40 selection:text-white">
 
-  <!-- Ambient Weather Layer -->
   <div id="weather-layer" aria-hidden="true"></div>
 
-  <!-- Sleep Window Veil -->
+  <!-- Sleep Veil Overlay -->
   <div id="sleep-veil" class="hidden-veil flex flex-col items-center justify-center px-6 text-center" aria-live="polite">
     <div class="max-w-xs w-full rounded-3xl bg-[#1B1C23]/95 border border-sd-accent/25 p-6 shadow-2xl">
       <div class="text-3xl mb-2">🛌</div>
       <p class="text-xs font-medium text-sd-accent mb-1">Sleep Veil Active</p>
-      <p class="text-xs text-sd-muted leading-relaxed mb-5">Low-glare rest mode is enabled. Motion and roaming are softened.</p>
+      <p class="text-xs text-sd-muted leading-relaxed mb-4">Low-glare rest mode is enabled. Motion and roaming are softened.</p>
+      <p id="sleep-veil-pet-note" class="hidden text-xs text-sd-amber mb-4 leading-relaxed"></p>
       <button id="dismiss-sleep-veil-btn" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-sd-elevated border border-white/10 text-sd-text text-xs font-medium active:scale-95 transition">
         Peek / Dismiss Veil
       </button>
     </div>
   </div>
 
-  <!-- Toast Message Pill -->
+  <!-- Toast Pill -->
   <div id="toast-pill" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-sd-elevated/95 border border-sd-accent/35 text-sd-text text-xs shadow-2xl opacity-0 pointer-events-none transition duration-200 whitespace-nowrap max-w-[92vw] truncate"></div>
 
-  <!-- Centered Comfort Card (when no companion is unlocked/visiting) -->
+  <!-- Comfort Modal (no companion unlocked/visiting) -->
   <div id="comfort-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center px-5">
     <div class="w-full max-w-sm rounded-3xl bg-[#23252C] border border-sd-accent/35 p-5 shadow-2xl text-center">
       <div class="text-2xl mb-2">✦</div>
@@ -785,10 +711,9 @@
     </div>
   </div>
 
-  <!-- Companion Comfort Reaction Overlay (with downward-sweeping tongue overlay) -->
+  <!-- Companion Comfort Reaction Overlay -->
   <div id="companion-comfort-overlay" class="hidden fixed inset-0 z-50 pointer-events-none flex items-center justify-center px-6">
     <div class="relative w-full max-w-xs rounded-3xl bg-[#23252C]/95 border border-sd-accent/45 p-5 shadow-2xl overflow-hidden text-center">
-      <!-- Downward-sweeping tongue overlay -->
       <div id="tongue-sweep-layer" class="hidden absolute inset-x-0 top-0 h-28 flex justify-center pointer-events-none z-20">
         <div class="w-14 h-24 rounded-b-full bg-gradient-to-b from-rose-300/80 via-rose-400/90 to-rose-500/80 border-x border-b border-rose-200/50 shadow-lg tongue-sweep-anim"></div>
       </div>
@@ -798,14 +723,11 @@
     </div>
   </div>
 
-  <!-- Open Field Vent & Release Modal/Room -->
+  <!-- Open Field Room -->
   <div id="open-field-room" class="hidden fixed inset-0 z-50 bg-[#0E1019] text-sd-text flex flex-col justify-between p-5 overflow-hidden">
-    <!-- Dynamic time-of-day & weather sky layer -->
     <div id="field-sky-bg" class="absolute inset-0 pointer-events-none transition-colors duration-700"></div>
     <div id="field-stars-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
     <div id="field-weather-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-
-    <!-- Layered rolling hill & swaying grass -->
     <div id="field-hill-layer" class="absolute inset-x-0 bottom-0 h-56 pointer-events-none overflow-hidden">
       <div id="field-hill-back" class="absolute -left-[12%] -right-[12%] bottom-10 h-40 rounded-[100%]"></div>
       <div id="field-hill-front" class="absolute -left-[10%] -right-[10%] -bottom-16 h-44 rounded-[100%]"></div>
@@ -853,7 +775,7 @@
     </div>
   </div>
 
-  <!-- Cozy Bookshelf Corner Full-Screen Room -->
+  <!-- Cozy Bookshelf Full-Screen Room -->
   <div id="library-room" class="hidden fixed inset-0 z-50 bg-[#141016] text-sd-text flex flex-col justify-between p-5 overflow-y-auto no-scrollbar">
     <!-- Warm ambient candlelight / filled bookcase wall backdrop -->
     <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
@@ -861,34 +783,25 @@
 
       <!-- Floor-to-ceiling filled book shelving backdrop -->
       <svg class="absolute inset-0 w-full h-full opacity-55" viewBox="0 0 420 760" preserveAspectRatio="xMidYMid slice" fill="none">
-        <!-- Back wood panel -->
         <rect width="420" height="760" fill="#181217" />
         <!-- Left bookcase bay -->
         <g>
           <rect x="6" y="16" width="128" height="730" fill="#21181B" stroke="#3D2C27" stroke-width="2" />
-          <!-- Shelf 1 -->
           <rect x="10" y="96" width="120" height="8" fill="#463128" />
           <rect x="16" y="34" width="14" height="62" rx="1" fill="#4A3E5C" /><rect x="31" y="42" width="11" height="54" rx="1" fill="#5E463A" /><rect x="43" y="30" width="15" height="66" rx="1" fill="#3B534B" /><rect x="59" y="46" width="12" height="50" rx="1" fill="#6E464A" /><rect x="72" y="36" width="14" height="60" rx="1" fill="#455068" /><rect x="87" y="44" width="11" height="52" rx="1" fill="#69573F" /><rect x="99" y="32" width="16" height="64" rx="1" fill="#4D3D4A" /><rect x="116" y="48" width="10" height="48" rx="1" fill="#3F505E" />
-          <!-- Shelf 2 -->
           <rect x="10" y="196" width="120" height="8" fill="#463128" />
           <rect x="14" y="138" width="12" height="58" rx="1" fill="#6E4B45" /><rect x="27" y="130" width="16" height="66" rx="1" fill="#3B4D5C" /><rect x="44" y="142" width="11" height="54" rx="1" fill="#5C503C" /><rect x="56" y="132" width="14" height="64" rx="1" fill="#4F3D57" /><rect x="71" y="146" width="13" height="50" rx="1" fill="#3E5448" /><rect x="85" y="134" width="15" height="62" rx="1" fill="#6B444E" /><rect x="101" y="140" width="12" height="56" rx="1" fill="#4E4E66" /><rect x="114" y="148" width="11" height="48" rx="1" fill="#5D4738" />
-          <!-- Shelf 3 -->
           <rect x="10" y="296" width="120" height="8" fill="#463128" />
           <rect x="15" y="232" width="15" height="64" rx="1" fill="#42544D" /><rect x="31" y="242" width="12" height="54" rx="1" fill="#5C3F4D" /><rect x="44" y="236" width="14" height="60" rx="1" fill="#4B4C66" /><rect x="59" y="228" width="11" height="68" rx="1" fill="#6E563F" /><rect x="71" y="244" width="15" height="52" rx="1" fill="#3C4C5C" /><rect x="87" y="234" width="12" height="62" rx="1" fill="#694542" /><rect x="100" y="240" width="14" height="56" rx="1" fill="#4E3F5E" /><rect x="115" y="248" width="11" height="48" rx="1" fill="#43574E" />
-          <!-- Shelf 4 -->
           <rect x="10" y="396" width="120" height="8" fill="#463128" />
           <rect x="14" y="336" width="13" height="60" rx="1" fill="#59465C" /><rect x="28" y="344" width="14" height="52" rx="1" fill="#3E5059" /><rect x="43" y="330" width="12" height="66" rx="1" fill="#6A4D3E" /><rect x="56" y="340" width="16" height="56" rx="1" fill="#45574E" /><rect x="73" y="334" width="11" height="62" rx="1" fill="#6D454E" /><rect x="85" y="346" width="14" height="50" rx="1" fill="#4C4A63" /><rect x="100" y="332" width="13" height="64" rx="1" fill="#63513D" /><rect x="114" y="342" width="11" height="54" rx="1" fill="#3D4C59" />
-          <!-- Shelf 5 -->
           <rect x="10" y="496" width="120" height="8" fill="#463128" />
           <rect x="16" y="438" width="14" height="58" rx="1" fill="#3E4E5E" /><rect x="31" y="430" width="12" height="66" rx="1" fill="#6E4E44" /><rect x="44" y="442" width="15" height="54" rx="1" fill="#493E59" /><rect x="60" y="434" width="13" height="62" rx="1" fill="#42574C" /><rect x="74" y="446" width="11" height="50" rx="1" fill="#6B464F" /><rect x="86" y="432" width="15" height="64" rx="1" fill="#5E4D3B" /><rect x="102" y="440" width="12" height="56" rx="1" fill="#40505E" /><rect x="115" y="448" width="10" height="48" rx="1" fill="#564157" />
-          <!-- Shelf 6 -->
           <rect x="10" y="596" width="120" height="8" fill="#463128" />
           <rect x="14" y="534" width="15" height="62" rx="1" fill="#614B3C" /><rect x="30" y="542" width="12" height="54" rx="1" fill="#43544D" /><rect x="43" y="532" width="14" height="64" rx="1" fill="#5C4050" /><rect x="58" y="544" width="12" height="52" rx="1" fill="#465066" /><rect x="71" y="536" width="16" height="60" rx="1" fill="#6E4A45" /><rect x="88" y="546" width="11" height="50" rx="1" fill="#4E4260" /><rect x="100" y="534" width="14" height="62" rx="1" fill="#3D524A" /><rect x="115" y="544" width="10" height="52" rx="1" fill="#5E4C3E" />
-          <!-- Shelf 7 -->
           <rect x="10" y="696" width="120" height="8" fill="#463128" />
           <rect x="16" y="636" width="13" height="60" rx="1" fill="#4D3D59" /><rect x="30" y="644" width="14" height="52" rx="1" fill="#6B4D42" /><rect x="45" y="634" width="12" height="62" rx="1" fill="#3E544C" /><rect x="58" y="642" width="15" height="54" rx="1" fill="#475066" /><rect x="74" y="636" width="12" height="60" rx="1" fill="#6E444D" /><rect x="87" y="646" width="13" height="50" rx="1" fill="#5C4D3B" /><rect x="101" y="634" width="14" height="62" rx="1" fill="#3E4E5C" /><rect x="116" y="642" width="10" height="54" rx="1" fill="#524159" />
         </g>
-
         <!-- Center over-hearth bookcase bay -->
         <g>
           <rect x="146" y="16" width="128" height="476" fill="#21181B" stroke="#3D2C27" stroke-width="2" />
@@ -901,7 +814,6 @@
           <rect x="150" y="396" width="120" height="8" fill="#463128" />
           <rect x="155" y="338" width="14" height="58" rx="1" fill="#464E66" /><rect x="170" y="332" width="13" height="64" rx="1" fill="#6E4E42" /><rect x="184" y="344" width="12" height="52" rx="1" fill="#3E544C" /><rect x="197" y="336" width="15" height="60" rx="1" fill="#5C4050" /><rect x="213" y="342" width="13" height="54" rx="1" fill="#63513E" /><rect x="227" y="332" width="14" height="64" rx="1" fill="#4D3D59" /><rect x="242" y="340" width="12" height="56" rx="1" fill="#3F505E" /><rect x="255" y="346" width="11" height="50" rx="1" fill="#6B464F" />
         </g>
-
         <!-- Right bookcase bay -->
         <g>
           <rect x="286" y="16" width="128" height="730" fill="#21181B" stroke="#3D2C27" stroke-width="2" />
@@ -922,27 +834,20 @@
         </g>
       </svg>
 
-      <!-- Warm vignette so shelves feel cozy & atmospheric behind the UI -->
       <div class="absolute inset-0 bg-gradient-to-b from-[#140E14]/50 via-transparent to-[#120C10]/70"></div>
-      <!-- Soft hearth radial bounce -->
       <div class="hearth-fire-glow absolute -bottom-8 left-1/2 -translate-x-1/2 w-[360px] h-[240px] rounded-full bg-orange-500/22 blur-3xl"></div>
       <div class="hearth-fire-glow absolute top-24 left-6 w-40 h-40 rounded-full bg-amber-300/10 blur-3xl"></div>
       <div class="hearth-fire-glow absolute top-28 right-6 w-40 h-40 rounded-full bg-amber-300/10 blur-3xl"></div>
     </div>
 
-    <!-- Library Room Header -->
     <div class="relative z-10 flex items-center justify-between gap-2 max-w-md w-full mx-auto">
       <div>
         <p class="text-[10px] uppercase tracking-widest text-sd-amber">Cozy Corner</p>
         <h2 class="font-serif text-xl text-sd-text">The Bookshelf</h2>
       </div>
       <div class="flex items-center gap-2">
-        <button id="add-book-btn" type="button" class="px-3 py-2 rounded-2xl bg-sd-elevated/90 border border-sd-amber/35 text-xs font-medium text-sd-amber active:scale-95 transition">
-          + Book
-        </button>
-        <button id="back-from-library-btn" type="button" class="px-3.5 py-2 rounded-2xl bg-sd-elevated/90 border border-white/10 text-xs font-medium text-sd-text active:scale-95 transition">
-          Back
-        </button>
+        <button id="add-book-btn" type="button" class="px-3 py-2 rounded-2xl bg-sd-elevated/90 border border-sd-amber/35 text-xs font-medium text-sd-amber active:scale-95 transition">+ Book</button>
+        <button id="back-from-library-btn" type="button" class="px-3.5 py-2 rounded-2xl bg-sd-elevated/90 border border-white/10 text-xs font-medium text-sd-text active:scale-95 transition">Back</button>
       </div>
     </div>
 
@@ -953,10 +858,8 @@
           <p id="chapters-today-label" class="text-[11px] text-sd-amber">0 chapters logged today</p>
         </div>
 
-        <!-- Book Spines Row -->
         <div id="bookshelf-row" class="flex items-end gap-2 overflow-x-auto no-scrollbar pt-2 pb-2 px-1 border-b-4 border-[#5C3D2E] rounded-b-sm min-h-[140px]"></div>
 
-        <!-- Book Stamp Drawer -->
         <div id="book-stamp-drawer" class="hidden rounded-2xl bg-sd-bg/85 border border-white/10 p-3.5 space-y-2.5">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
@@ -964,12 +867,8 @@
               <p id="drawer-book-meta" class="text-[11px] text-sd-muted truncate"></p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button id="drawer-log-chapter-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-sd-accentDeep/40 border border-sd-accent/40 text-[11px] font-medium text-sd-text active:scale-95 transition">
-                +1 Ch
-              </button>
-              <button id="remove-book-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-400/30 text-[11px] text-rose-200 active:scale-95 transition">
-                Remove
-              </button>
+              <button id="drawer-log-chapter-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-sd-accentDeep/40 border border-sd-accent/40 text-[11px] font-medium text-sd-text active:scale-95 transition">+1 Ch</button>
+              <button id="remove-book-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-400/30 text-[11px] text-rose-200 active:scale-95 transition">Remove</button>
             </div>
           </div>
 
@@ -985,61 +884,18 @@
         </div>
       </div>
 
-      <!-- Refined Stone & Timber Fireplace Hearth -->
       <div class="relative mx-auto w-full max-w-[300px] pt-1 select-none pointer-events-none">
         <svg viewBox="0 0 300 138" class="w-full h-auto drop-shadow-2xl" fill="none">
-          <!-- Warm cast glow behind mantel -->
           <ellipse cx="150" cy="96" rx="125" ry="40" fill="url(#hearthWallGlow)" class="hearth-fire-glow" />
-
-          <!-- Carved wooden mantel shelf with bevel -->
           <rect x="10" y="10" width="280" height="10" rx="3" fill="#6B4B37" stroke="#D7AE87" stroke-width="0.7" stroke-opacity="0.35" />
           <rect x="18" y="20" width="264" height="5" rx="1" fill="#473124" />
-          <rect x="26" y="25" width="248" height="3" fill="#2A1C15" />
-
-          <!-- Main dressed stone surround -->
-          <rect x="26" y="28" width="248" height="96" rx="2" fill="url(#stoneGrad)" stroke="#8A7E82" stroke-width="0.8" stroke-opacity="0.28" />
-          <!-- Side pilasters for architectural depth -->
-          <rect x="30" y="28" width="44" height="96" fill="#3A333B" fill-opacity="0.45" />
-          <rect x="226" y="28" width="44" height="96" fill="#221D24" fill-opacity="0.45" />
-          <!-- Subtle ashlar stone seams -->
-          <path d="M26 52 H78 M222 52 H274 M26 76 H78 M222 76 H274 M26 100 H78 M222 100 H274 M78 28 V124 M222 28 V124" stroke="#18131A" stroke-width="1.2" stroke-opacity="0.55" />
-
-          <!-- Classic arched firebox opening with chamfered rim -->
+          <rect x="26" y="28" width="248" height="96" rx="2" fill="#2E2730" stroke="#8A7E82" stroke-width="0.8" stroke-opacity="0.28" />
           <path d="M84 124 V66 C84 44 110 34 150 34 C190 34 216 44 216 66 V124 Z" fill="#120E10" stroke="#5A4F54" stroke-width="3" />
-          <path d="M89 124 V68 C89 49 113 40 150 40 C187 40 211 49 211 68 V124 Z" fill="#0E0A0C" stroke="#2D2326" stroke-width="1.5" />
-
-          <!-- Warm ambient firebox glow -->
           <ellipse cx="150" cy="100" rx="54" ry="26" fill="url(#hearthRadial)" class="hearth-fire-glow" />
-
-          <!-- Glowing ember bed -->
-          <ellipse cx="150" cy="116" rx="34" ry="5" fill="#9A3412" fill-opacity="0.7" />
-          <circle cx="132" cy="115" r="2.2" fill="#FBBF24" fill-opacity="0.8" />
-          <circle cx="147" cy="116.5" r="1.8" fill="#FB923C" fill-opacity="0.9" />
-          <circle cx="163" cy="115.5" r="2.4" fill="#FDE68A" fill-opacity="0.75" />
-
-          <!-- Neat crossed firewood logs -->
-          <path d="M108 112 L182 99" stroke="#4D3324" stroke-width="9" stroke-linecap="round" />
-          <path d="M118 99 L190 113" stroke="#362218" stroke-width="9" stroke-linecap="round" />
-          <ellipse cx="108" cy="112" rx="3.2" ry="4.5" fill="#6E4C37" />
-          <ellipse cx="190" cy="113" rx="3.2" ry="4.5" fill="#593C2B" />
-
-          <!-- Soft sculpted flames -->
-          <path class="fire-tongue" style="--fire-dur: 1.8s;" d="M128 106 C125 87 137 73 147 58 C156 72 172 82 171 106 C163 113 136 113 128 106 Z" fill="url(#flameOuter)" />
-          <path class="fire-tongue" style="--fire-dur: 1.4s; --fire-delay: -0.5s;" d="M137 107 C136 91 145 81 150 69 C156 81 164 90 163 107 C157 111 143 111 137 107 Z" fill="url(#flameInner)" />
-          <path class="fire-tongue" style="--fire-dur: 2.0s; --fire-delay: -0.9s;" d="M144 107 C144 97 148 91 150 85 C152 91 156 97 156 107 Z" fill="#FFF7D6" fill-opacity="0.92" />
-
-          <!-- Decorative brass grate bars -->
-          <path d="M114 118 H186 M124 111 V118 M150 111 V118 M176 111 V118" stroke="#6B5A45" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7" />
-
-          <!-- Beveled base hearth slab -->
-          <rect x="12" y="122" width="276" height="10" rx="3" fill="#3B333D" stroke="#9B8E94" stroke-width="0.7" stroke-opacity="0.3" />
-          <rect x="18" y="122" width="264" height="2.5" rx="1" fill="#635661" fill-opacity="0.45" />
-
+          <path class="fire-tongue" style="--fire-dur: 1.8s;" d="M128 106 C125 87 137 73 147 58 C156 72 172 82 171 106 C163 113 136 113 128 106 Z" fill="#F59E0B" />
+          <path class="fire-tongue" style="--fire-dur: 1.4s;" d="M137 107 C136 91 145 81 150 69 C156 81 164 90 163 107 C157 111 143 111 137 107 Z" fill="#FDE68A" />
+          <rect x="12" y="122" width="276" height="10" rx="3" fill="#3B333D" />
           <defs>
-            <linearGradient id="stoneGrad" x1="150" y1="28" x2="150" y2="124" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#352E36" />
-              <stop offset="1" stop-color="#262027" />
-            </linearGradient>
             <radialGradient id="hearthWallGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 96) scale(125 40)">
               <stop stop-color="#F59E0B" stop-opacity="0.22" />
               <stop offset="1" stop-color="#EA580C" stop-opacity="0" />
@@ -1048,14 +904,6 @@
               <stop stop-color="#FBBF24" stop-opacity="0.55" />
               <stop offset="1" stop-color="#EA580C" stop-opacity="0" />
             </radialGradient>
-            <linearGradient id="flameOuter" x1="150" y1="58" x2="150" y2="112" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#F59E0B" />
-              <stop offset="1" stop-color="#C2410C" />
-            </linearGradient>
-            <linearGradient id="flameInner" x1="150" y1="69" x2="150" y2="110" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#FDE68A" />
-              <stop offset="1" stop-color="#F97316" />
-            </linearGradient>
           </defs>
         </svg>
       </div>
@@ -1080,18 +928,52 @@
           <span class="text-xs text-sd-text">Sleep Veil overlay</span>
           <input id="sleep-veil-setting-toggle" type="checkbox" class="accent-[#B8A9FF] w-4 h-4" />
         </div>
+        <div class="rounded-2xl bg-sd-bg p-3 border border-white/5 space-y-2">
+          <span class="text-xs text-sd-text block">Theme Tint</span>
+          <div id="theme-tint-pills" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
       </div>
 
       <div class="space-y-2">
-        <p class="text-[10px] uppercase tracking-wider text-sd-muted">Optional Supabase &amp; Google Drive Hooks</p>
-        <input id="supabase-url-input" type="url" placeholder="Supabase Project URL" class="w-full px-3 py-2 rounded-xl bg-sd-bg border border-white/10 text-xs text-sd-text placeholder:text-sd-muted/50" />
-        <input id="supabase-key-input" type="text" placeholder="Supabase Publishable Key (anon)" class="w-full px-3 py-2 rounded-xl bg-sd-bg border border-white/10 text-xs text-sd-text placeholder:text-sd-muted/50" />
-        <input id="drive-client-input" type="text" placeholder="Google Drive OAuth Client ID" class="w-full px-3 py-2 rounded-xl bg-sd-bg border border-white/10 text-xs text-sd-text placeholder:text-sd-muted/50" />
-        <button id="save-cloud-btn" type="button" class="w-full py-2 rounded-xl bg-sd-elevated border border-sd-accent/30 text-xs text-sd-accent font-medium">Save Sync Hooks</button>
+        <p class="text-[10px] uppercase tracking-wider text-sd-muted">Cloud Sync Account</p>
+        <div id="account-logged-out" class="rounded-2xl bg-sd-bg p-3 border border-white/5 space-y-2">
+          <input id="auth-email-input" type="email" autocomplete="email" placeholder="Email address" class="w-full px-3 py-2 rounded-xl bg-sd-card border border-white/10 text-xs text-sd-text placeholder:text-sd-muted/50 focus:outline-none focus:border-sd-accent/50" />
+          <input id="auth-password-input" type="password" autocomplete="current-password" placeholder="Password (or use Magic Link)" class="w-full px-3 py-2 rounded-xl bg-sd-card border border-white/10 text-xs text-sd-text placeholder:text-sd-muted/50 focus:outline-none focus:border-sd-accent/50" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="auth-signin-btn" type="button" class="py-2 rounded-xl bg-sd-accentDeep text-white text-xs font-medium active:scale-95 transition">Sign In</button>
+            <button id="auth-signup-btn" type="button" class="py-2 rounded-xl bg-sd-elevated border border-white/10 text-xs text-sd-text active:scale-95 transition">Create Account</button>
+          </div>
+          <button id="auth-magic-btn" type="button" class="w-full py-1.5 rounded-xl bg-sd-card border border-sd-accent/25 text-[11px] text-sd-accent active:scale-95 transition">✨ Send Magic Sign-In Link</button>
+          <p id="auth-status-msg" class="text-[10px] text-sd-amber min-h-[14px]"></p>
+        </div>
+
+        <div id="account-logged-in" class="hidden rounded-2xl bg-sd-bg p-3 border border-sd-sage/30 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[10px] text-sd-sage">Signed in &amp; syncing</p>
+              <p id="account-user-email" class="text-xs text-sd-text truncate"></p>
+            </div>
+            <button id="auth-sync-now-btn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-sd-elevated border border-sd-accent/30 text-[11px] text-sd-accent active:scale-95 transition">Sync Now</button>
+          </div>
+          <button id="auth-signout-btn" type="button" class="w-full py-1.5 rounded-xl bg-sd-card border border-white/10 text-[11px] text-sd-muted active:scale-95 transition">Sign Out</button>
+        </div>
       </div>
 
       <div class="space-y-2">
-        <p class="text-[10px] uppercase tracking-wider text-sd-muted">Backup &amp; Clean Reset</p>
+        <p class="text-[10px] uppercase tracking-wider text-sd-muted">Google Drive Photos</p>
+        <div class="flex items-center justify-between gap-2 rounded-2xl bg-sd-bg p-3 border border-white/5">
+          <div class="min-w-0">
+            <p class="text-xs text-sd-text">SoftDays Photos Folder</p>
+            <p id="drive-status-text" class="text-[10px] text-sd-muted truncate">Not connected (saves locally)</p>
+          </div>
+          <button id="connect-drive-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-xl bg-sd-elevated border border-sd-accent/30 text-xs text-sd-accent active:scale-95 transition">Connect</button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-[10px] uppercase tracking-wider text-sd-muted">Overview &amp; Backup</p>
+        <button id="open-wrapped-btn" type="button" class="w-full py-2.5 rounded-xl bg-sd-elevated border border-sd-accent/30 text-xs text-sd-accent font-medium active:scale-95 transition">✨ View Year in Pixels</button>
+        <p id="last-saved-label" class="text-[10px] text-sd-muted text-center">Last saved: locally on this device</p>
         <div class="grid grid-cols-2 gap-2">
           <button id="export-json-btn" type="button" class="py-2 rounded-xl bg-sd-bg border border-white/10 text-xs text-sd-text">Export JSON</button>
           <label class="py-2 rounded-xl bg-sd-bg border border-white/10 text-xs text-sd-text text-center cursor-pointer">
@@ -1100,6 +982,173 @@
           </label>
         </div>
         <button id="reset-state-btn" type="button" class="w-full py-2 rounded-xl bg-rose-500/15 border border-rose-400/35 text-xs text-rose-200 font-medium">Reset to Clean Blank State</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Drive Photo Prompt Modal -->
+  <div id="drive-prompt-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-sd-card border border-white/15 p-5 shadow-2xl space-y-3 text-center">
+      <div class="text-2xl">📷</div>
+      <h2 class="font-serif text-lg text-sd-text">Save Photo to Google Drive?</h2>
+      <p id="drive-prompt-msg" class="text-xs text-sd-muted leading-relaxed">Sign in to Google Drive to back up this photo in your SoftDays Photos folder, or save a lightweight copy locally on this device.</p>
+      <div class="space-y-2 pt-1">
+        <button id="drive-prompt-connect-btn" type="button" class="w-full py-2.5 rounded-2xl bg-sd-accentDeep text-white text-xs font-medium active:scale-95 transition">Sign in with Google Drive</button>
+        <button id="drive-prompt-local-btn" type="button" class="w-full py-2.5 rounded-2xl bg-sd-elevated border border-white/10 text-xs text-sd-text active:scale-95 transition">Save Locally Instead</button>
+        <button id="drive-prompt-cancel-btn" type="button" class="w-full py-1.5 text-[11px] text-sd-muted">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soft Reset / Breathing, Soft Timer & Sensory Fidget Modal -->
+  <div id="breath-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-sd-card border border-white/15 p-5 shadow-2xl space-y-4 text-center">
+      <div class="flex items-center justify-between">
+        <p class="text-[10px] uppercase tracking-widest text-sd-accent">Soft Reset</p>
+        <button id="close-breath-btn" type="button" class="px-3 py-1 rounded-xl bg-sd-elevated text-xs text-sd-muted active:scale-95 transition">Done</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-sd-bg/85 border border-white/10">
+        <button data-reset-tab="breathe" type="button" class="reset-tab-btn py-1.5 rounded-xl text-[11px] font-medium bg-sd-elevated text-sd-text transition">🫁 Breathe</button>
+        <button data-reset-tab="timer" type="button" class="reset-tab-btn py-1.5 rounded-xl text-[11px] font-medium text-sd-muted transition">🍵 Timer</button>
+        <button data-reset-tab="fidget" type="button" class="reset-tab-btn py-1.5 rounded-xl text-[11px] font-medium text-sd-muted transition">🫧 Fidget</button>
+      </div>
+
+      <!-- Tab 1: Breathing -->
+      <div id="reset-panel-breathe" class="flex flex-col items-center justify-center py-4 gap-5">
+        <div id="breath-circle" class="breath-circle flex items-center justify-center text-sm font-medium text-sd-text shadow-2xl">Inhale</div>
+        <p class="text-xs text-sd-muted max-w-xs">4 seconds in, 4 seconds out. No timer pressure.</p>
+      </div>
+
+      <!-- Tab 2: Steep & Read Soft Timer -->
+      <div id="reset-panel-timer" class="hidden space-y-4 py-2">
+        <div class="mx-auto relative w-28 h-28 rounded-b-3xl rounded-t-xl border-2 border-sd-amber/45 bg-sd-bg/80 overflow-hidden shadow-inner flex items-center justify-center">
+          <div id="soft-timer-fill" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-sd-amber/55 via-sd-accent/35 to-sd-sage/30 transition-all duration-1000" style="height: 0%;"></div>
+          <span id="soft-timer-icon" class="relative z-10 text-3xl">🍵</span>
+        </div>
+        <p id="soft-timer-status" class="text-xs text-sd-text">Pick a gentle preset — no ticking countdown.</p>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-soft-mins="4" data-soft-label="Steep Tea" data-soft-icon="🍵" type="button" class="soft-timer-preset py-2 px-1.5 rounded-xl bg-sd-bg border border-white/10 text-[11px] text-sd-text active:scale-95 transition">🍵 4m Tea</button>
+          <button data-soft-mins="15" data-soft-label="Cozy Read" data-soft-icon="📖" type="button" class="soft-timer-preset py-2 px-1.5 rounded-xl bg-sd-bg border border-white/10 text-[11px] text-sd-text active:scale-95 transition">📖 15m Read</button>
+          <button data-soft-mins="20" data-soft-label="Quick Rest" data-soft-icon="🛋️" type="button" class="soft-timer-preset py-2 px-1.5 rounded-xl bg-sd-bg border border-white/10 text-[11px] text-sd-text active:scale-95 transition">🛋️ 20m Rest</button>
+        </div>
+        <button id="soft-timer-stop-btn" type="button" class="hidden w-full py-2 rounded-xl bg-sd-elevated border border-white/10 text-xs text-sd-muted active:scale-95 transition">Stop / Reset</button>
+      </div>
+
+      <!-- Tab 3: Sensory Fidget -->
+      <div id="reset-panel-fidget" class="hidden space-y-4 py-1">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider text-sd-muted">Glow Bubbles</span>
+            <button id="fidget-reset-btn" type="button" class="text-[10px] text-sd-accent hover:underline">Reset all</button>
+          </div>
+          <div id="fidget-bubbles-grid" class="grid grid-cols-4 gap-2.5 justify-items-center py-1"></div>
+        </div>
+        <div class="pt-3 border-t border-white/10 space-y-2 text-left">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider text-sd-muted">5-4-3-2-1 Grounding</span>
+            <span id="grounding-step-label" class="text-[10px] text-sd-sage">1 / 5</span>
+          </div>
+          <button id="grounding-card-btn" type="button" class="w-full text-left p-3 rounded-2xl bg-sd-bg/85 border border-white/10 space-y-1 active:scale-[0.98] transition">
+            <p id="grounding-prompt-text" class="text-xs text-sd-text leading-relaxed"></p>
+            <p class="text-[10px] text-sd-muted">Tap card for next gentle step →</p>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cozy Soundscape Mixer Modal -->
+  <div id="soundscape-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-sd-card border border-white/15 p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-lg text-sd-text">Cozy Soundscape</h2>
+          <p class="text-[11px] text-sd-muted">Built-in gentle audio — blend to taste</p>
+        </div>
+        <button id="close-soundscape-btn" type="button" class="px-3 py-1 rounded-xl bg-sd-elevated text-xs text-sd-muted">Done</button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="rounded-2xl bg-sd-bg/80 border border-white/10 p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-sd-text">🌧️ Soft Rain</span>
+            <span id="sound-rain-val" class="text-[10px] text-sd-muted">0%</span>
+          </div>
+          <input id="sound-rain-slider" type="range" min="0" max="100" value="0" class="w-full accent-[#B8A9FF]" />
+        </div>
+
+        <div class="rounded-2xl bg-sd-bg/80 border border-white/10 p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-sd-text">🔥 Fireplace Crackle</span>
+            <span id="sound-fire-val" class="text-[10px] text-sd-muted">0%</span>
+          </div>
+          <input id="sound-fire-slider" type="range" min="0" max="100" value="0" class="w-full accent-[#F3C68F]" />
+        </div>
+
+        <div class="rounded-2xl bg-sd-bg/80 border border-white/10 p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-sd-text">🌊 Warm Brown Noise</span>
+            <span id="sound-brown-val" class="text-[10px] text-sd-muted">0%</span>
+          </div>
+          <input id="sound-brown-slider" type="range" min="0" max="100" value="0" class="w-full accent-[#9FD3B8]" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <div class="flex items-center gap-1.5">
+          <span class="text-[10px] text-sd-muted">Fade out:</span>
+          <button data-fade-mins="0" type="button" class="sound-fade-btn px-2 py-1 rounded-lg bg-sd-elevated border border-sd-accent/40 text-[10px] text-sd-text">Off</button>
+          <button data-fade-mins="15" type="button" class="sound-fade-btn px-2 py-1 rounded-lg bg-sd-bg border border-white/10 text-[10px] text-sd-muted">15m</button>
+          <button data-fade-mins="30" type="button" class="sound-fade-btn px-2 py-1 rounded-lg bg-sd-bg border border-white/10 text-[10px] text-sd-muted">30m</button>
+        </div>
+        <button id="sound-mute-all-btn" type="button" class="px-3 py-1 rounded-xl bg-sd-bg border border-white/10 text-[11px] text-sd-muted active:scale-95 transition">Mute All</button>
+      </div>
+
+      <div class="flex items-center justify-between rounded-2xl bg-sd-bg/70 p-2.5 border border-white/5">
+        <span class="text-[11px] text-sd-muted">Auto-mute in Sleep Veil</span>
+        <input id="sound-automute-toggle" type="checkbox" checked class="accent-[#B8A9FF] w-4 h-4" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini Monthly Calendar Modal -->
+  <div id="calendar-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-sd-card border border-white/15 p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <button id="cal-prev-month-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sd-bg border border-white/10 text-xs text-sd-muted active:scale-95 transition">←</button>
+        <h2 id="cal-month-title" class="font-serif text-base text-sd-text">January 2027</h2>
+        <div class="flex items-center gap-1.5">
+          <button id="cal-next-month-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sd-bg border border-white/10 text-xs text-sd-muted active:scale-95 transition">→</button>
+          <button id="close-calendar-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-sd-elevated text-xs text-sd-muted">Done</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-7 gap-1 text-center text-[10px] text-sd-muted">
+        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+      </div>
+      <div id="cal-days-grid" class="grid grid-cols-7 gap-1.5"></div>
+      <div class="flex items-center justify-center gap-3 pt-1 text-[10px] text-sd-muted">
+        <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-sd-accent"></span>Weather</span>
+        <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-sd-amber"></span>Read</span>
+        <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-sd-sage"></span>Mood</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Year in Pixels Overview Modal -->
+  <div id="wrapped-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-sd-card border border-white/15 p-5 shadow-2xl max-h-[85vh] overflow-y-auto no-scrollbar space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-lg text-sd-text">Year in Pixels</h2>
+          <p class="text-[11px] text-sd-muted">A gentle look back — blank days are always okay</p>
+        </div>
+        <button id="close-wrapped-btn" type="button" class="px-3 py-1 rounded-xl bg-sd-elevated text-xs text-sd-muted">Done</button>
+      </div>
+      <div id="wrapped-stats" class="grid grid-cols-2 gap-2 text-xs"></div>
+      <div class="space-y-1.5">
+        <p class="text-[10px] uppercase tracking-wider text-sd-muted">Logged Days</p>
+        <div id="wrapped-pixels-grid" class="flex flex-wrap gap-1.5 p-2.5 rounded-2xl bg-sd-bg/80 border border-white/5 min-h-[28px]"></div>
       </div>
     </div>
   </div>
@@ -1118,41 +1167,6 @@
     </div>
   </div>
 
-  <!-- Main Planner Container -->
-  <div id="planner-shell" class="relative z-10 mx-auto max-w-md min-h-screen flex flex-col px-4 pt-4 pb-16">
-    <!-- 1. Top Bar -->
-    <header class="flex items-center justify-between gap-2 mb-4">
-      <div class="min-w-0">
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="text-lg">🌙</span>
-          <h1 class="text-base font-semibold tracking-tight text-sd-text">SoftDays</h1>
-          <button id="mode-toggle-btn" type="button" class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-sd-elevated text-sd-accent border border-sd-accent/25 active:scale-95 transition">
-            Night Shift
-          </button>
-          <span id="sync-status-badge" class="px-2 py-0.5 rounded-full text-[10px] bg-sd-card text-sd-muted border border-white/10">Local</span>
-        </div>
-        <p id="rollover-indicator" class="text-[11px] text-sd-muted truncate mt-0.5">5 PM rollover</p>
-      </div>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="sleep-veil-btn" type="button" title="Sleep Veil" class="p-2 rounded-2xl bg-sd-card border border-white/10 text-xs text-sd-accent active:scale-95 transition">🛌</button>
-        <button id="open-shop-btn" type="button" title="Cozy Store" class="px-2.5 py-2 rounded-2xl bg-sd-card border border-sd-amber/25 text-sd-amber text-xs font-medium flex items-center gap-1 active:scale-95 transition">
-          <span>🛍️</span><span id="coins-label">0</span>
-        </button>
-        <button id="open-settings-btn" type="button" title="Settings" class="px-2.5 py-2 rounded-2xl bg-sd-card border border-white/10 text-[11px] text-sd-text active:scale-95 transition">⚙️</button>
-      </div>
-    </header>
-
-    <!-- Day Selector Bar -->
-    <nav id="day-selector-bar" aria-label="Day selector" class="flex items-center justify-between gap-2 mb-4 px-2 py-2 rounded-2xl bg-sd-card/90 border border-white/10 shadow-lg">
-      <button id="prev-day-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sd-bg/80 border border-white/10 text-xs text-sd-muted hover:text-sd-text active:scale-95 transition">←</button>
-      <div class="flex items-center gap-2 min-w-0">
-        <span id="selected-day-label" class="text-xs font-medium text-sd-text truncate">Today</span>
-        <button id="today-day-btn" type="button" class="hidden px-2 py-0.5 rounded-full bg-sd-accentDeep/30 border border-sd-accent/40 text-[10px] text-sd-accent active:scale-95 transition">Today</button>
-      </div>
-      <button id="next-day-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sd-bg/80 border border-white/10 text-xs text-sd-muted hover:text-sd-text active:scale-95 transition">→</button>
-    </nav>
-
   <!-- Cozy Store Modal -->
   <div id="shop-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl bg-sd-card border border-white/15 p-5 shadow-2xl max-h-[88vh] overflow-y-auto no-scrollbar space-y-4">
@@ -1166,17 +1180,14 @@
           <button id="close-shop-btn" type="button" class="px-3 py-1 rounded-xl bg-sd-elevated text-xs text-sd-muted">Done</button>
         </div>
       </div>
-
       <div class="space-y-2">
         <p class="text-[10px] uppercase tracking-wider text-sd-muted">Treats</p>
         <div id="shop-treats-list" class="space-y-1.5"></div>
       </div>
-
       <div class="space-y-2">
         <p class="text-[10px] uppercase tracking-wider text-sd-muted">Companion Toys</p>
         <div id="shop-toys-list" class="space-y-1.5"></div>
       </div>
-
       <div class="space-y-2">
         <p class="text-[10px] uppercase tracking-wider text-sd-muted">Sticker Packs (Sticker Book)</p>
         <div id="shop-stickers-list" class="space-y-1.5"></div>
@@ -1195,6 +1206,26 @@
         <button id="close-sticker-book-btn" type="button" class="px-3 py-1 rounded-xl bg-sd-elevated text-xs text-sd-muted">Done</button>
       </div>
       <div id="sticker-book-grid" class="grid grid-cols-4 gap-2"></div>
+      <div class="rounded-2xl bg-sd-bg/75 border border-white/10 p-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] uppercase tracking-wider text-sd-muted">Upload Your Own Sticker</span>
+          <button id="custom-sticker-mode-toggle" type="button" class="px-2.5 py-1 rounded-full border text-[10px] font-medium active:scale-95 transition">
+            🪙 Buy in Store
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <input id="custom-sticker-name-input" type="text" maxlength="28" placeholder="Sticker name (optional)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-sd-card border border-white/10 text-[11px] text-sd-text placeholder:text-sd-muted/50 focus:outline-none focus:border-sd-accent/50" />
+          <div id="custom-sticker-cost-wrap" class="flex items-center gap-1 shrink-0 px-2 py-1.5 rounded-xl bg-sd-card border border-sd-amber/30 text-[11px] text-sd-amber">
+            <span>🪙</span>
+            <input id="custom-sticker-cost-input" type="number" min="1" max="100" value="8" class="w-9 bg-transparent text-sd-amber text-[11px] focus:outline-none text-center" />
+          </div>
+          <label class="shrink-0 px-2.5 py-1.5 rounded-xl bg-sd-accentDeep/40 border border-sd-accent/45 text-[11px] font-medium text-sd-text active:scale-95 transition cursor-pointer">
+            + Upload
+            <input id="custom-sticker-file-input" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+        <p id="custom-sticker-mode-hint" class="text-[10px] text-sd-muted">Uploads go to the Cozy Store so you can earn &amp; buy them.</p>
+      </div>
       <div class="flex items-center justify-between pt-2 border-t border-white/10">
         <button id="sticker-book-open-shop-btn" type="button" class="text-[11px] text-sd-amber hover:underline">🛍️ Get more in Store</button>
         <button id="clear-stickers-btn" type="button" class="text-[11px] text-sd-muted hover:text-rose-300">Store all stickers</button>
@@ -1202,7 +1233,44 @@
     </div>
   </div>
 
-    <!-- 2. Weather & Atmosphere Card -->
+  <!-- Main Planner Container -->
+  <div id="planner-shell" class="relative z-10 mx-auto max-w-md min-h-screen flex flex-col px-4 pt-4 pb-16">
+    <!-- 1. Top Bar -->
+    <header class="flex items-center justify-between gap-2 mb-4">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-lg">🌙</span>
+          <h1 class="text-base font-semibold tracking-tight text-sd-text">SoftDays</h1>
+          <button id="mode-toggle-btn" type="button" class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-sd-elevated text-sd-accent border border-sd-accent/25 active:scale-95 transition">Night Shift</button>
+          <span id="sync-status-badge" class="px-2 py-0.5 rounded-full text-[10px] bg-sd-card text-sd-muted border border-white/10">Local</span>
+        </div>
+        <p id="rollover-indicator" class="text-[11px] text-sd-muted truncate mt-0.5">5 PM rollover</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="open-soundscape-btn" type="button" title="Cozy Soundscape Mixer" class="p-2 rounded-2xl bg-sd-card border border-white/10 text-xs text-sd-accent active:scale-95 transition">🎧</button>
+        <button id="open-breath-btn" type="button" title="Soft Reset" class="p-2 rounded-2xl bg-sd-card border border-white/10 text-xs text-sd-sage active:scale-95 transition">🫁</button>
+        <button id="sleep-veil-btn" type="button" title="Sleep Veil" class="p-2 rounded-2xl bg-sd-card border border-white/10 text-xs text-sd-accent active:scale-95 transition">🛌</button>
+        <button id="open-shop-btn" type="button" title="Cozy Store" class="px-2.5 py-2 rounded-2xl bg-sd-card border border-sd-amber/25 text-sd-amber text-xs font-medium flex items-center gap-1 active:scale-95 transition">
+          <span>🛍️</span><span id="coins-label">0</span>
+        </button>
+        <button id="open-settings-btn" type="button" title="Settings" class="px-2.5 py-2 rounded-2xl bg-sd-card border border-white/10 text-[11px] text-sd-text active:scale-95 transition">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Day Selector Bar -->
+    <nav id="day-selector-bar" aria-label="Day selector" class="flex items-center justify-between gap-2 mb-4 px-2 py-2 rounded-2xl bg-sd-card/90 border border-white/10 shadow-lg">
+      <button id="prev-day-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sd-bg/80 border border-white/10 text-xs text-sd-muted hover:text-sd-text active:scale-95 transition">←</button>
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="open-calendar-btn" type="button" title="Open Monthly Calendar" class="flex items-center gap-1 text-xs font-medium text-sd-text truncate hover:text-sd-accent active:scale-95 transition">
+          <span id="selected-day-label">Today</span>
+          <span class="text-[10px] text-sd-muted">▾</span>
+        </button>
+        <button id="today-day-btn" type="button" class="hidden px-2 py-0.5 rounded-full bg-sd-accentDeep/30 border border-sd-accent/40 text-[10px] text-sd-accent active:scale-95 transition">Today</button>
+      </div>
+      <button id="next-day-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sd-bg/80 border border-white/10 text-xs text-sd-muted hover:text-sd-text active:scale-95 transition">→</button>
+    </nav>
+
+    <!-- 2. Weather & Atmosphere -->
     <section class="rounded-3xl bg-sd-card/95 border border-white/10 p-4 mb-4 shadow-xl">
       <div class="flex items-center justify-between mb-2.5">
         <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Weather &amp; Atmosphere</span>
@@ -1210,8 +1278,6 @@
       </div>
       <div id="weather-pills" class="flex flex-wrap items-center gap-1.5 pb-2"></div>
       <input id="temp-note-input" type="text" maxlength="40" placeholder="Temp / feel note..." class="w-full px-3 py-1.5 rounded-xl bg-sd-bg border border-white/10 text-[11px] text-sd-text placeholder:text-sd-muted/50 focus:outline-none focus:border-sd-accent/50" />
-
-      <!-- Part 2: Atmosphere & 7-Day Mosaic -->
       <div class="pt-3 mt-3 border-t border-white/10 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <span class="text-[10px] uppercase tracking-wider text-sd-muted">Atmosphere</span>
@@ -1224,7 +1290,7 @@
       </div>
     </section>
 
-    <!-- 3. Multi-Select Mood Check-In -->
+    <!-- 3. Mood Check-In -->
     <section class="rounded-3xl bg-sd-card/95 border border-white/10 p-4 mb-4 shadow-xl">
       <div class="flex items-center justify-between mb-2.5">
         <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Mood Check-In</span>
@@ -1245,7 +1311,6 @@
         </div>
         <div id="spoons-row" class="grid grid-cols-5 gap-1.5"></div>
       </div>
-
       <div class="pt-3 border-t border-white/10">
         <div class="flex items-center justify-between mb-2">
           <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Little Wins</span>
@@ -1255,7 +1320,7 @@
       </div>
     </section>
 
-    <!-- 5. Separate Sleep & Rest Check Card -->
+    <!-- 5. Sleep & Rest Check -->
     <section class="rounded-3xl bg-sd-card/95 border border-white/10 p-4 mb-4 shadow-xl">
       <div class="flex items-center justify-between mb-2.5">
         <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Sleep &amp; Rest Check</span>
@@ -1268,13 +1333,15 @@
       </div>
       <div class="mt-2.5 pt-2.5 border-t border-white/5 flex items-center justify-between gap-2">
         <span class="text-[10px] text-sd-muted">Taking a quick breather?</span>
-        <button id="nap-bonus-btn" type="button" class="px-3 py-1 rounded-full bg-sd-bg border border-white/10 text-[11px] text-sd-accent hover:bg-sd-elevated active:scale-95 transition">
-          💤 Took a nap
-        </button>
+        <button id="nap-bonus-btn" type="button" class="px-3 py-1 rounded-full bg-sd-bg border border-white/10 text-[11px] text-sd-accent hover:bg-sd-elevated active:scale-95 transition">💤 Took a nap</button>
+      </div>
+      <div class="mt-2.5 pt-2.5 border-t border-white/5 flex items-center justify-between gap-2">
+        <span class="text-[10px] uppercase tracking-wider text-sd-muted">Wind-Down</span>
+        <div id="landing-ritual-row" class="flex flex-wrap items-center justify-end gap-1"></div>
       </div>
     </section>
 
-    <!-- 7. Body Check (Quick Triggers + Custom Entry) -->
+    <!-- 6. Body Check -->
     <section class="rounded-3xl bg-sd-card/95 border border-white/10 p-4 mb-4 shadow-xl space-y-3">
       <div class="flex items-center justify-between gap-2">
         <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Body Check</span>
@@ -1282,21 +1349,30 @@
       </div>
       <div id="body-triggers-row" class="flex flex-wrap gap-1.5"></div>
       <div class="flex items-center gap-2">
-        <input
-          id="custom-body-input"
-          type="text"
-          maxlength="80"
-          placeholder="Enter your own..."
-          class="flex-1 px-3 py-2 rounded-xl bg-sd-bg border border-white/10 text-xs text-sd-text placeholder:text-sd-muted/50 focus:outline-none focus:border-sd-accent/50"
-        />
-        <button id="add-custom-body-btn" type="button" class="px-3 py-2 rounded-xl bg-sd-elevated border border-sd-accent/30 text-xs font-medium text-sd-accent active:scale-95 transition">
-          Add
-        </button>
+        <input id="custom-body-input" type="text" maxlength="80" placeholder="Enter your own..." class="flex-1 px-3 py-2 rounded-xl bg-sd-bg border border-white/10 text-xs text-sd-text placeholder:text-sd-muted/50 focus:outline-none focus:border-sd-accent/50" />
+        <button id="add-custom-body-btn" type="button" class="px-3 py-2 rounded-xl bg-sd-elevated border border-sd-accent/30 text-xs font-medium text-sd-accent active:scale-95 transition">Add</button>
       </div>
       <div id="custom-body-entries" class="flex flex-wrap gap-1.5"></div>
     </section>
 
-    <!-- 7b. Hydration (8 Water Cups + Cozy Tea & Coffee) -->
+    <!-- 6b. Care Check (Zero Streaks) -->
+    <section class="rounded-3xl bg-sd-card/95 border border-white/10 p-4 mb-4 shadow-xl space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Care Check</span>
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] text-sd-muted">Zero streaks</span>
+          <button id="toggle-edit-care-btn" type="button" class="px-2 py-0.5 rounded-lg bg-sd-bg border border-white/10 text-[10px] text-sd-accent active:scale-95 transition">Edit</button>
+        </div>
+      </div>
+      <div id="care-check-pills" class="flex flex-wrap gap-1.5"></div>
+      <div id="care-edit-row" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+        <input id="care-name-0" type="text" maxlength="18" class="px-2 py-1.5 rounded-xl bg-sd-bg border border-white/10 text-[11px] text-sd-text focus:outline-none focus:border-sd-accent/50" />
+        <input id="care-name-1" type="text" maxlength="18" class="px-2 py-1.5 rounded-xl bg-sd-bg border border-white/10 text-[11px] text-sd-text focus:outline-none focus:border-sd-accent/50" />
+        <input id="care-name-2" type="text" maxlength="18" class="px-2 py-1.5 rounded-xl bg-sd-bg border border-white/10 text-[11px] text-sd-text focus:outline-none focus:border-sd-accent/50" />
+      </div>
+    </section>
+
+    <!-- 7. Hydration -->
     <section class="rounded-3xl bg-sd-card/95 border border-white/10 p-4 mb-4 shadow-xl space-y-3">
       <div class="flex items-center justify-between gap-2">
         <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Hydration</span>
@@ -1323,24 +1399,20 @@
       </div>
     </section>
 
-    <!-- 8. Quick Chapter Log & Cozy Bookshelf Link -->
+    <!-- 8. Reading & Bookshelf -->
     <section class="rounded-3xl bg-sd-card/95 border border-white/10 p-4 mb-4 shadow-xl space-y-3">
       <div class="flex items-center justify-between gap-2">
         <div>
           <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Reading &amp; Bookshelf</span>
           <p id="quick-chapters-today-label" class="text-[11px] text-sd-amber mt-0.5">0 chapters logged today</p>
         </div>
-        <button id="open-library-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sd-elevated border border-sd-amber/25 text-sd-amber text-xs font-medium active:scale-95 transition">
-          🕯️ View Shelf →
-        </button>
+        <button id="open-library-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sd-elevated border border-sd-amber/25 text-sd-amber text-xs font-medium active:scale-95 transition">🕯️ View Shelf →</button>
       </div>
       <div class="flex items-center gap-2">
         <select id="quick-book-select" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-sd-bg border border-white/10 text-xs text-sd-text focus:outline-none focus:border-sd-accent/50">
           <option value="">No books yet — open shelf to add</option>
         </select>
-        <button id="quick-log-chapter-btn" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-sd-accentDeep/40 border border-sd-accent/40 text-xs font-medium text-sd-text active:scale-95 transition">
-          +1 Ch
-        </button>
+        <button id="quick-log-chapter-btn" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-sd-accentDeep/40 border border-sd-accent/40 text-xs font-medium text-sd-text active:scale-95 transition">+1 Ch</button>
       </div>
     </section>
 
@@ -1350,7 +1422,6 @@
         <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Daily Moment &amp; Notes</span>
         <button id="open-sticker-book-btn" type="button" class="px-2.5 py-1 rounded-xl bg-sd-bg border border-sd-accent/25 text-[10px] text-sd-accent active:scale-95 transition">📒 Sticker Book</button>
       </div>
-
       <div class="relative rounded-2xl bg-sd-bg/80 border border-dashed border-white/10 p-3 overflow-hidden">
         <div id="photo-preview-box" class="hidden relative mb-2">
           <img id="daily-photo-img" src="" alt="Daily moment" class="w-full max-h-48 object-cover rounded-xl border border-white/10" onerror="this.src='https://placehold.co/600x320/23252C/EDEBE6?text=SoftDays+Moment'" />
@@ -1366,6 +1437,19 @@
       </div>
 
       <textarea id="daily-note-input" rows="3" placeholder="Brain dump or gentle note..." class="w-full px-3.5 py-2.5 rounded-2xl bg-sd-bg/80 border border-white/10 text-xs text-sd-text placeholder:text-sd-muted/50 focus:outline-none focus:border-sd-accent/50 resize-none"></textarea>
+
+      <!-- Unfinished Is Okay Parking Lot -->
+      <div class="pt-2.5 border-t border-white/10 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] uppercase tracking-wider text-sd-muted">Unfinished Is Okay (Parking Lot)</span>
+          <span class="text-[10px] text-sd-muted">Tap to release</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="park-task-input" type="text" maxlength="60" placeholder="Park something for later..." class="flex-1 px-3 py-1.5 rounded-xl bg-sd-bg border border-white/10 text-[11px] text-sd-text placeholder:text-sd-muted/50 focus:outline-none focus:border-sd-accent/50" />
+          <button id="add-park-task-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-sd-elevated border border-white/10 text-[11px] text-sd-text active:scale-95 transition">+ Park</button>
+        </div>
+        <div id="parked-tasks-list" class="flex flex-wrap gap-1.5"></div>
+      </div>
     </section>
 
     <!-- 9b. Dedicated Open Field Box with Swaying Grass Preview -->
@@ -1386,10 +1470,10 @@
         </div>
       </button>
 
-      <!-- Year-to-date Emotion Release Counts & Color-Coded Mosaic (no text saved) -->
+      <!-- Year-to-date Emotion Release Counts & Color-Coded Mosaic -->
       <div class="mt-3 pt-3 border-t border-white/10 space-y-2.5">
         <div class="flex items-center justify-between">
-          <span class="text-[10px] uppercase tracking-wider text-sd-muted"><span id="release-mosaic-year">2026</span> Release Mosaic</span>
+          <span class="text-[10px] uppercase tracking-wider text-sd-muted"><span id="release-mosaic-year">2027</span> Release Mosaic</span>
           <span id="release-mosaic-total" class="text-[10px] text-sd-muted">0 tagged</span>
         </div>
         <div id="release-emotion-counts" class="flex flex-wrap gap-1.5"></div>
@@ -1397,7 +1481,7 @@
       </div>
     </section>
 
-    <!-- 10. Companion Corner (Strictly gated dock) -->
+    <!-- 10. Companion Corner -->
     <section class="rounded-3xl bg-sd-card/95 border border-white/10 p-4 shadow-xl">
       <div class="flex items-center justify-between mb-3">
         <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Companion Corner</span>
@@ -1410,38 +1494,11 @@
         </div>
       </div>
 
-      <div id="companion-roster" class="grid grid-cols-2 gap-2 mb-3"></div>
-  <!-- Sticker Book Modal -->
-  <div id="sticker-book-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl bg-sd-card border border-white/15 p-5 shadow-2xl max-h-[85vh] overflow-y-auto no-scrollbar space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="font-serif text-lg text-sd-text">Sticker Book</h2>
-          <p class="text-[11px] text-sd-muted">Tap a sticker to place it on the page — drag anywhere (no limit)</p>
-        </div>
-        <button id="close-sticker-book-btn" type="button" class="px-3 py-1 rounded-xl bg-sd-elevated text-xs text-sd-muted">Done</button>
-      </div>
-      <div id="sticker-book-grid" class="grid grid-cols-4 gap-2"></div>
-      <div class="flex items-center justify-between pt-2 border-t border-white/10">
-        <button id="sticker-book-open-shop-btn" type="button" class="text-[11px] text-sd-amber hover:underline">🛍️ Get more in Store</button>
-        <button id="clear-stickers-btn" type="button" class="text-[11px] text-sd-muted hover:text-rose-300">Store all stickers</button>
-      </div>
-    </div>
-  </div>
+      <p id="companion-empty-state" class="text-xs text-sd-muted text-center py-4 leading-relaxed">
+        No companions visiting yet. Rest well, log a chapter, fill 8 water cups, or reach 5 spoons to welcome a gentle visitor.
+      </p>
 
-  <!-- Traveling Companion Postcards Modal -->
-  <div id="postcards-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl bg-sd-card border border-white/15 p-5 shadow-2xl max-h-[85vh] overflow-y-auto no-scrollbar space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="font-serif text-lg text-sd-text">Traveling Postcards</h2>
-          <p class="text-[11px] text-sd-muted">Notes from companions you haven't met yet</p>
-        </div>
-        <button id="close-postcards-btn" type="button" class="px-3 py-1 rounded-xl bg-sd-elevated text-xs text-sd-muted">Done</button>
-      </div>
-      <div id="postcards-list" class="space-y-3"></div>
-    </div>
-  </div>
+      <div id="companion-roster" class="grid grid-cols-2 gap-2 mb-3"></div>
 
       <div id="companion-stage" class="hidden rounded-2xl bg-sd-bg/80 border border-white/10 p-3 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
@@ -1457,7 +1514,7 @@
               🍪 <span id="treat-count-label">0</span>
             </button>
             <button id="roam-toggle-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-sd-elevated border border-white/10 text-[11px] text-sd-accent active:scale-95 transition">
-              Idle
+              Roaming
             </button>
           </div>
         </div>
@@ -1467,7 +1524,7 @@
         </div>
       </div>
 
-      <!-- Toy Box (up to 3 toys out on the page at a time) -->
+      <!-- Toy Box -->
       <div class="mt-3 pt-3 border-t border-white/10 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <span class="text-[10px] uppercase tracking-wider text-sd-muted">Toy Box</span>
@@ -1501,7 +1558,7 @@
     </div>
   </div>
 
-  <!-- Page-anchored roaming companion layer (outside planner-shell so z-index sits cleanly on top) -->
+  <!-- Page-anchored roaming companion layer -->
   <div id="roaming-pet-layer" aria-hidden="false"></div>
 
   <script>
@@ -1509,22 +1566,32 @@
       const STORAGE_KEY = 'softdays_v2_blank_state';
       const ROLLOVER_HOUR = 17; // 5 PM rollover
 
+      const CLOUD_CONFIG = {
+        SUPABASE_URL: 'https://htsmwppqxfaldgigunfk.supabase.co',
+        SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh0c213cHBxeGZhbGRnaWd1bmZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwMTY5OTksImV4cCI6MjA5MDU5Mjk5OX0.8L3mK7G4b8xJ6vM3fR0hR2q2q9P5y1wT3a7z5K6c4Q8',
+        GOOGLE_CLIENT_ID: '334134010133-a86jehepvahdi7gvh5iufvctipedkp9v.apps.googleusercontent.com',
+        DRIVE_FOLDER_NAME: 'SoftDays Photos'
+      };
+
       const WEATHER_DEFS = [
         { id: 'clear', label: 'Clear', emoji: '✨', color: '#B8A9FF' },
         { id: 'rain', label: 'Rain', emoji: '🌧️', color: '#7BB6FF' },
         { id: 'overcast', label: 'Overcast', emoji: '☁️', color: '#9CA0AD' },
-        { id: 'freezing', label: 'Freezing', emoji: '❄️', color: '#BFE8FF' },
+        { id: 'snow', label: 'Snow', emoji: '❄️', color: '#BFE8FF' },
         { id: 'breezy', label: 'Breezy', emoji: '🍃', color: '#9FD3B8' },
         { id: 'storm', label: 'Storm', emoji: '⛈️', color: '#9B8CFF' },
-        { id: 'warm', label: 'Warm', emoji: '🌤️', color: '#F3C68F' }
+        { id: 'sunny', label: 'Sunny', emoji: '☀️', color: '#F3C68F' }
       ];
 
       const ATMOSPHERE_DEFS = ['Freezing', 'Cold', 'Crisp', 'Mild', 'Warm', 'Hot'];
 
       const WEATHER_COMBO_VISITORS = {
+        'snow+Freezing': { id: 'snowman', name: 'Cozy Snowman', emoji: '⛄', msg: 'Brr, stay warm inside! 🧣' },
         'freezing+Freezing': { id: 'snowman', name: 'Cozy Snowman', emoji: '⛄', msg: 'Brr, stay warm inside! 🧣' },
         'rain+Cold': { id: 'umbrella_frog', name: 'Umbrella Frog', emoji: '🐸', msg: 'Rainy days are for cozy naps.' },
+        'sunny+Warm': { id: 'bumblebee', name: 'Honey Bee', emoji: '🐝', msg: 'Soaking up a gentle golden ray.' },
         'warm+Warm': { id: 'bumblebee', name: 'Honey Bee', emoji: '🐝', msg: 'Soaking up a gentle golden ray.' },
+        'sunny+Hot': { id: 'gecko', name: 'Sunlit Gecko', emoji: '🦎', msg: 'Basking in the warm glow!' },
         'warm+Hot': { id: 'gecko', name: 'Sunlit Gecko', emoji: '🦎', msg: 'Basking in the warm glow!' },
         'breezy+Crisp': { id: 'leaf_sprite', name: 'Leaf Sprite', emoji: '🍁', msg: 'Fresh breeze, clear mind.' },
         'storm+Mild': { id: 'cloud_puff', name: 'Cloud Puff', emoji: '☁️', msg: 'Safe and snug while it storms.' },
@@ -1541,7 +1608,28 @@
         { id: 'down', label: 'Down', emoji: '🌧️', tough: true }
       ];
 
-      const BODY_TRIGGERS = ['Jaw tension', 'Headache', 'Low light', 'Hungry', 'Overstimulated'];
+      const BODY_TRIGGERS = ['Jaw tension', 'Headache', 'Eye strain', 'Hungry', 'Overstimulated'];
+
+      const WIND_DOWN_CUES = [
+        { id: 'lights_low', label: 'Lights Low', emoji: '🕯️' },
+        { id: 'cozy_up', label: 'Cozy Up', emoji: '🧣' },
+        { id: 'sip_water', label: 'Sip Water', emoji: '💧' }
+      ];
+
+      const THEME_TINTS = [
+        { id: 'lavender', label: 'Midnight Lavender', swatch: '#B8A9FF' },
+        { id: 'matcha', label: 'Matcha Moss', swatch: '#9FD3B8' },
+        { id: 'hearth', label: 'Hearth Amber', swatch: '#F3C68F' },
+        { id: 'slate', label: 'Rainy Slate', swatch: '#8BB8E8' }
+      ];
+
+      const GROUNDING_STEPS = [
+        '5 • Notice five calm colors or shapes around you right now.',
+        '4 • Feel four physical things touching you (blanket, chair, floor, clothes).',
+        '3 • Listen for three quiet sounds nearby or in the distance.',
+        '2 • Take two slow breaths and notice any scent or coolness in the air.',
+        '1 • Name one small thing that feels safe or okay in this moment.'
+      ];
 
       const LITTLE_WINS_POOL = [
         'Unclench jaw & drop shoulders',
@@ -1610,11 +1698,6 @@
         { id: 'treat_milk', name: 'Oat Milk Sip', emoji: '🥛', cost: 4, amount: 1, xp: 12, desc: 'Soothing bedtime sip (+12 XP if unlocked)' }
       ];
 
-      function getActiveWeatherVisitor() {
-        const key = `${state.weather}+${state.atmosphere}`;
-        return WEATHER_COMBO_VISITORS[key] || null;
-      }
-
       const SHOP_TOYS = [
         { id: 'yarn_ball', name: 'Yarn Ball', emoji: '🧶', cost: 18, desc: 'A soft yarn ball for your companions' },
         { id: 'cedar_bell', name: 'Cedar Bell', emoji: '🔔', cost: 22, desc: 'A gentle chime for cozy evenings' },
@@ -1622,19 +1705,35 @@
         { id: 'lantern_charm', name: 'Lantern Charm', emoji: '🏮', cost: 28, desc: 'Warm glowing charm for late nights' }
       ];
 
+      // 12 redesigned die-cut SVG stickers
+      const STICKER_SVGS = {
+        st_matcha: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow"><defs><linearGradient id="mCup" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#E6DCCB"/></linearGradient><linearGradient id="mTea" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#B9E4C5"/><stop offset="100%" stop-color="#6FA884"/></linearGradient></defs><path d="M12 22 C12 16 48 16 48 22 L45 48 C44 55 16 55 15 48 Z" fill="#F8F3EA" stroke="#F8F3EA" stroke-width="5" stroke-linejoin="round"/><path d="M46 26 C56 26 56 41 45 41" fill="none" stroke="#F8F3EA" stroke-width="6" stroke-linecap="round"/><path d="M45 27 C53 27 53 39 44 39" fill="none" stroke="#CFC4B4" stroke-width="3" stroke-linecap="round"/><path d="M15 24 L45 24 L43 46 C42 52 18 52 17 46 Z" fill="url(#mCup)" stroke="#5A4B42" stroke-width="1.8"/><ellipse cx="30" cy="24" rx="15" ry="4.5" fill="url(#mTea)" stroke="#5A4B42" stroke-width="1.6"/><path d="M25 23.5 C27 21 30 22.5 30 24.5 C30 22.5 33 21 35 23.5 C33 26.5 30 27 30 27 C30 27 27 26.5 25 23.5 Z" fill="#FFFDF8"/><path d="M24 14 Q22 10 25 7 M31 13 Q29 9 32 6 M37 15 Q35 11 38 8" stroke="#E8DFD1" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>`,
+        st_cat: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow"><defs><linearGradient id="cFur" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#53576B"/><stop offset="100%" stop-color="#2D303E"/></linearGradient></defs><path d="M13 38 C13 24 22 16 33 17 C45 18 53 27 52 40 C51 49 42 52 31 52 C19 52 13 46 13 38 Z" fill="#F8F3EA" stroke="#F8F3EA" stroke-width="5"/><path d="M19 24 L23 14 L30 20 L38 20 L44 14 L47 24 C51 28 52 35 50 42 C48 48 40 50 31 50 C20 50 15 45 15 37 C15 31 17 27 19 24 Z" fill="url(#cFur)" stroke="#1E2029" stroke-width="1.6"/><polygon points="22,22 24,16 28,20" fill="#F2B8C6"/><polygon points="44,22 43,16 39,20" fill="#F2B8C6"/><path d="M24 31 Q27 34 30 31 M36 31 Q39 34 42 31" stroke="#F5EFE6" stroke-width="1.8" stroke-linecap="round" fill="none"/><ellipse cx="23" cy="35" rx="2.8" ry="1.6" fill="#F29CB0" opacity="0.6"/><ellipse cx="43" cy="35" rx="2.8" ry="1.6" fill="#F29CB0" opacity="0.6"/><path d="M31 34 L33 36 L35 34" stroke="#F2B8C6" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M46 43 C53 43 54 35 49 33" stroke="#3D4154" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`,
+        st_owl: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow"><defs><linearGradient id="oBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A68268"/><stop offset="100%" stop-color="#6B4F3B"/></linearGradient></defs><path d="M16 22 C16 12 48 12 48 22 L50 45 C50 53 14 53 14 45 Z" fill="#F8F3EA" stroke="#F8F3EA" stroke-width="5"/><path d="M18 22 L22 14 L29 18 L35 18 L42 14 L46 22 C49 28 49 41 46 47 C43 51 21 51 18 47 C15 41 15 28 18 22 Z" fill="url(#oBody)" stroke="#3D2B22" stroke-width="1.6"/><ellipse cx="32" cy="40" rx="11" ry="9" fill="#EFE4D4"/><circle cx="25" cy="28" r="6" fill="#FFFDF8" stroke="#5A4638" stroke-width="1.5"/><circle cx="39" cy="28" r="6" fill="#FFFDF8" stroke="#5A4638" stroke-width="1.5"/><line x1="31" y1="28" x2="33" y2="28" stroke="#5A4638" stroke-width="1.6"/><circle cx="25" cy="28" r="2.5" fill="#2A2220"/><circle cx="39" cy="28" r="2.5" fill="#2A2220"/><polygon points="32,31 29.5,35 34.5,35" fill="#F3C68F"/><path d="M22 47 L32 44 L42 47 L42 53 L32 50 L22 53 Z" fill="#8C7CE6" stroke="#3D2B22" stroke-width="1.3"/></svg>`,
+        st_sprout: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow"><defs><linearGradient id="sCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D7E6FF"/><stop offset="100%" stop-color="#8FAFE0"/></linearGradient></defs><path d="M14 29 C10 29 10 19 18 18 C20 11 33 10 38 15 C45 14 52 20 50 28 C53 29 53 35 46 35 L16 35 Z" fill="#F8F3EA" stroke="#F8F3EA" stroke-width="5"/><path d="M16 33 C12 33 12 22 19 21 C21 14 33 13 38 18 C45 17 50 22 49 28 C51 30 50 33 46 33 Z" fill="url(#sCloud)" stroke="#4A5D7A" stroke-width="1.6"/><path d="M23 37 L21 42 M32 37 L30 42 M41 37 L39 42" stroke="#7BB6FF" stroke-width="2" stroke-linecap="round"/><path d="M32 54 L32 45" stroke="#5A8F6B" stroke-width="2.4" stroke-linecap="round"/><path d="M32 47 C26 46 23 41 25 39 C29 39 32 43 32 47 Z" fill="#9FD3B8" stroke="#456E55" stroke-width="1.3"/><path d="M32 46 C38 45 41 40 39 38 C35 38 32 42 32 46 Z" fill="#7AC29E" stroke="#456E55" stroke-width="1.3"/></svg>`,
+        st_terrarium: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow"><defs><linearGradient id="tGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DDF2FF" stop-opacity="0.9"/><stop offset="100%" stop-color="#A8CBE0" stop-opacity="0.55"/></linearGradient></defs><polygon points="32,8 52,24 46,54 18,54 12,24" fill="#F8F3EA" stroke="#F8F3EA" stroke-width="5" stroke-linejoin="round"/><polygon points="32,10 50,25 45,52 19,52 14,25" fill="url(#tGlass)" stroke="#6C7D8C" stroke-width="1.8" stroke-linejoin="round"/><path d="M18 45 L46 45 L45 52 L19 52 Z" fill="#6E5242"/><ellipse cx="32" cy="45" rx="13" ry="3.2" fill="#8AB88E"/><path d="M26 44 C22 36 26 28 31 32 C32 25 38 26 37 34 C41 31 43 38 38 44 Z" fill="#6FA884" stroke="#3F664E" stroke-width="1.3"/><circle cx="32" cy="24" r="2.2" fill="#F3C68F"/></svg>`,
+        st_lantern: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow"><defs><radialGradient id="lGlow" cx="50%" cy="55%" r="50%"><stop offset="0%" stop-color="#FFF5C2"/><stop offset="60%" stop-color="#F3C68F"/><stop offset="100%" stop-color="#C97C42"/></radialGradient></defs><rect x="17" y="13" width="30" height="42" rx="10" fill="#F8F3EA" stroke="#F8F3EA" stroke-width="5"/><path d="M25 16 C25 9 39 9 39 16" fill="none" stroke="#8C6747" stroke-width="2.5"/><rect x="20" y="16" width="24" height="5" rx="2" fill="#7D5C43"/><rect x="21" y="21" width="22" height="27" rx="5" fill="url(#lGlow)" stroke="#5E4431" stroke-width="1.8"/><path d="M32 28 C29 33 29 38 32 41 C35 38 35 33 32 28 Z" fill="#FFFDF5"/><rect x="18" y="48" width="28" height="6" rx="2.5" fill="#7D5C43" stroke="#4D3727" stroke-width="1.4"/></svg>`,
+        st_moth: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow"><defs><linearGradient id="lmWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D7F2E2"/><stop offset="100%" stop-color="#87C9A8"/></linearGradient></defs><path d="M32 18 C22 10 8 15 10 28 C12 37 22 41 26 42 C24 49 27 55 30 53 L32 46 L34 53 C37 55 40 49 38 42 C42 41 52 37 54 28 C56 15 42 10 32 18 Z" fill="#F8F3EA" stroke="#F8F3EA" stroke-width="5"/><path d="M32 21 C23 13 11 17 12 28 C13 36 22 39 27 40 C26 47 28 52 30 50 L32 43 L34 50 C36 52 38 47 37 40 C42 39 51 36 52 28 C53 17 41 13 32 21 Z" fill="url(#lmWing)" stroke="#49755F" stroke-width="1.5"/><circle cx="21" cy="27" r="2.6" fill="#F3C68F" stroke="#5E4A35" stroke-width="1"/><circle cx="43" cy="27" r="2.6" fill="#F3C68F" stroke="#5E4A35" stroke-width="1"/><ellipse cx="32" cy="31" rx="3" ry="9" fill="#FFFDF8" stroke="#5A4E5E" stroke-width="1.3"/><path d="M30 22 Q26 16 24 17 M34 22 Q38 16 40 17" stroke="#F3C68F" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>`,
+        st_fox: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow"><defs><linearGradient id="fCoat" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F29B6B"/><stop offset="100%" stop-color="#C9653B"/></linearGradient></defs><circle cx="32" cy="34" r="21" fill="#F8F3EA" stroke="#F8F3EA" stroke-width="4"/><path d="M16 38 C16 24 27 17 38 19 C48 21 52 30 50 40 C48 49 38 52 29 51 C20 50 16 45 16 38 Z" fill="url(#fCoat)" stroke="#6B3420" stroke-width="1.6"/><polygon points="20,23 23,13 30,20" fill="#D97348" stroke="#6B3420" stroke-width="1.4"/><polygon points="36,19 42,13 44,23" fill="#D97348" stroke="#6B3420" stroke-width="1.4"/><path d="M18 42 C24 47 36 47 44 41 C45 48 35 52 25 50 C19 49 17 45 18 42 Z" fill="#FFF8EE"/><path d="M25 30 Q28 32 30 30 M35 30 Q38 32 40 30" stroke="#4D2418" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="32.5" cy="34" r="1.8" fill="#3B1D14"/></svg>`,
+        st_teapot: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow"><defs><linearGradient id="tpGlaze" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D7CCFF"/><stop offset="100%" stop-color="#8C7CE6"/></linearGradient></defs><circle cx="33" cy="36" r="18" fill="#F8F3EA" stroke="#F8F3EA" stroke-width="5"/><path d="M16 33 C10 31 9 25 14 23 L20 29" fill="none" stroke="#F8F3EA" stroke-width="6" stroke-linecap="round"/><path d="M17 34 C11 32 10 26 14 24" fill="none" stroke="#9B8CF2" stroke-width="3.5" stroke-linecap="round"/><path d="M47 28 C55 28 55 43 46 43" fill="none" stroke="#8C7CE6" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="33" cy="37" rx="16" ry="14" fill="url(#tpGlaze)" stroke="#473E73" stroke-width="1.7"/><ellipse cx="33" cy="23" rx="9" ry="3.5" fill="#EDE6FF" stroke="#473E73" stroke-width="1.5"/><circle cx="33" cy="18.5" r="2.6" fill="#F3C68F" stroke="#473E73" stroke-width="1.3"/><path d="M28 38 C30 33 36 33 38 38 C35 41 31 41 28 38 Z" fill="#9FD3B8" stroke="#473E73" stroke-width="1.1"/></svg>`,
+        st_sweater: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow"><defs><linearGradient id="swWool" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8B09A"/><stop offset="100%" stop-color="#C47C66"/></linearGradient></defs><path d="M22 14 L42 14 L54 25 L48 34 L44 30 L44 52 L20 52 L20 30 L16 34 L10 25 Z" fill="#F8F3EA" stroke="#F8F3EA" stroke-width="5" stroke-linejoin="round"/><path d="M23 16 L41 16 L52 26 L47 33 L43 29 L43 50 L21 50 L21 29 L17 33 L12 26 Z" fill="url(#swWool)" stroke="#6B3E31" stroke-width="1.6" stroke-linejoin="round"/><path d="M26 16 Q32 22 38 16" fill="none" stroke="#FFF4EB" stroke-width="2.4" stroke-linecap="round"/><path d="M22 33 L42 33 M22 39 L42 39" stroke="#FFF4EB" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/></svg>`,
+        st_mushrooms: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow"><defs><linearGradient id="muCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E87A7A"/><stop offset="100%" stop-color="#B84B4B"/></linearGradient></defs><path d="M12 34 C12 18 44 16 44 34 L36 36 L36 52 L20 52 L20 36 Z" fill="#F8F3EA" stroke="#F8F3EA" stroke-width="5"/><rect x="23" y="32" width="10" height="19" rx="4" fill="#F5EBDD" stroke="#5E4B3E" stroke-width="1.5"/><path d="M13 33 C13 18 43 18 43 33 Z" fill="url(#muCap)" stroke="#5E2828" stroke-width="1.6"/><circle cx="22" cy="26" r="2.6" fill="#FFF8EE"/><circle cx="32" cy="24" r="2" fill="#FFF8EE"/><circle cx="36" cy="29" r="1.8" fill="#FFF8EE"/><rect x="42" y="40" width="6.5" height="11" rx="3" fill="#F5EBDD" stroke="#5E4B3E" stroke-width="1.4"/><path d="M36 42 C36 33 54 33 54 42 Z" fill="#F3C68F" stroke="#6E4E2E" stroke-width="1.5"/><circle cx="45" cy="38" r="1.6" fill="#FFF8EE"/></svg>`,
+        st_starjar: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow"><defs><linearGradient id="sjBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3A3566"/><stop offset="100%" stop-color="#1E1C38"/></linearGradient></defs><rect x="17" y="12" width="30" height="42" rx="10" fill="#F8F3EA" stroke="#F8F3EA" stroke-width="5"/><rect x="23" y="13" width="18" height="6" rx="2" fill="#C49A6C" stroke="#5E432C" stroke-width="1.4"/><rect x="19" y="19" width="26" height="33" rx="8" fill="url(#sjBg)" stroke="#9DA6CC" stroke-width="1.8"/><polygon points="32,26 33.8,31 39,31.2 34.8,34.2 36.2,39 32,36 27.8,39 29.2,34.2 25,31.2 30.2,31" fill="#FDE68A"/><circle cx="25" cy="43" r="1.6" fill="#B8A9FF"/><circle cx="39" cy="42" r="1.4" fill="#9FD3B8"/><circle cx="36" cy="25" r="1.2" fill="#FFFDF8"/></svg>`
+      };
+
       const SHOP_STICKERS = [
-        { id: 'st_moon', emoji: '🌙', name: 'Crescent', cost: 0 },
-        { id: 'st_tea', emoji: '🍵', name: 'Warm Tea', cost: 0 },
-        { id: 'st_sparkle', emoji: '✨', name: 'Sparkle', cost: 0 },
-        { id: 'st_rain', emoji: '🌧️', name: 'Soft Rain', cost: 0 },
-        { id: 'st_leaf', emoji: '🍃', name: 'Breeze', cost: 5 },
-        { id: 'st_candle', emoji: '🕯️', name: 'Candle', cost: 6 },
-        { id: 'st_book', emoji: '📖', name: 'Open Book', cost: 6 },
-        { id: 'st_flower', emoji: '🌸', name: 'Blossom', cost: 7 },
-        { id: 'st_moth', emoji: '🦋', name: 'Luna Moth', cost: 10 },
-        { id: 'st_heart', emoji: '🤍', name: 'Soft Heart', cost: 5 },
-        { id: 'st_star', emoji: '⭐', name: 'Gold Star', cost: 6 },
-        { id: 'st_cloud', emoji: '☁️', name: 'Cloud', cost: 5 }
+        { id: 'st_matcha', name: 'Matcha Latte', cost: 0 },
+        { id: 'st_cat', name: 'Sleeping Cat', cost: 0 },
+        { id: 'st_owl', name: 'Reading Owl', cost: 0 },
+        { id: 'st_sprout', name: 'Rain & Sprout', cost: 0 },
+        { id: 'st_terrarium', name: 'Cozy Terrarium', cost: 5 },
+        { id: 'st_lantern', name: 'Brass Lantern', cost: 6 },
+        { id: 'st_moth', name: 'Luna Moth', cost: 8 },
+        { id: 'st_fox', name: 'Curled Fox', cost: 7 },
+        { id: 'st_teapot', name: 'Botanical Teapot', cost: 6 },
+        { id: 'st_sweater', name: 'Knit Sweater', cost: 5 },
+        { id: 'st_mushrooms', name: 'Forest Mushrooms', cost: 6 },
+        { id: 'st_starjar', name: 'Starlight Jar', cost: 8 }
       ];
 
       const POSTCARD_DEFS = [
@@ -1672,10 +1771,12 @@
 
       const DEFAULT_STATE = {
         mode: 'nightshift',
+        themeTint: 'lavender',
         sleepVeil: false,
         lowStim: false,
         coins: 0,
         lastDayKey: '',
+        lastSavedAt: '',
         weather: '',
         tempNote: '',
         atmosphere: '',
@@ -1689,18 +1790,25 @@
           { id: 'w3', text: 'Take a slow breath', done: false, rewardedDay: '' }
         ],
         restStatus: '',
+        napLogged: false,
         napRewardedDay: '',
+        windDown: [],
         teaCount: 0,
         coffeeCount: 0,
         bodyTriggers: [],
         customBodyChecks: [],
+        careLabels: ['Meds', 'Vitamins', 'Stretch'],
+        careChecks: {},
         waterCups: 0,
         books: [],
         activeBookId: null,
         chaptersToday: 0,
         dailyPhoto: '',
+        parkedTasks: [],
         stickers: [],
-        ownedStickers: ['🌙', '🍵', '✨', '🌧️'],
+        ownedStickers: ['st_matcha', 'st_cat', 'st_owl', 'st_sprout'],
+        customStickers: [],
+        customStickerBuyMode: true,
         ownedToys: [],
         activeToys: [],
         dailyNote: '',
@@ -1717,7 +1825,7 @@
         petNicknames: { kitten: '', owl: '', puppy: '', luna_moth: '' },
         unlockedPostcards: [],
         unseenPostcards: false,
-        cloud: { supabaseUrl: '', supabaseKey: '', driveClientId: '' }
+        cloud: { supabaseUrl: CLOUD_CONFIG.SUPABASE_URL, supabaseKey: CLOUD_CONFIG.SUPABASE_ANON_KEY, driveClientId: CLOUD_CONFIG.GOOGLE_CLIENT_ID }
       };
 
       function getDayKey(mode, now = new Date()) {
@@ -1745,20 +1853,46 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return structuredClone(DEFAULT_STATE);
           const parsed = JSON.parse(raw);
-          return { ...structuredClone(DEFAULT_STATE), ...parsed };
+          const merged = { ...structuredClone(DEFAULT_STATE), ...parsed };
+          // Migrate legacy weather IDs
+          if (merged.weather === 'freezing') merged.weather = 'snow';
+          if (merged.weather === 'warm') merged.weather = 'sunny';
+          // Migrate legacy emoji stickers if any
+          if (Array.isArray(merged.ownedStickers)) {
+            const legacyMap = { '🌙': 'st_starjar', '🍵': 'st_matcha', '✨': 'st_moth', '🌧️': 'st_sprout' };
+            merged.ownedStickers = [...new Set(merged.ownedStickers.map(id => legacyMap[id] || id))];
+          }
+          return merged;
         } catch {
           return structuredClone(DEFAULT_STATE);
         }
       }
 
-      let selectedDayKey = getDayKey(loadState().mode);
-
       let state = loadState();
+      let selectedDayKey = getDayKey(state.mode);
       let selectedVentEmotion = '';
       let toastTimer = null;
-      let roamInterval = null;
       let roamTickTimer = null;
+      let shootingStarTimer = null;
+      let breathInterval = null;
+      let softTimerInterval = null;
+      let softTimerEnd = 0;
+      let softTimerDurationMs = 0;
+      let groundingIndex = 0;
+      let calViewYear = new Date().getFullYear();
+      let calViewMonth = new Date().getMonth();
+      let pendingPhotoFile = null;
+      let driveAccessToken = '';
+      let supabaseClient = null;
+      let currentUser = null;
       const roamNodes = new Map();
+
+      const DAY_FIELDS = [
+        'weather', 'tempNote', 'atmosphere', 'moods', 'moodRewardedDay', 'spoons', 'wins',
+        'restStatus', 'napLogged', 'napRewardedDay', 'windDown', 'teaCount', 'coffeeCount',
+        'bodyTriggers', 'customBodyChecks', 'careChecks', 'waterCups', 'chaptersToday',
+        'dailyPhoto', 'dailyNote'
+      ];
 
       function createBlankDayEntry(dayKey) {
         return {
@@ -1766,25 +1900,24 @@
           tempNote: '',
           atmosphere: '',
           moods: [],
+          moodRewardedDay: '',
           spoons: 0,
           wins: getDailyWinsForKey(dayKey),
           restStatus: '',
+          napLogged: false,
+          napRewardedDay: '',
+          windDown: [],
           teaCount: 0,
           coffeeCount: 0,
           bodyTriggers: [],
           customBodyChecks: [],
+          careChecks: {},
           waterCups: 0,
           chaptersToday: 0,
           dailyPhoto: '',
           dailyNote: ''
         };
       }
-
-      const DAY_FIELDS = [
-        'weather', 'tempNote', 'atmosphere', 'moods', 'spoons', 'wins',
-        'restStatus', 'teaCount', 'coffeeCount', 'bodyTriggers',
-        'customBodyChecks', 'waterCups', 'chaptersToday', 'dailyPhoto', 'dailyNote'
-      ];
 
       function stashCurrentDayEntry(dayKey) {
         state.dailyEntries = state.dailyEntries || {};
@@ -1798,7 +1931,7 @@
       function applyDayEntry(dayKey) {
         state.dailyEntries = state.dailyEntries || {};
         const existing = state.dailyEntries[dayKey];
-        const source = existing ? existing : createBlankDayEntry(dayKey);
+        const source = existing ? { ...createBlankDayEntry(dayKey), ...existing } : createBlankDayEntry(dayKey);
         DAY_FIELDS.forEach(k => {
           state[k] = structuredClone(source[k]);
         });
@@ -1816,10 +1949,114 @@
       function saveState() {
         try {
           stashCurrentDayEntry(selectedDayKey);
+          state.lastSavedAt = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const lbl = document.getElementById('last-saved-label');
+          if (lbl) lbl.textContent = `Last saved: ${state.lastSavedAt}${currentUser ? ' • Cloud' : ' • Local'}`;
         } catch {
-          // Ignore storage quota/private-mode errors
+          // Ignore storage quota errors
         }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast-pill');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'pointer-events-none');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), 2200);
+      }
+
+      function getAllStickers() {
+        const custom = Array.isArray(state.customStickers) ? state.customStickers : [];
+        return [...SHOP_STICKERS, ...custom];
+      }
+
+      function getStickerHtml(stickerId, sizeClass = 'w-11 h-11') {
+        if (STICKER_SVGS[stickerId]) {
+          return `<div class="${sizeClass} flex items-center justify-center pointer-events-none">${STICKER_SVGS[stickerId]}</div>`;
+        }
+        const custom = (state.customStickers || []).find(s => s.id === stickerId);
+        if (custom && custom.dataUrl) {
+          return `<img src="${custom.dataUrl}" alt="${custom.name || 'Sticker'}" class="${sizeClass} object-contain rounded-lg pointer-events-none drop-shadow" />`;
+        }
+        return `<span class="text-2xl leading-none pointer-events-none">${stickerId}</span>`;
+      }
+
+      function getActiveWeatherVisitor() {
+        const key = `${state.weather}+${state.atmosphere}`;
+        return WEATHER_COMBO_VISITORS[key] || null;
+      }
+
+      function isUnlocked(petId) {
+        const def = COMPANION_DEFS.find(c => c.id === petId);
+        if (def && def.tempVisitor) return false;
+        return (state.visitDays?.[petId] || []).length >= 7;
+      }
+
+      function isVisitingToday(petId) {
+        const def = COMPANION_DEFS.find(c => c.id === petId);
+        if (def && def.tempVisitor) {
+          const activeVisitor = getActiveWeatherVisitor();
+          return Boolean(activeVisitor && activeVisitor.id === petId);
+        }
+        const dk = getDayKey(state.mode);
+        const days = state.visitDays?.[petId] || [];
+        return days.includes(dk) || (petId === 'luna_moth' && state.spoons === 5);
+      }
+
+      function getVisibleCompanions() {
+        return COMPANION_DEFS.filter(c => isUnlocked(c.id) || isVisitingToday(c.id));
+      }
+
+      function recordVisit(petId) {
+        const dk = getDayKey(state.mode);
+        state.visitDays[petId] = state.visitDays[petId] || [];
+        if (!state.visitDays[petId].includes(dk)) state.visitDays[petId].push(dk);
+        if (!state.selectedPet) state.selectedPet = petId;
+        saveState();
+      }
+
+      function revokeVisitToday(petId) {
+        const dk = getDayKey(state.mode);
+        const days = state.visitDays?.[petId] || [];
+        if (days.includes(dk)) {
+          state.visitDays[petId] = days.filter(d => d !== dk);
+        }
+        if (state.selectedPet === petId && !isUnlocked(petId) && !isVisitingToday(petId)) {
+          const remaining = getVisibleCompanions();
+          state.selectedPet = remaining[0]?.id || null;
+        }
+        saveState();
+      }
+
+      function triggerComfortReaction(message) {
+        const visible = getVisibleCompanions();
+        if (!visible.length) {
+          const modal = document.getElementById('comfort-modal');
+          const txt = document.getElementById('comfort-modal-text');
+          if (txt) txt.textContent = message;
+          modal?.classList.remove('hidden');
+          return;
+        }
+        const pet = visible.find(c => c.id === state.selectedPet) || visible[0];
+        const overlay = document.getElementById('companion-comfort-overlay');
+        const tongueLayer = document.getElementById('tongue-sweep-layer');
+        document.getElementById('comfort-pet-emoji').textContent = pet.emoji;
+        document.getElementById('comfort-pet-name').textContent = state.petNicknames[pet.id] || pet.name;
+        document.getElementById('comfort-pet-msg').textContent = message;
+
+        tongueLayer.classList.add('hidden');
+        if (pet.canTongue && !state.sleepVeil && !state.lowStim) {
+          tongueLayer.classList.remove('hidden');
+          const anim = tongueLayer.firstElementChild;
+          anim.style.animation = 'none';
+          void anim.offsetWidth;
+          anim.style.animation = '';
+        }
+        overlay.classList.remove('hidden');
+        clearTimeout(window.__comfortOverlayTimer);
+        window.__comfortOverlayTimer = setTimeout(() => overlay.classList.add('hidden'), 1850);
       }
 
       function checkPostcards() {
@@ -1850,11 +2087,10 @@
       }
 
       function renderPostcardsModal() {
-        const list = document.getElementById('postcards-stationery-list') || document.getElementById('postcards-list');
+        const list = document.getElementById('postcards-stationery-list');
         if (!list) return;
         list.innerHTML = '';
         const unlocked = Array.isArray(state.unlockedPostcards) ? state.unlockedPostcards : [];
-
         POSTCARD_DEFS.forEach(card => {
           const owned = unlocked.includes(card.id);
           const el = document.createElement('article');
@@ -1865,9 +2101,7 @@
               <div class="p-4 sm:p-5 space-y-3">
                 <div class="flex items-start justify-between gap-3">
                   <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-14 h-14 rounded-lg bg-[#E9DAC1] border border-[#8A715A]/30 flex items-center justify-center text-3xl shadow-inner shrink-0">
-                      ${card.emoji}
-                    </div>
+                    <div class="w-14 h-14 rounded-lg bg-[#E9DAC1] border border-[#8A715A]/30 flex items-center justify-center text-3xl shadow-inner shrink-0">${card.emoji}</div>
                     <div class="min-w-0">
                       <p class="text-[9px] uppercase tracking-[0.2em] text-[#7A614E]">Post Card • ${card.location}</p>
                       <h3 class="font-serif text-base font-semibold text-[#3B2F26] leading-snug">${card.sender}</h3>
@@ -1882,11 +2116,8 @@
                     <span class="postcard-postmark px-2 py-0.5 rounded-full text-[8px] uppercase">${selectedDayKey}</span>
                   </div>
                 </div>
-
                 <div class="border-t border-[#7A614E]/25 pt-3 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
-                  <p class="sm:col-span-8 font-serif italic text-[13px] leading-relaxed text-[#3B2F26]">
-                    "${card.message}"
-                  </p>
+                  <p class="sm:col-span-8 font-serif italic text-[13px] leading-relaxed text-[#3B2F26]">"${card.message}"</p>
                   <div class="sm:col-span-4 sm:border-l sm:border-[#7A614E]/25 sm:pl-3 space-y-2 text-[10px] text-[#6B5443]">
                     <p class="uppercase tracking-wider text-[8px] opacity-75">To:</p>
                     <p class="font-serif font-medium text-[#3B2F26] border-b border-[#7A614E]/25 pb-1">SoftDays Keeper</p>
@@ -1900,9 +2131,7 @@
             el.className = 'rounded-xl bg-[#2A2420]/80 border border-dashed border-[#C7B8A5]/25 p-4 flex items-center justify-between gap-3 opacity-75';
             el.innerHTML = `
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-lg bg-[#1C1815] border border-white/10 flex items-center justify-center text-2xl grayscale opacity-70">
-                  ${card.emoji}
-                </div>
+                <div class="w-11 h-11 rounded-lg bg-[#1C1815] border border-white/10 flex items-center justify-center text-2xl grayscale opacity-70">${card.emoji}</div>
                 <div>
                   <p class="font-serif text-sm text-[#E6D9C7]">Undelivered Postcard</p>
                   <p class="text-[10px] text-[#A89885]">Milestone: ${card.condition}</p>
@@ -1915,9 +2144,10 @@
         });
       }
 
+      // Roaming Companions + Playful Toy Micro-Interactions
       function getPageBounds() {
         const shell = document.getElementById('planner-shell');
-        const rect = shell ? shell.getBoundingClientRect() : { left: 16, right: window.innerWidth - 16, width: window.innerWidth - 32 };
+        const rect = shell ? shell.getBoundingClientRect() : { left: 16, right: window.innerWidth - 16 };
         const minX = Math.max(8, rect.left + 8);
         const maxX = Math.max(minX + 40, Math.min(window.innerWidth - 44, rect.right - 44));
         const docHeight = Math.max(document.documentElement.scrollHeight, window.innerHeight);
@@ -1972,16 +2202,14 @@
           if (roamNodes.has(c.id)) return;
           const el = document.createElement('button');
           el.type = 'button';
-          el.className = `roaming-pet ${c.id === 'luna_moth' || c.id === 'daydream_butterfly' ? 'is-moth' : ''}`;
+          el.className = `roaming-pet ${c.id === 'luna_moth' || c.id === 'daydream_butterfly' ? 'is-moth' : 'is-stepping'}`;
           el.setAttribute('aria-label', c.name);
 
           const bubble = document.createElement('span');
           bubble.className = 'roaming-bubble';
-
           const inner = document.createElement('span');
           inner.className = 'roaming-pet-inner';
           inner.textContent = c.emoji;
-
           el.append(bubble, inner);
 
           const x = minX + Math.random() * Math.max(20, maxX - minX);
@@ -2000,12 +2228,38 @@
           roamTickTimer = setInterval(() => {
             if (!state.roamingEnabled || state.sleepVeil || state.lowStim) return;
             const b = getPageBounds();
-            roamNodes.forEach(entry => {
+            const activeToys = Array.isArray(state.activeToys) ? state.activeToys : [];
+            roamNodes.forEach((entry, petId) => {
+              entry.el.classList.remove('is-napping', 'is-bapping');
+              // Occasionally walk up to an active toy to bat it or nap beside it
+              if (activeToys.length > 0 && Math.random() < 0.35) {
+                const toyIdx = Math.floor(Math.random() * activeToys.length);
+                const toy = activeToys[toyIdx];
+                entry.x = Math.max(b.minX, Math.min(b.maxX, toy.x - 24));
+                entry.y = Math.max(b.minY, Math.min(b.maxY, toy.y));
+                entry.el.style.transform = `translate3d(${Math.round(entry.x)}px, ${Math.round(entry.y)}px, 0)`;
+                setTimeout(() => {
+                  if (!roamNodes.has(petId)) return;
+                  if (Math.random() < 0.55) {
+                    entry.el.classList.add('is-bapping');
+                    showPetBubble(petId, 'bap! 🐾');
+                    const newToyX = Math.max(16, Math.min(window.innerWidth - 48, toy.x + (Math.random() < 0.5 ? -36 : 36)));
+                    toy.x = Math.round(newToyX);
+                    saveState();
+                    renderPageProps();
+                    setTimeout(() => entry.el.classList.remove('is-bapping'), 900);
+                  } else {
+                    entry.el.classList.add('is-napping');
+                    showPetBubble(petId, 'zZz cozy...');
+                  }
+                }, 2600);
+                return;
+              }
               entry.x = b.minX + Math.random() * Math.max(20, b.maxX - b.minX);
               entry.y = b.minY + Math.random() * Math.max(20, b.maxY - b.minY);
               entry.el.style.transform = `translate3d(${Math.round(entry.x)}px, ${Math.round(entry.y)}px, 0)`;
             });
-          }, 4200);
+          }, 4500);
         }
       }
 
@@ -2035,90 +2289,43 @@
       }
       reconcileRollover();
 
-      function showToast(msg) {
-        const el = document.getElementById('toast-pill');
-        el.textContent = msg;
-        el.classList.remove('opacity-0', 'pointer-events-none');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), 2200);
-      }
-
-      function isUnlocked(petId) {
-        const def = COMPANION_DEFS.find(c => c.id === petId);
-        if (def && def.tempVisitor) return false;
-        return (state.visitDays?.[petId] || []).length >= 7;
-      }
-
-      function isVisitingToday(petId) {
-        const def = COMPANION_DEFS.find(c => c.id === petId);
-        if (def && def.tempVisitor) {
-          const activeVisitor = getActiveWeatherVisitor();
-          return Boolean(activeVisitor && activeVisitor.id === petId);
+      // Theme tint application
+      function applyThemeTint() {
+        const tint = state.themeTint || 'lavender';
+        if (tint === 'lavender') {
+          document.body.removeAttribute('data-tint');
+        } else {
+          document.body.setAttribute('data-tint', tint);
         }
-        const dk = getDayKey(state.mode);
-        const days = state.visitDays?.[petId] || [];
-        return days.includes(dk) || (petId === 'luna_moth' && state.spoons === 5);
       }
 
-      function getVisibleCompanions() {
-        return COMPANION_DEFS.filter(c => isUnlocked(c.id) || isVisitingToday(c.id));
-      }
-
-      function recordVisit(petId) {
-        const dk = getDayKey(state.mode);
-        state.visitDays[petId] = state.visitDays[petId] || [];
-        if (!state.visitDays[petId].includes(dk)) state.visitDays[petId].push(dk);
-        if (!state.selectedPet) state.selectedPet = petId;
-        saveState();
-      }
-
-      function revokeVisitToday(petId) {
-        const dk = getDayKey(state.mode);
-        const days = state.visitDays?.[petId] || [];
-        if (days.includes(dk)) {
-          state.visitDays[petId] = days.filter(d => d !== dk);
-        }
-        if (state.selectedPet === petId && !isUnlocked(petId) && !isVisitingToday(petId)) {
-          const remaining = getVisibleCompanions();
-          state.selectedPet = remaining[0]?.id || null;
-        }
-        saveState();
-      }
-
-      function triggerComfortReaction(message) {
-        const visible = getVisibleCompanions();
-        if (!visible.length) {
-          emptyEl?.classList.remove('hidden');
-          stage?.classList.add('hidden');
-          return;
-        }
-        emptyEl?.classList.add('hidden');
-        stage?.classList.remove('hidden');
-        saveState();
-        renderCompanions();
-
-        const overlay = document.getElementById('companion-comfort-overlay');
-        const tongueLayer = document.getElementById('tongue-sweep-layer');
-        document.getElementById('comfort-pet-emoji').textContent = pet.emoji;
-        document.getElementById('comfort-pet-name').textContent = state.petNicknames[pet.id] || pet.name;
-        document.getElementById('comfort-pet-msg').textContent = message;
-
-        tongueLayer.classList.add('hidden');
-        if (pet.canTongue && !state.sleepVeil && !state.lowStim) {
-          tongueLayer.classList.remove('hidden');
-          const anim = tongueLayer.firstElementChild;
-          anim.style.animation = 'none';
-          void anim.offsetWidth;
-          anim.style.animation = '';
-        }
-
-        overlay.classList.remove('hidden');
-        clearTimeout(window.__comfortOverlayTimer);
-        window.__comfortOverlayTimer = setTimeout(() => overlay.classList.add('hidden'), 1850);
+      function renderThemeTints() {
+        const wrap = document.getElementById('theme-tint-pills');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        const current = state.themeTint || 'lavender';
+        THEME_TINTS.forEach(t => {
+          const active = current === t.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `px-2.5 py-2 rounded-xl border text-[11px] flex items-center gap-2 transition active:scale-95 ${
+            active ? 'bg-sd-elevated border-sd-accent/55 text-sd-text' : 'bg-sd-card border-white/10 text-sd-muted'
+          }`;
+          btn.innerHTML = `<span class="w-3 h-3 rounded-full shrink-0" style="background:${t.swatch}"></span><span class="truncate">${t.label}</span>`;
+          btn.addEventListener('click', () => {
+            state.themeTint = t.id;
+            saveState();
+            applyThemeTint();
+            renderThemeTints();
+            showToast(`Theme: ${t.label}`);
+          });
+          wrap.appendChild(btn);
+        });
       }
 
       function renderAmbientWeather() {
         const layer = document.getElementById('weather-layer');
+        if (!layer) return;
         layer.innerHTML = '';
         layer.classList.toggle('paused', state.sleepVeil || state.lowStim);
         if (state.sleepVeil || state.lowStim) return;
@@ -2138,11 +2345,10 @@
             flash.className = 'storm-flash';
             layer.appendChild(flash);
           }
-        } else if (state.weather === 'freezing') {
+        } else if (state.weather === 'snow' || state.weather === 'freezing') {
           const vignette = document.createElement('div');
           vignette.className = 'frost-vignette';
           layer.appendChild(vignette);
-
           for (let i = 0; i < 20; i++) {
             const f = document.createElement('div');
             f.className = 'frost-flake';
@@ -2158,10 +2364,8 @@
           for (let i = 0; i < 6; i++) {
             const shadow = document.createElement('div');
             shadow.className = 'cloud-shadow';
-            const w = 300 + Math.random() * 240;
-            const h = 130 + Math.random() * 100;
-            shadow.style.width = `${w}px`;
-            shadow.style.height = `${h}px`;
+            shadow.style.width = `${300 + Math.random() * 240}px`;
+            shadow.style.height = `${130 + Math.random() * 100}px`;
             shadow.style.top = `${5 + i * 16 + Math.random() * 6}%`;
             shadow.style.setProperty('--dur', `${18 + Math.random() * 10}s`);
             shadow.style.setProperty('--delay', `${-Math.random() * 18}s`);
@@ -2178,15 +2382,13 @@
             leaf.style.setProperty('--delay', `${-Math.random() * 10}s`);
             layer.appendChild(leaf);
           }
-        } else if (state.weather === 'warm') {
+        } else if (state.weather === 'sunny' || state.weather === 'warm') {
           const wash = document.createElement('div');
           wash.className = 'warm-wash';
           layer.appendChild(wash);
-
           const beam = document.createElement('div');
           beam.className = 'warm-sunbeam';
           layer.appendChild(beam);
-
           for (let i = 0; i < 16; i++) {
             const mote = document.createElement('div');
             mote.className = 'warm-mote';
@@ -2220,10 +2422,25 @@
         document.getElementById('mode-toggle-btn').textContent = isNight ? 'Night Shift' : 'Day Mode';
         document.getElementById('rollover-indicator').textContent = isNight ? '5 PM rollover' : '12 AM reset';
         document.getElementById('coins-label').textContent = String(state.coins);
-        const synced = Boolean(state.cloud.supabaseUrl && state.cloud.supabaseKey);
         const badge = document.getElementById('sync-status-badge');
-        badge.textContent = synced ? 'Synced' : 'Local';
-        document.getElementById('sleep-veil').classList.toggle('hidden-veil', !state.sleepVeil);
+        badge.textContent = currentUser ? 'Synced' : 'Local';
+
+        const veil = document.getElementById('sleep-veil');
+        veil.classList.toggle('hidden-veil', !state.sleepVeil);
+
+        // Companion Bedtime Tuck-In note inside Sleep Veil
+        const petNote = document.getElementById('sleep-veil-pet-note');
+        const visible = getVisibleCompanions();
+        if (petNote) {
+          if (state.sleepVeil && visible.length) {
+            const pet = visible.find(c => c.id === state.selectedPet) || visible[0];
+            const name = state.petNicknames[pet.id] || pet.name;
+            petNote.textContent = `${pet.emoji} ${name} curled up nearby to keep watch while you rest.`;
+            petNote.classList.remove('hidden');
+          } else {
+            petNote.classList.add('hidden');
+          }
+        }
 
         const todayKey = getDayKey(state.mode);
         const dayLabel = document.getElementById('selected-day-label');
@@ -2252,6 +2469,7 @@
             saveState();
             renderWeather();
             renderWater();
+            renderFieldEnvironment();
             renderAmbientWeather();
             renderCompanions();
             renderRoamingPets();
@@ -2285,7 +2503,8 @@
         const mosaic = document.getElementById('weather-mosaic');
         mosaic.innerHTML = '';
         state.mosaic.slice(-7).forEach(wid => {
-          const def = WEATHER_DEFS.find(w => w.id === wid);
+          const normalized = wid === 'freezing' ? 'snow' : wid === 'warm' ? 'sunny' : wid;
+          const def = WEATHER_DEFS.find(w => w.id === normalized);
           const dot = document.createElement('span');
           dot.className = 'w-4 h-4 rounded-full border border-white/15 flex items-center justify-center text-[9px]';
           dot.style.backgroundColor = def ? `${def.color}33` : 'rgba(255,255,255,0.04)';
@@ -2306,11 +2525,14 @@
           btn.addEventListener('click', () => {
             const turningOn = !active;
             state.moods = active ? state.moods.filter(x => x !== m.id) : [...state.moods, m.id];
-            const dk = getDayKey(state.mode);
-            if (state.moodRewardedDay !== dk) {
-              state.moodRewardedDay = dk;
+            if (state.moods.length > 0 && state.moodRewardedDay !== selectedDayKey) {
+              state.moodRewardedDay = selectedDayKey;
               state.coins += 3;
               showToast('+3 🪙 Mood check-in');
+            } else if (state.moods.length === 0 && state.moodRewardedDay === selectedDayKey) {
+              state.moodRewardedDay = '';
+              state.coins = Math.max(0, state.coins - 3);
+              showToast('-3 🪙 Mood cleared');
             }
             saveState();
             renderHeader();
@@ -2362,7 +2584,6 @@
       function renderWins() {
         const list = document.getElementById('wins-list');
         list.innerHTML = '';
-        const dk = getDayKey(state.mode);
         state.wins.forEach(w => {
           const row = document.createElement('button');
           row.type = 'button';
@@ -2370,11 +2591,16 @@
           row.innerHTML = `<span>${w.done ? '✓' : '○'} ${w.text}</span><span class="text-[10px] text-sd-amber">+5</span>`;
           row.addEventListener('click', () => {
             w.done = !w.done;
-            if (w.done && w.rewardedDay !== dk) {
-              w.rewardedDay = dk;
+            if (w.done && w.rewardedDay !== selectedDayKey) {
+              w.rewardedDay = selectedDayKey;
               state.coins += 5;
               state.treats += 1;
               showToast('+5 🪙 & +1 🍪');
+            } else if (!w.done && w.rewardedDay === selectedDayKey) {
+              w.rewardedDay = '';
+              state.coins = Math.max(0, state.coins - 5);
+              state.treats = Math.max(0, state.treats - 1);
+              showToast('-5 🪙 & -1 🍪');
             }
             saveState();
             renderHeader();
@@ -2392,16 +2618,37 @@
           const active = btn.dataset.rest === state.restStatus;
           btn.className = `rest-btn py-2 px-3 rounded-2xl border text-xs transition ${active ? 'bg-sd-accentDeep/35 border-sd-accent/50 text-sd-text' : 'bg-sd-bg/70 border-white/10 text-sd-muted'}`;
         });
+
         const napBtn = document.getElementById('nap-bonus-btn');
         if (napBtn) {
-          const dk = getDayKey(state.mode);
-          const nappedToday = state.napRewardedDay === dk;
-          napBtn.textContent = nappedToday ? '💤 Nap logged' : '💤 Took a nap';
+          const nappedToday = Boolean(state.napLogged || state.napRewardedDay === selectedDayKey);
+          napBtn.textContent = nappedToday ? '✓ 💤 Nap logged' : '💤 Took a nap';
           napBtn.className = `px-3 py-1 rounded-full border text-[11px] active:scale-95 transition ${
             nappedToday
-              ? 'bg-sd-accentDeep/25 border-sd-accent/40 text-sd-accent'
+              ? 'bg-sd-accentDeep/30 border-sd-accent/50 text-sd-text'
               : 'bg-sd-bg border-white/10 text-sd-accent hover:bg-sd-elevated'
           }`;
+        }
+
+        const wdRow = document.getElementById('landing-ritual-row');
+        if (wdRow) {
+          wdRow.innerHTML = '';
+          const doneList = Array.isArray(state.windDown) ? state.windDown : [];
+          WIND_DOWN_CUES.forEach(cue => {
+            const active = doneList.includes(cue.id);
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `px-2 py-0.5 rounded-full text-[10px] border transition active:scale-95 ${
+              active ? 'bg-sd-sage/15 border-sd-sage/45 text-sd-text' : 'bg-sd-bg/70 border-white/10 text-sd-muted'
+            }`;
+            b.textContent = `${active ? '✓ ' : ''}${cue.emoji} ${cue.label}`;
+            b.addEventListener('click', () => {
+              state.windDown = active ? doneList.filter(x => x !== cue.id) : [...doneList, cue.id];
+              saveState();
+              renderSleep();
+            });
+            wdRow.appendChild(b);
+          });
         }
       }
 
@@ -2427,9 +2674,7 @@
           }`;
           btn.textContent = tag;
           btn.addEventListener('click', () => {
-            state.bodyTriggers = active
-              ? selected.filter(x => x !== tag)
-              : [...selected, tag];
+            state.bodyTriggers = active ? selected.filter(x => x !== tag) : [...selected, tag];
             saveState();
             renderBodyCheck();
             if (!active) triggerComfortReaction('Noticing how your body feels is gentle care.');
@@ -2471,82 +2716,38 @@
         showToast('Body check added');
       }
 
-      function renderBookshelf() {
-        const chText = `${state.chaptersToday} chapter${state.chaptersToday === 1 ? '' : 's'} logged today`;
-        document.getElementById('chapters-today-label').textContent = chText;
-        const quickLabel = document.getElementById('quick-chapters-today-label');
-        if (quickLabel) quickLabel.textContent = chText;
+      function renderCareCheck() {
+        const pills = document.getElementById('care-check-pills');
+        if (!pills) return;
+        const labels = Array.isArray(state.careLabels) && state.careLabels.length === 3 ? state.careLabels : ['Meds', 'Vitamins', 'Stretch'];
+        const checks = state.careChecks || {};
+        pills.innerHTML = '';
 
-        // Populate quick chapter log dropdown on the main page
-        const quickSelect = document.getElementById('quick-book-select');
-        const quickBtn = document.getElementById('quick-log-chapter-btn');
-        if (quickSelect) {
-          quickSelect.innerHTML = '';
-          if (!state.books.length) {
-            const opt = document.createElement('option');
-            opt.value = '';
-            opt.textContent = 'No books yet — open shelf to add';
-            quickSelect.appendChild(opt);
-            if (quickBtn) quickBtn.disabled = true;
-          } else {
-            state.books.forEach(b => {
-              const opt = document.createElement('option');
-              opt.value = b.id;
-              opt.textContent = `${b.title} (${b.current}/${b.total})`;
-              if (b.id === state.activeBookId) opt.selected = true;
-              quickSelect.appendChild(opt);
-            });
-            if (quickBtn) quickBtn.disabled = false;
-          }
-        }
-
-        const row = document.getElementById('bookshelf-row');
-        row.innerHTML = '';
-        if (!state.books.length) {
-          row.innerHTML = '<div class="w-full text-center text-xs text-sd-muted py-12">No books yet. Tap + Book.</div>';
-          document.getElementById('book-stamp-drawer').classList.add('hidden');
-          return;
-        }
-        state.books.forEach(b => {
+        labels.forEach((label, idx) => {
+          const input = document.getElementById(`care-name-${idx}`);
+          if (input && input.value !== label) input.value = label;
+          const key = `c${idx}`;
+          const stamp = checks[key];
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `shrink-0 w-12 rounded-t-lg border border-white/15 flex flex-col items-center justify-between py-2 transition ${b.current > 0 ? 'spine-glow' : ''} ${b.id === state.activeBookId ? '-translate-y-1.5' : ''}`;
-          btn.style.cssText = `height:${124 + (b.title.length % 3) * 12}px;background:linear-gradient(135deg,${b.color},#16171C)`;
-          btn.innerHTML = `<span class="w-5 h-0.5 rounded-full bg-sd-amber/50"></span><span class="text-[9px] text-sd-text truncate max-w-[82px]" style="writing-mode:vertical-rl;transform:rotate(180deg);">${b.title}</span><span class="text-[9px] text-sd-muted">${b.current}/${b.total}</span>`;
+          btn.className = `px-3 py-1.5 rounded-full text-[11px] border transition active:scale-95 ${
+            stamp
+              ? 'bg-sd-sage/15 border-sd-sage/45 text-sd-text'
+              : 'bg-sd-bg/70 border-white/10 text-sd-muted hover:text-sd-text'
+          }`;
+          btn.textContent = stamp ? `✓ ${label} • ${stamp}` : `○ ${label}`;
           btn.addEventListener('click', () => {
-            state.activeBookId = b.id;
-            document.getElementById('remove-book-confirm').classList.add('hidden');
+            state.careChecks = state.careChecks || {};
+            if (state.careChecks[key]) {
+              delete state.careChecks[key];
+            } else {
+              state.careChecks[key] = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+            }
             saveState();
-            renderBookshelf();
+            renderCareCheck();
           });
-          row.appendChild(btn);
+          pills.appendChild(btn);
         });
-
-        const book = state.books.find(b => b.id === state.activeBookId);
-        const drawer = document.getElementById('book-stamp-drawer');
-        if (!book) return drawer.classList.add('hidden');
-        drawer.classList.remove('hidden');
-        document.getElementById('drawer-book-title').textContent = book.title;
-        document.getElementById('drawer-book-meta').textContent = `${book.author || 'Unknown'} • ${book.current}/${book.total} ch`;
-        document.getElementById('drawer-stamps').innerHTML = book.stamps.map(s => `<span class="stamp-badge px-2 py-0.5 rounded text-[10px]">${s}</span>`).join('');
-      }
-
-      function logChapterForBook(bookId) {
-        const book = state.books.find(b => b.id === bookId);
-        if (!book) return showToast('Select a book first');
-        if (book.current < book.total) book.current += 1;
-        const dk = getDayKey(state.mode);
-        book.stamps = Array.isArray(book.stamps) ? book.stamps : [];
-        if (!book.stamps.includes(dk)) book.stamps.push(dk);
-        state.activeBookId = book.id;
-        state.chaptersToday += 1;
-        recordVisit('owl');
-        saveState();
-        checkPostcards();
-        renderBookshelf();
-        renderCompanions();
-        renderRoamingPets();
-        showToast(`Logged ch. ${book.current} of ${book.title}`);
       }
 
       function renderWater() {
@@ -2560,7 +2761,7 @@
 
         label.textContent = `${state.waterCups} / 8 cups`;
         grid.innerHTML = '';
-        const isFrost = state.weather === 'freezing';
+        const isFrost = state.weather === 'snow' || state.weather === 'freezing';
         for (let i = 1; i <= 8; i++) {
           const filled = i <= state.waterCups;
           const cup = document.createElement('button');
@@ -2588,7 +2789,84 @@
         }
       }
 
-      let shootingStarTimer = null;
+      function renderBookshelf() {
+        const chText = `${state.chaptersToday} chapter${state.chaptersToday === 1 ? '' : 's'} logged today`;
+        const chLabel = document.getElementById('chapters-today-label');
+        if (chLabel) chLabel.textContent = chText;
+        const quickLabel = document.getElementById('quick-chapters-today-label');
+        if (quickLabel) quickLabel.textContent = chText;
+
+        const quickSelect = document.getElementById('quick-book-select');
+        const quickBtn = document.getElementById('quick-log-chapter-btn');
+        if (quickSelect) {
+          quickSelect.innerHTML = '';
+          if (!state.books.length) {
+            const opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = 'No books yet — open shelf to add';
+            quickSelect.appendChild(opt);
+            if (quickBtn) quickBtn.disabled = true;
+          } else {
+            state.books.forEach(b => {
+              const opt = document.createElement('option');
+              opt.value = b.id;
+              opt.textContent = `${b.title} (${b.current}/${b.total})`;
+              if (b.id === state.activeBookId) opt.selected = true;
+              quickSelect.appendChild(opt);
+            });
+            if (quickBtn) quickBtn.disabled = false;
+          }
+        }
+
+        const row = document.getElementById('bookshelf-row');
+        if (!row) return;
+        row.innerHTML = '';
+        if (!state.books.length) {
+          row.innerHTML = '<div class="w-full text-center text-xs text-sd-muted py-12">No books yet. Tap + Book.</div>';
+          document.getElementById('book-stamp-drawer')?.classList.add('hidden');
+          return;
+        }
+        state.books.forEach(b => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `shrink-0 w-12 rounded-t-lg border border-white/15 flex flex-col items-center justify-between py-2 transition ${b.current > 0 ? 'spine-glow' : ''} ${b.id === state.activeBookId ? '-translate-y-1.5' : ''}`;
+          btn.style.cssText = `height:${124 + (b.title.length % 3) * 12}px;background:linear-gradient(135deg,${b.color},#16171C)`;
+          btn.innerHTML = `<span class="w-5 h-0.5 rounded-full bg-sd-amber/50"></span><span class="text-[9px] text-sd-text truncate max-w-[82px]" style="writing-mode:vertical-rl;transform:rotate(180deg);">${b.title}</span><span class="text-[9px] text-sd-muted">${b.current}/${b.total}</span>`;
+          btn.addEventListener('click', () => {
+            state.activeBookId = b.id;
+            document.getElementById('remove-book-confirm')?.classList.add('hidden');
+            saveState();
+            renderBookshelf();
+          });
+          row.appendChild(btn);
+        });
+
+        const book = state.books.find(b => b.id === state.activeBookId);
+        const drawer = document.getElementById('book-stamp-drawer');
+        if (!book) return drawer?.classList.add('hidden');
+        drawer?.classList.remove('hidden');
+        document.getElementById('drawer-book-title').textContent = book.title;
+        document.getElementById('drawer-book-meta').textContent = `${book.author || 'Unknown'} • ${book.current}/${book.total} ch`;
+        document.getElementById('drawer-stamps').innerHTML = (book.stamps || []).map(s => `<span class="stamp-badge px-2 py-0.5 rounded text-[10px]">${s}</span>`).join('');
+      }
+
+      function logChapterForBook(bookId) {
+        const book = state.books.find(b => b.id === bookId);
+        if (!book) return showToast('Select a book first');
+        if (book.current < book.total) book.current += 1;
+        const dk = selectedDayKey;
+        book.stamps = Array.isArray(book.stamps) ? book.stamps : [];
+        if (!book.stamps.includes(dk)) book.stamps.push(dk);
+        state.activeBookId = book.id;
+        state.chaptersToday += 1;
+        recordVisit('owl');
+        saveState();
+        checkPostcards();
+        renderBookshelf();
+        renderCompanions();
+        renderRoamingPets();
+        showToast(`Logged ch. ${book.current} of ${book.title}`);
+      }
 
       function renderFieldEnvironment() {
         const hour = new Date().getHours();
@@ -2608,19 +2886,18 @@
         const hillFrontColor = isNight ? '#101916' : isDawn || isDusk ? '#202821' : '#2D4535';
         const bladeColor = isNight ? '#2B4236' : isDawn || isDusk ? '#3D5442' : '#4C7355';
 
-        const previewSky = document.getElementById('field-preview-sky');
-        const fullSky = document.getElementById('field-sky-bg');
-        if (previewSky) previewSky.style.background = skyGrad;
-        if (fullSky) fullSky.style.background = skyGrad;
-
-        const pBack = document.getElementById('field-preview-hill-back');
-        const pFront = document.getElementById('field-preview-hill-front');
-        const fBack = document.getElementById('field-hill-back');
-        const fFront = document.getElementById('field-hill-front');
-        if (pBack) pBack.style.background = hillBackColor;
-        if (pFront) pFront.style.background = hillFrontColor;
-        if (fBack) fBack.style.background = hillBackColor;
-        if (fFront) fFront.style.background = hillFrontColor;
+        ['field-preview-sky', 'field-sky-bg'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.background = skyGrad;
+        });
+        ['field-preview-hill-back', 'field-hill-back'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.background = hillBackColor;
+        });
+        ['field-preview-hill-front', 'field-hill-front'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.background = hillFrontColor;
+        });
 
         const timeLabel = isNight ? 'Night' : isDawn ? 'Dawn' : isDusk ? 'Dusk' : 'Day';
         const weatherDef = WEATHER_DEFS.find(w => w.id === weather);
@@ -2645,7 +2922,7 @@
         fillGrass(document.getElementById('field-preview-grass'), 22, 34);
         fillGrass(document.getElementById('field-grass-blades'), 38, 74);
 
-        const showStars = isNight && (weather === 'clear' || weather === 'freezing' || weather === 'breezy');
+        const showStars = isNight && (weather === 'clear' || weather === 'snow' || weather === 'breezy');
         const fillStars = (el, count) => {
           if (!el) return;
           el.innerHTML = '';
@@ -2667,9 +2944,58 @@
         fillStars(document.getElementById('field-stars-layer'), 36);
       }
 
+      function renderVentEmotionPills() {
+        const wrap = document.getElementById('field-emotion-pills');
+        const label = document.getElementById('field-selected-emotion-label');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        const activeDef = VENT_EMOTIONS.find(e => e.id === selectedVentEmotion);
+        if (label) label.textContent = activeDef ? `${activeDef.emoji} ${activeDef.label}` : 'Unlabeled';
+
+        VENT_EMOTIONS.forEach(em => {
+          const active = selectedVentEmotion === em.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `px-2.5 py-1 rounded-full text-[11px] border flex items-center gap-1 transition active:scale-95 ${
+            active ? 'bg-sd-elevated text-sd-text border-sd-accent/60' : 'bg-sd-bg/75 text-sd-muted border-white/10'
+          }`;
+          if (active) btn.style.borderColor = em.color;
+          btn.innerHTML = `<span>${em.emoji}</span><span>${em.label}</span>`;
+          btn.addEventListener('click', () => {
+            selectedVentEmotion = active ? '' : em.id;
+            renderVentEmotionPills();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderParkedTasks() {
+        const list = document.getElementById('parked-tasks-list');
+        if (!list) return;
+        const tasks = Array.isArray(state.parkedTasks) ? state.parkedTasks : [];
+        list.innerHTML = '';
+        if (!tasks.length) {
+          list.innerHTML = '<span class="text-[10px] text-sd-muted/70">Nothing parked — let unfinished things rest here.</span>';
+          return;
+        }
+        tasks.forEach((task, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sd-bg border border-white/10 text-[11px] text-sd-text hover:border-sd-sage/40 active:scale-95 transition';
+          btn.innerHTML = `<span>☁️ ${task}</span><span class="text-sd-muted text-[10px]">×</span>`;
+          btn.addEventListener('click', () => {
+            state.parkedTasks.splice(idx, 1);
+            saveState();
+            renderParkedTasks();
+            showToast('Released from parking lot');
+          });
+          list.appendChild(btn);
+        });
+      }
+
       function renderMoment() {
         document.getElementById('daily-note-input').value = state.dailyNote || '';
-        document.getElementById('photo-url-input').value = state.dailyPhoto || '';
+        document.getElementById('photo-url-input').value = state.dailyPhoto && !state.dailyPhoto.startsWith('data:') ? state.dailyPhoto : '';
         const box = document.getElementById('photo-preview-box');
         const img = document.getElementById('daily-photo-img');
         if (state.dailyPhoto) {
@@ -2681,18 +3007,21 @@
 
         document.getElementById('card-letgo-count').textContent = String(state.letGoCount);
         document.getElementById('field-letgo-count').textContent = String(state.letGoCount);
+        renderParkedTasks();
         renderReleaseMosaic();
         renderPageProps();
       }
 
       function makeDraggableProp(el, onMoveEnd) {
         let dragging = false;
+        let moved = false;
         let offsetX = 0;
         let offsetY = 0;
 
         el.addEventListener('pointerdown', e => {
           if (e.target.closest('.prop-remove-btn')) return;
           dragging = true;
+          moved = false;
           el.setPointerCapture(e.pointerId);
           const rect = el.getBoundingClientRect();
           offsetX = e.clientX - rect.left;
@@ -2702,740 +3031,6 @@
 
         el.addEventListener('pointermove', e => {
           if (!dragging) return;
-          const x = Math.max(8, Math.min(window.innerWidth - 36, e.clientX - offsetX));
-          const y = Math.max(8, window.scrollY + e.clientY - offsetY);
-          el.style.left = `${Math.round(x)}px`;
-          el.style.top = `${Math.round(y)}px`;
-        });
-
-        const finish = e => {
-          if (!dragging) return;
-          dragging = false;
-          try { el.releasePointerCapture(e.pointerId); } catch {}
-          const x = parseFloat(el.style.left) || 24;
-          const y = parseFloat(el.style.top) || 120;
-          onMoveEnd(x, y);
-        };
-
-        el.addEventListener('pointerup', finish);
-        el.addEventListener('pointercancel', finish);
-      }
-
-      function renderPageProps() {
-        const layer = document.getElementById('page-props-layer');
-        if (!layer) return;
-        layer.innerHTML = '';
-
-        // 1. Free-placed stickers (no limit)
-        state.stickers = Array.isArray(state.stickers) ? state.stickers : [];
-        state.stickers.forEach((st, idx) => {
-          const el = document.createElement('div');
-          el.className = 'placed-sticker';
-          const x = typeof st.x === 'number' && st.x > 100 ? st.x : Math.max(16, Math.min(window.innerWidth - 52, (st.x || 20) * (window.innerWidth / 100)));
-          const y = typeof st.y === 'number' && st.y > 100 ? st.y : Math.max(80, (st.y || 20) * 6);
-          el.style.left = `${Math.round(x)}px`;
-          el.style.top = `${Math.round(y)}px`;
-          el.tabIndex = 0;
-
-          const glyph = document.createElement('span');
-          glyph.textContent = st.emoji;
-
-          const rm = document.createElement('button');
-          rm.type = 'button';
-          rm.className = 'prop-remove-btn';
-          rm.textContent = '×';
-          rm.title = 'Store back in Sticker Book';
-          rm.setAttribute('aria-label', 'Remove and store sticker');
-          rm.addEventListener('click', e => {
-            e.stopPropagation();
-            const removed = state.stickers.splice(idx, 1)[0];
-            if (removed && !state.ownedStickers.includes(removed.emoji)) {
-              state.ownedStickers.push(removed.emoji);
-            }
-            saveState();
-            renderPageProps();
-            showToast(`Stored ${removed ? removed.emoji : 'sticker'} in Sticker Book`);
-          });
-
-          el.addEventListener('click', () => {
-            el.classList.toggle('show-remove');
-          });
-
-          el.append(glyph, rm);
-          makeDraggableProp(el, (nx, ny) => {
-            state.stickers[idx].x = Math.round(nx);
-            state.stickers[idx].y = Math.round(ny);
-            saveState();
-          });
-          layer.appendChild(el);
-        });
-
-        // 2. Active toys out on the page (max 3)
-        state.activeToys = Array.isArray(state.activeToys) ? state.activeToys : [];
-        state.activeToys.forEach((placed, idx) => {
-          const def = SHOP_TOYS.find(t => t.id === placed.id);
-          if (!def) return;
-          const el = document.createElement('div');
-          el.className = 'placed-toy';
-          el.style.left = `${Math.round(placed.x)}px`;
-          el.style.top = `${Math.round(placed.y)}px`;
-          el.tabIndex = 0;
-
-          const glyph = document.createElement('span');
-          glyph.textContent = def.emoji;
-
-          const rm = document.createElement('button');
-          rm.type = 'button';
-          rm.className = 'prop-remove-btn';
-          rm.textContent = '×';
-          rm.title = 'Put back in toy box';
-          rm.setAttribute('aria-label', `Put ${def.name} back in box`);
-          rm.addEventListener('click', e => {
-            e.stopPropagation();
-            state.activeToys.splice(idx, 1);
-            saveState();
-            renderToyBox();
-            renderPageProps();
-            showToast(`Put ${def.name} back in box`);
-          });
-
-          el.append(glyph, rm);
-          makeDraggableProp(el, (nx, ny) => {
-            state.activeToys[idx].x = Math.round(nx);
-            state.activeToys[idx].y = Math.round(ny);
-            saveState();
-
-            // Check if dropped close to any roaming companion
-            roamNodes.forEach((entry, petId) => {
-              const dist = Math.hypot(nx - entry.x, ny - entry.y);
-              if (dist < 64) {
-                entry.el.classList.remove('is-napping', 'is-stretching');
-                entry.el.classList.add('is-bapping');
-                setTimeout(() => entry.el.classList.remove('is-bapping'), 900);
-                showPetBubble(petId, `${def.emoji} play!`);
-                if (isUnlocked(petId)) {
-                  state.petXp[petId] = (state.petXp[petId] || 0) + 5;
-                  saveState();
-                  renderCompanions();
-                }
-              }
-            });
-          });
-          layer.appendChild(el);
-        });
-      }
-
-      function renderToyBox() {
-        const grid = document.getElementById('toy-box-grid');
-        const countLabel = document.getElementById('active-toys-count-label');
-        if (!grid || !countLabel) return;
-        state.ownedToys = Array.isArray(state.ownedToys) ? state.ownedToys : [];
-        state.activeToys = Array.isArray(state.activeToys) ? state.activeToys : [];
-        countLabel.textContent = `${state.activeToys.length} / 3 out`;
-        grid.innerHTML = '';
-
-        if (!state.ownedToys.length) {
-          grid.innerHTML = '<span class="text-[10px] text-sd-muted">Buy toys in the Cozy Store to leave them out here.</span>';
-          return;
-        }
-
-        state.ownedToys.forEach(toyId => {
-          const def = SHOP_TOYS.find(t => t.id === toyId);
-          if (!def) return;
-          const isOut = state.activeToys.some(t => t.id === toyId);
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `px-2.5 py-1.5 rounded-xl border text-[11px] flex items-center gap-1.5 transition active:scale-95 ${
-            isOut
-              ? 'bg-sd-accentDeep/30 border-sd-accent/45 text-sd-text'
-              : 'bg-sd-card border-white/10 text-sd-muted hover:text-sd-text'
-          }`;
-          btn.innerHTML = `<span>${def.emoji}</span><span>${isOut ? 'Put away' : def.name}</span>`;
-          btn.addEventListener('click', () => {
-            if (isOut) {
-              state.activeToys = state.activeToys.filter(t => t.id !== toyId);
-              showToast(`Put ${def.name} back in box`);
-            } else {
-              if (state.activeToys.length >= 3) {
-                showToast('Only 3 toys can be out at a time');
-                return;
-              }
-              const x = Math.round(window.innerWidth * 0.5 + (Math.random() - 0.5) * 140);
-              const y = Math.round(window.scrollY + Math.min(window.innerHeight * 0.5, 340) + (Math.random() - 0.5) * 60);
-              state.activeToys.push({ id: toyId, x, y });
-              showToast(`Placed ${def.name} on the page — drag it around!`);
-            }
-            saveState();
-            renderToyBox();
-            renderPageProps();
-          });
-          grid.appendChild(btn);
-        });
-      }
-
-      function renderReleaseMosaic() {
-        const yearNow = new Date().getFullYear();
-        const yearEl = document.getElementById('release-mosaic-year');
-        const totalEl = document.getElementById('release-mosaic-total');
-        const countsEl = document.getElementById('release-emotion-counts');
-        const gridEl = document.getElementById('release-mosaic-grid');
-        if (!yearEl || !totalEl || !countsEl || !gridEl) return;
-
-        yearEl.textContent = String(yearNow);
-        const mosaic = (Array.isArray(state.ventMosaic) ? state.ventMosaic : []).filter(t => t && t.year === yearNow);
-        totalEl.textContent = `${mosaic.length} tagged`;
-
-        const counts = {};
-        mosaic.forEach(t => {
-          counts[t.emotion] = (counts[t.emotion] || 0) + 1;
-        });
-
-        countsEl.innerHTML = '';
-        VENT_EMOTIONS.forEach(em => {
-          const c = counts[em.id] || 0;
-          if (!c) return;
-          const chip = document.createElement('span');
-          chip.className = 'px-2 py-0.5 rounded-full text-[10px] border border-white/10 text-sd-text flex items-center gap-1';
-          chip.style.backgroundColor = `${em.color}22`;
-          chip.innerHTML = `<span class="w-1.5 h-1.5 rounded-full" style="background:${em.color}"></span><span>${em.label}</span><span class="font-semibold text-sd-muted">${c}</span>`;
-          countsEl.appendChild(chip);
-        });
-
-        gridEl.innerHTML = '';
-        if (!mosaic.length) {
-          gridEl.innerHTML = '<span class="text-[10px] text-sd-muted/70">Select an emotion when releasing to build your year mosaic.</span>';
-          return;
-        }
-        mosaic.forEach(t => {
-          const def = VENT_EMOTIONS.find(e => e.id === t.emotion);
-          if (!def) return;
-          const tile = document.createElement('span');
-          tile.className = 'w-3 h-3 rounded-[4px] border border-white/10 transition hover:scale-125';
-          tile.style.backgroundColor = def.color;
-          tile.title = `${def.label} (${t.year})`;
-          gridEl.appendChild(tile);
-        });
-      }
-
-      function renderCompanions() {
-        const visible = getVisibleCompanions();
-        const roster = document.getElementById('companion-roster');
-        const emptyEl = document.getElementById('companion-empty-state');
-        const stage = document.getElementById('companion-stage');
-        if (roster) roster.innerHTML = '';
-        const gateLabel = document.getElementById('companion-gate-label');
-        if (gateLabel) gateLabel.textContent = `${visible.length} visible`;
-
-        if (!visible.length) {
-          emptyEl?.classList.remove('hidden');
-          stage?.classList.add('hidden');
-          return;
-        }
-        emptyEl?.classList.add('hidden');
-        stage?.classList.remove('hidden');
-
-        if (!visible.some(c => c.id === state.selectedPet)) state.selectedPet = visible[0].id;
-
-        visible.forEach(c => {
-          const unlocked = isUnlocked(c.id);
-          const days = (state.visitDays[c.id] || []).length;
-          const sel = c.id === state.selectedPet;
-          const isPocketed = (Array.isArray(state.pocketedPets) ? state.pocketedPets : []).includes(c.id);
-          const wrap = document.createElement('div');
-          wrap.className = `p-2 rounded-2xl border flex items-center justify-between gap-1.5 transition ${sel ? 'bg-sd-accentDeep/35 border-sd-accent/50' : 'bg-sd-bg/70 border-white/5'} ${isPocketed ? 'opacity-65' : ''}`;
-
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'flex-1 min-w-0 text-left flex items-center gap-2';
-          const statusText = isPocketed ? 'In pocket' : (c.tempVisitor ? 'Temp visitor' : (unlocked ? 'Unlocked' : `${days}/7`));
-          btn.innerHTML = `<span class="text-xl">${c.emoji}</span><div class="min-w-0"><div class="text-xs text-sd-text truncate">${c.name}</div><div class="text-[9px] ${isPocketed ? 'text-sd-muted' : (unlocked ? 'text-sd-sage' : 'text-sd-amber')}">${statusText}</div></div>`;
-          btn.addEventListener('click', () => {
-            state.selectedPet = c.id;
-            saveState();
-            renderCompanions();
-          });
-
-          const pocketBtn = document.createElement('button');
-          pocketBtn.type = 'button';
-          pocketBtn.className = `shrink-0 px-2 py-1 rounded-xl border text-[10px] transition active:scale-95 ${
-            isPocketed
-              ? 'bg-sd-elevated border-sd-accent/35 text-sd-accent'
-              : 'bg-sd-card border-white/10 text-sd-muted hover:text-sd-text'
-          }`;
-          pocketBtn.title = isPocketed ? `Take ${c.name} out of pocket` : `Put ${c.name} in pocket`;
-          pocketBtn.textContent = isPocketed ? 'Out' : 'Pocket';
-          pocketBtn.addEventListener('click', e => {
-            e.stopPropagation();
-            state.pocketedPets = Array.isArray(state.pocketedPets) ? state.pocketedPets : [];
-            if (isPocketed) {
-              state.pocketedPets = state.pocketedPets.filter(id => id !== c.id);
-              showToast(`${c.emoji} ${c.name} came out to roam`);
-            } else {
-              state.pocketedPets.push(c.id);
-              showToast(`${c.emoji} ${c.name} tucked in pocket`);
-            }
-            saveState();
-            renderCompanions();
-            renderRoamingPets();
-          });
-
-          wrap.append(btn, pocketBtn);
-          roster.appendChild(wrap);
-        });
-
-        const def = visible.find(c => c.id === state.selectedPet) || visible[0];
-        const unlocked = isUnlocked(def.id);
-        const xp = state.petXp[def.id] || 0;
-        const nick = state.petNicknames[def.id] || '';
-        document.getElementById('selected-pet-emoji').textContent = def.emoji;
-        document.getElementById('selected-pet-title').textContent = nick ? `${nick} (${def.name})` : def.name;
-        document.getElementById('selected-pet-meta').textContent = def.tempVisitor
-          ? 'Temporary weather visitor'
-          : (unlocked ? `Lv. ${Math.floor(xp / 100) + 1} • ${xp % 100}/100 XP` : 'Visiting • XP gated until 7d');
-        document.getElementById('treat-count-label').textContent = String(state.treats);
-        document.getElementById('roam-toggle-btn').textContent = state.roamingEnabled ? 'Roaming' : 'Idle';
-      }
-
-      // Hydration tea & coffee counters
-      document.getElementById('tea-plus-btn')?.addEventListener('click', () => {
-        state.teaCount = (state.teaCount || 0) + 1;
-        saveState();
-        renderWater();
-      });
-      document.getElementById('tea-minus-btn')?.addEventListener('click', () => {
-        state.teaCount = Math.max(0, (state.teaCount || 0) - 1);
-        saveState();
-        renderWater();
-      });
-      document.getElementById('coffee-plus-btn')?.addEventListener('click', () => {
-        state.coffeeCount = (state.coffeeCount || 0) + 1;
-        saveState();
-        renderWater();
-      });
-      document.getElementById('coffee-minus-btn')?.addEventListener('click', () => {
-        state.coffeeCount = Math.max(0, (state.coffeeCount || 0) - 1);
-        saveState();
-        renderWater();
-      });
-
-      // Open Field room entry
-      document.getElementById('enter-open-field-btn')?.addEventListener('click', () => {
-        const room = document.getElementById('open-field-room');
-        if (!room) return;
-        renderFieldEnvironment();
-        renderVentEmotionPills();
-        room.classList.toggle('paused-meadow', Boolean(state.sleepVeil || state.lowStim));
-        room.classList.remove('hidden');
-        clearInterval(shootingStarTimer);
-        if (!state.sleepVeil && !state.lowStim) {
-          shootingStarTimer = setInterval(() => {
-            const stars = document.getElementById('field-stars-layer');
-            if (!stars || !stars.children.length) return;
-            const s = document.createElement('span');
-            s.className = 'shooting-star';
-            s.style.left = `${45 + Math.random() * 45}%`;
-            s.style.top = `${8 + Math.random() * 25}%`;
-            stars.appendChild(s);
-            setTimeout(() => s.remove(), 1500);
-          }, 5500);
-        }
-      });
-
-      // Bookshelf room navigation & quick chapter logging
-      document.getElementById('open-library-btn')?.addEventListener('click', () => {
-        const room = document.getElementById('library-room');
-        if (!room) return;
-        room.classList.toggle('paused-library', Boolean(state.sleepVeil || state.lowStim));
-        room.classList.remove('hidden');
-        renderBookshelf();
-      });
-
-      document.getElementById('back-from-library-btn')?.addEventListener('click', () => {
-        document.getElementById('library-room')?.classList.add('hidden');
-      });
-
-      document.getElementById('quick-book-select')?.addEventListener('change', e => {
-        state.activeBookId = e.target.value || null;
-        saveState();
-      });
-
-      document.getElementById('quick-log-chapter-btn')?.addEventListener('click', () => {
-        const sel = document.getElementById('quick-book-select');
-        const id = sel?.value || state.activeBookId;
-        if (!id) return showToast('Open the shelf to add a book');
-        logChapterForBook(id);
-      });
-
-      document.getElementById('drawer-log-chapter-btn')?.addEventListener('click', () => {
-        if (!state.activeBookId) return;
-        logChapterForBook(state.activeBookId);
-      });
-
-      // Bookshelf: + Book modal & two-step remove confirmation
-      document.getElementById('add-book-btn')?.addEventListener('click', () => {
-        document.getElementById('book-title-input').value = '';
-        document.getElementById('book-author-input').value = '';
-        document.getElementById('book-chapters-input').value = '';
-        document.getElementById('add-book-modal').classList.remove('hidden');
-        setTimeout(() => document.getElementById('book-title-input').focus(), 40);
-      });
-
-      document.getElementById('cancel-book-btn')?.addEventListener('click', () => {
-        document.getElementById('add-book-modal').classList.add('hidden');
-      });
-
-      document.getElementById('confirm-book-btn')?.addEventListener('click', () => {
-        const title = document.getElementById('book-title-input').value.trim();
-        if (!title) {
-          showToast('Please enter a book title');
-          return;
-        }
-        const author = document.getElementById('book-author-input').value.trim();
-        const totalRaw = parseInt(document.getElementById('book-chapters-input').value, 10);
-        const total = Number.isFinite(totalRaw) && totalRaw > 0 ? Math.min(500, totalRaw) : 12;
-        const spineColors = ['#4B4376', '#3B586B', '#4F6354', '#6E4C5E', '#5D5248', '#3F4B6E'];
-        const newBook = {
-          id: `book_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          title,
-          author,
-          total,
-          current: 0,
-          color: spineColors[state.books.length % spineColors.length],
-          stamps: []
-        };
-        state.books.push(newBook);
-        state.activeBookId = newBook.id;
-        saveState();
-        document.getElementById('add-book-modal').classList.add('hidden');
-        renderBookshelf();
-        showToast(`Added "${title}"`);
-      });
-
-      document.getElementById('remove-book-btn')?.addEventListener('click', () => {
-        document.getElementById('remove-book-confirm').classList.toggle('hidden');
-      });
-
-      document.getElementById('cancel-remove-book-btn')?.addEventListener('click', () => {
-        document.getElementById('remove-book-confirm')?.classList.add('hidden');
-      });
-
-      document.getElementById('prev-day-btn')?.addEventListener('click', () => {
-        switchToDay(shiftDayKey(selectedDayKey, -1));
-      });
-      document.getElementById('next-day-btn')?.addEventListener('click', () => {
-        switchToDay(shiftDayKey(selectedDayKey, 1));
-      });
-      document.getElementById('today-day-btn')?.addEventListener('click', () => {
-        switchToDay(getDayKey(state.mode));
-      });
-      document.getElementById('next-day-btn')?.addEventListener('click', () => {
-        selectedDayKey = shiftDayKey(selectedDayKey, 1);
-        renderHeader();
-      });
-      document.getElementById('today-day-btn')?.addEventListener('click', () => {
-        selectedDayKey = getDayKey(state.mode);
-        renderHeader();
-      });
-
-      document.getElementById('temp-note-input').addEventListener('input', e => {
-        state.tempNote = e.target.value;
-        saveState();
-      });
-
-      document.querySelectorAll('.rest-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const val = btn.dataset.rest;
-          const prev = state.restStatus;
-          state.restStatus = prev === val ? '' : val;
-
-          if (prev === 'rested' && state.restStatus !== 'rested') revokeVisitToday('kitten');
-          if (state.restStatus === 'rested') recordVisit('kitten');
-          saveState();
-          renderSleep();
-          renderCompanions();
-          renderRoamingPets();
-        });
-      });
-
-      document.getElementById('nap-bonus-btn')?.addEventListener('click', () => {
-        const dk = getDayKey(state.mode);
-        if (state.napRewardedDay !== dk) {
-          state.napRewardedDay = dk;
-          state.coins += 2;
-          saveState();
-          renderHeader();
-          renderSleep();
-          showToast('💤 Sweet nap • +2 🪙');
-        } else {
-          showToast('💤 Rest logged for today');
-        }
-      });
-
-      document.getElementById('add-custom-body-btn')?.addEventListener('click', addCustomBodyCheck);
-      document.getElementById('custom-body-input')?.addEventListener('keydown', e => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          addCustomBodyCheck();
-        }
-      });
-      document.getElementById('back-to-planner-btn').addEventListener('click', () => {
-        document.getElementById('field-vent-input').value = '';
-        selectedVentEmotion = '';
-        clearInterval(shootingStarTimer);
-        document.getElementById('open-field-room').classList.add('hidden');
-      });
-
-      function releaseVent(mode) {
-        const input = document.getElementById('field-vent-input');
-        const stage = document.getElementById('field-stage');
-        const rawText = input.value.trim();
-        const displayText = rawText ? rawText.slice(0, 42) : 'heavy thought';
-        const emotionDef = VENT_EMOTIONS.find(e => e.id === selectedVentEmotion);
-
-        if (mode === 'balloon') {
-          const badge = document.createElement('div');
-          badge.className = 'field-balloon-far px-3.5 py-1.5 rounded-full bg-sd-elevated/90 border border-sd-accent/40 text-xs text-sd-text shadow-lg pointer-events-none z-20 whitespace-nowrap';
-          if (emotionDef) badge.style.borderColor = `${emotionDef.color}B3`;
-          badge.textContent = `🎈 ${displayText}`;
-          stage.appendChild(badge);
-          setTimeout(() => badge.remove(), 5350);
-        } else if (mode === 'pop') {
-          const popColor = emotionDef ? emotionDef.color : '#F3C68F';
-          const ring = document.createElement('div');
-          ring.className = 'field-pop-ring z-20';
-          ring.style.setProperty('--pop-color', popColor);
-          ring.style.setProperty('--pop-glow', `${popColor}CC`);
-          stage.appendChild(ring);
-          setTimeout(() => ring.remove(), 2550);
-
-          const particles = ['✨', '💥', '✦', '•', '🫧', '⭐'];
-          const words = rawText ? rawText.split(/\s+/).slice(0, 5) : [];
-          const totalShards = 18;
-          for (let i = 0; i < totalShards; i++) {
-            const shard = document.createElement('div');
-            shard.className = 'field-pop-shard z-20 font-medium';
-            const angle = (Math.PI * 2 * i) / totalShards + (Math.random() - 0.5) * 0.35;
-            const dist = 65 + Math.random() * 115;
-            shard.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
-            shard.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist)}px`);
-            shard.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 180)}deg`);
-            shard.style.setProperty('--dur', `${2.4 + Math.random() * 1.2}s`);
-            shard.style.color = popColor;
-            shard.textContent = words[i] || particles[i % particles.length];
-            stage.appendChild(shard);
-            setTimeout(() => shard.remove(), 3600);
-          }
-        } else if (mode === 'rain') {
-          const cloud = document.createElement('div');
-          cloud.className = 'field-rain-cloud z-20';
-          cloud.textContent = '🌧️';
-          stage.appendChild(cloud);
-          setTimeout(() => cloud.remove(), 3200);
-
-          const melting = document.createElement('div');
-          melting.className = 'field-rain-melt px-4 py-2 rounded-2xl bg-sd-elevated/85 border border-white/15 text-xs text-sd-text pointer-events-none z-20 max-w-[85%] truncate';
-          melting.textContent = displayText;
-          stage.appendChild(melting);
-          setTimeout(() => melting.remove(), 2900);
-
-          for (let i = 0; i < 14; i++) {
-            const drop = document.createElement('div');
-            drop.className = 'field-cloud-drop z-20';
-            drop.style.left = `${38 + Math.random() * 24}%`;
-            drop.style.setProperty('--dur', `${0.8 + Math.random() * 0.55}s`);
-            drop.style.setProperty('--delay', `${Math.random() * 1.1}s`);
-            stage.appendChild(drop);
-            setTimeout(() => drop.remove(), 2600);
-          }
-        }
-
-        input.value = '';
-        state.letGoCount += 1;
-        if (emotionDef) {
-          const yearNow = new Date().getFullYear();
-          state.ventEmotionCounts = state.ventEmotionCounts || {};
-          state.ventEmotionCounts[emotionDef.id] = (state.ventEmotionCounts[emotionDef.id] || 0) + 1;
-          state.ventMosaic = Array.isArray(state.ventMosaic) ? state.ventMosaic : [];
-          state.ventMosaic.push({ emotion: emotionDef.id, year: yearNow });
-        }
-        selectedVentEmotion = '';
-        saveState();
-        renderVentEmotionPills();
-        renderMoment();
-        document.getElementById('field-feedback').textContent = emotionDef
-          ? `Released (${emotionDef.label}) — no text saved, no coins earned.`
-          : 'Released without saving (no coins earned).';
-      }
-
-      document.getElementById('release-balloon-btn').addEventListener('click', () => releaseVent('balloon'));
-      document.getElementById('release-pop-btn').addEventListener('click', () => releaseVent('pop'));
-      document.getElementById('release-rain-btn').addEventListener('click', () => releaseVent('rain'));
-
-      // Companion actions
-      document.getElementById('feed-treat-btn').addEventListener('click', () => {
-        if (state.treats <= 0) return showToast('No treats yet');
-        state.treats -= 1;
-        const petId = state.selectedPet;
-        if (petId && isUnlocked(petId)) {
-          state.petXp[petId] = (state.petXp[petId] || 0) + 15;
-          showToast('+15 XP');
-        } else {
-          showToast('Shared — XP unlocks at 7d');
-        }
-        saveState();
-        renderCompanions();
-      });
-
-      document.getElementById('roam-toggle-btn').addEventListener('click', () => {
-        state.roamingEnabled = !state.roamingEnabled;
-        saveState();
-        renderCompanions();
-        renderRoamingPets();
-      });
-
-      document.getElementById('save-nickname-btn').addEventListener('click', () => {
-        if (!state.selectedPet) return;
-        state.petNicknames[state.selectedPet] = document.getElementById('pet-nickname-input').value.trim();
-        saveState();
-        renderCompanions();
-        showToast('Nickname saved');
-      });
-
-      // Settings & Backup
-      document.getElementById('open-shop-btn')?.addEventListener('click', () => {
-        renderShop();
-        document.getElementById('shop-modal')?.classList.remove('hidden');
-      });
-      document.getElementById('close-shop-btn')?.addEventListener('click', () => {
-        document.getElementById('shop-modal')?.classList.add('hidden');
-      });
-
-      document.getElementById('open-sticker-book-btn')?.addEventListener('click', () => {
-        renderStickerBook();
-        document.getElementById('sticker-book-modal')?.classList.remove('hidden');
-      });
-      document.getElementById('close-sticker-book-btn')?.addEventListener('click', () => {
-        document.getElementById('sticker-book-modal')?.classList.add('hidden');
-      });
-      document.getElementById('open-postcards-btn')?.addEventListener('click', () => {
-        checkPostcards();
-        state.unseenPostcards = false;
-        saveState();
-        renderPostcardBadge();
-        renderPostcardsModal();
-        document.getElementById('postcards-room')?.classList.remove('hidden');
-      });
-      document.getElementById('back-from-postcards-btn')?.addEventListener('click', () => {
-        document.getElementById('postcards-room')?.classList.add('hidden');
-      });
-      document.getElementById('close-postcards-btn')?.addEventListener('click', () => {
-        document.getElementById('postcards-modal')?.classList.add('hidden');
-      });
-      document.getElementById('sticker-book-open-shop-btn')?.addEventListener('click', () => {
-        document.getElementById('sticker-book-modal')?.classList.add('hidden');
-        renderShop();
-        document.getElementById('shop-modal')?.classList.remove('hidden');
-      });
-      document.getElementById('clear-stickers-btn')?.addEventListener('click', () => {
-        if (!state.stickers.length) return showToast('No stickers on the page');
-        state.stickers = [];
-        saveState();
-        renderMoment();
-        showToast('All stickers stored in Sticker Book');
-      });
-
-      document.getElementById('open-settings-btn').addEventListener('click', () => {
-        document.getElementById('low-stim-toggle').checked = state.lowStim;
-        document.getElementById('sleep-veil-setting-toggle').checked = state.sleepVeil;
-        document.getElementById('supabase-url-input').value = state.cloud.supabaseUrl || '';
-        document.getElementById('supabase-key-input').value = state.cloud.supabaseKey || '';
-        document.getElementById('drive-client-input').value = state.cloud.driveClientId || '';
-        document.getElementById('settings-modal').classList.remove('hidden');
-      });
-      document.getElementById('close-settings-btn').addEventListener('click', () => {
-        document.getElementById('settings-modal').classList.add('hidden');
-      });
-      document.getElementById('low-stim-toggle').addEventListener('change', e => {
-        state.lowStim = e.target.checked;
-        saveState();
-        renderAmbientWeather();
-        renderRoamingPets();
-      });
-      document.getElementById('sleep-veil-setting-toggle').addEventListener('change', e => {
-        state.sleepVeil = e.target.checked;
-        saveState();
-        renderHeader();
-        renderAmbientWeather();
-        renderRoamingPets();
-      });
-      document.getElementById('save-cloud-btn').addEventListener('click', () => {
-        state.cloud.supabaseUrl = document.getElementById('supabase-url-input').value.trim();
-        state.cloud.supabaseKey = document.getElementById('supabase-key-input').value.trim();
-        state.cloud.driveClientId = document.getElementById('drive-client-input').value.trim();
-        saveState();
-        renderHeader();
-        showToast('Sync hooks saved');
-      });
-      document.getElementById('export-json-btn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `softdays-${getDayKey(state.mode)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-      });
-      document.getElementById('import-json-input').addEventListener('change', e => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const data = JSON.parse(String(reader.result || '{}'));
-            state = { ...structuredClone(DEFAULT_STATE), ...data };
-            saveState();
-            renderAll();
-            showToast('Backup imported');
-          } catch {
-            showToast('Invalid JSON');
-          }
-        };
-        reader.readAsText(file);
-      });
-      document.getElementById('reset-state-btn').addEventListener('click', () => {
-        state = structuredClone(DEFAULT_STATE);
-        state.lastDayKey = getDayKey(state.mode);
-        saveState();
-        document.getElementById('settings-modal').classList.add('hidden');
-        renderAll();
-        showToast('Reset to clean blank state');
-      });
-
-      function renderAll() {
-        try {
-          renderHeader();
-          renderWeather();
-          renderMoods();
-          renderSpoons();
-          renderWins();
-          renderSleep();
-          renderBodyCheck();
-          renderWater();
-          renderBookshelf();
-          renderMoment();
-          renderFieldEnvironment();
-          renderCompanions();
-          renderPostcardBadge();
-          renderAmbientWeather();
-          renderRoamingPets();
-        } catch (err) {
-          console.error('SoftDays renderAll error:', err);
-        }
-      }
-
-      checkPostcards();
-      renderAll();
-    })();
-  </script>
-</body>
-</html>
+          moved = true;
+          const x = Math.max(8, Math.min(window.innerWidth - 48, e.clientX - offsetX));
+          const y = Math.max(8, window.scrollY + e.clientY
