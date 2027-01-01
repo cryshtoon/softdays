@@ -1,7 +1,1661 @@
-import os
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#16171C" />
+  <title>SoftDays — Gentle Self-Care & Reading Tracker</title>
 
-filename = "index_3-v3.html"
-if os.path.exists(filename):
-    print("Exists:", filename, "size:", os.path.getsize(filename))
-else:
-    print("Not found")
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            sd: {
+              bg: '#16171C',
+              card: '#23252C',
+              elevated: '#2C2F38',
+              accent: '#B8A9FF',
+              accentDeep: '#7C6EF5',
+              amber: '#F3C68F',
+              sage: '#9FD3B8',
+              text: '#EDEBE6',
+              muted: '#9CA0AD'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #16171C;
+      color: #EDEBE6;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    #weather-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; transition: opacity 0.6s ease; }
+    #weather-layer.paused * { animation-play-state: paused !important; }
+
+    .star { position: absolute; border-radius: 9999px; background: #E2DCFF; opacity: 0.25; animation: twinkle var(--dur, 4s) ease-in-out infinite alternate; animation-delay: var(--delay, 0s); }
+    @keyframes twinkle { 0% { opacity: 0.1; transform: scale(0.85); } 100% { opacity: 0.68; transform: scale(1.15); } }
+
+    .raindrop { position: absolute; top: -15%; width: 1.5px; height: 55px; background: linear-gradient(to bottom, rgba(184, 169, 255, 0), rgba(184, 169, 255, 0.24)); transform: rotate(18deg); animation: rainFall var(--dur, 2.2s) linear infinite; animation-delay: var(--delay, 0s); }
+    @keyframes rainFall { 0% { transform: translate3d(0, 0, 0) rotate(18deg); opacity: 0; } 15% { opacity: 0.85; } 85% { opacity: 0.45; } 100% { transform: translate3d(-110px, 125vh, 0) rotate(18deg); opacity: 0; } }
+
+    .cloud { position: absolute; border-radius: 9999px; background: radial-gradient(circle, rgba(124, 110, 245, 0.11) 0%, rgba(22, 23, 28, 0) 70%); filter: blur(26px); animation: driftCloud var(--dur, 38s) linear infinite; animation-delay: var(--delay, 0s); }
+    @keyframes driftCloud { 0% { transform: translate3d(-35vw, 0, 0); } 100% { transform: translate3d(135vw, 0, 0); } }
+
+    .frost { position: absolute; top: -10%; border-radius: 9999px; background: radial-gradient(circle, rgba(224, 240, 255, 0.7), rgba(184, 169, 255, 0.15)); animation: frostDrift var(--dur, 9s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+    @keyframes frostDrift { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 15% { opacity: 0.6; } 50% { transform: translate3d(18px, 55vh, 0); opacity: 0.42; } 85% { opacity: 0.5; } 100% { transform: translate3d(-12px, 115vh, 0); opacity: 0; } }
+
+    @keyframes hapticBounce { 0% { transform: scale(1); } 30% { transform: scale(0.86) rotate(-4deg); } 65% { transform: scale(1.12) rotate(3deg); } 100% { transform: scale(1) rotate(0deg); } }
+    .bounce-tap { animation: hapticBounce 0.36s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    @keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .companion-active { animation: gentleFloat 3.6s ease-in-out infinite; }
+    .companion-resting { opacity: 0.72; filter: saturate(0.72); transform: translateY(4px) scale(0.96); }
+
+    @keyframes toyWiggle { 0%, 100% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-10deg) scale(1.08); } 75% { transform: rotate(10deg) scale(1.08); } }
+    .toy-playing { animation: toyWiggle 0.55s ease-in-out 2; }
+
+    @keyframes floatUpFade { 0% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(0.8); } 100% { opacity: 0; transform: translate3d(-50%, -44px, 0) scale(1.22); } }
+    .pop-particle { position: absolute; pointer-events: none; font-size: 1rem; left: 50%; top: 0; animation: floatUpFade 0.85s ease-out forwards; z-index: 40; }
+
+    .water-glass { position: relative; height: 50px; border-radius: 6px 6px 12px 12px; border: 1.5px solid rgba(184, 169, 255, 0.22); border-top-width: 1px; background: rgba(22, 23, 28, 0.65); overflow: hidden; transition: transform 0.18s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+    .water-glass:active { transform: scale(0.92); }
+    .water-glass .water-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0%; background: linear-gradient(to top, rgba(94, 114, 235, 0.62) 0%, rgba(139, 155, 255, 0.46) 65%, rgba(184, 169, 255, 0.34) 100%); transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .water-glass.filled .water-fill { height: 78%; }
+    .water-glass.filled { border-color: rgba(162, 178, 255, 0.5); box-shadow: 0 0 12px rgba(124, 110, 245, 0.18); }
+    @keyframes waterRipple { 0% { transform: scale(0.2); opacity: 0.72; } 100% { transform: scale(2.4); opacity: 0; } }
+    .water-ripple { position: absolute; left: 50%; top: 42%; width: 18px; height: 18px; margin-left: -9px; margin-top: -9px; border-radius: 9999px; border: 1.5px solid rgba(214, 224, 255, 0.78); pointer-events: none; animation: waterRipple 0.55s ease-out forwards; }
+    .hydration-frost .water-glass { border-top: 2px solid rgba(218, 240, 255, 0.8); box-shadow: inset 0 3px 6px rgba(210, 238, 255, 0.22); }
+    @keyframes bubbleRise { 0% { transform: translateY(0) scale(0.8); opacity: 0; } 25% { opacity: 0.65; } 100% { transform: translateY(-28px) scale(1.1); opacity: 0; } }
+    .water-bubble { position: absolute; bottom: 4px; width: 3px; height: 3px; border-radius: 9999px; background: rgba(226, 236, 255, 0.75); pointer-events: none; opacity: 0; }
+    .hydration-warm .water-glass.filled .water-bubble { animation: bubbleRise var(--bdur, 2.8s) ease-in-out infinite; animation-delay: var(--bdelay, 0s); }
+
+    .spine-glow { box-shadow: 0 0 18px rgba(184, 169, 255, 0.36), 0 0 8px rgba(243, 198, 143, 0.22), inset 0 0 14px rgba(243, 198, 143, 0.18); }
+    @keyframes stampInk { 0% { opacity: 0; transform: scale(2) rotate(-14deg); } 55% { opacity: 1; transform: scale(0.92) rotate(-6deg); } 75% { transform: scale(1.04) rotate(-8deg); } 100% { opacity: 0.92; transform: scale(1) rotate(-7deg); } }
+    .ink-stamp-anim { animation: stampInk 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .stamp-badge { border: 1.5px solid rgba(184, 169, 255, 0.65); color: #DFD7FF; background: rgba(124, 110, 245, 0.14); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.04em; transform: rotate(-7deg); }
+
+    /* Vent & Release Animations (Card & Field) */
+    @keyframes ventFloat {
+      0% { transform: translate(-50%, 0) scale(0.95); opacity: 1; }
+      40% { transform: translate(-48%, -42px) scale(1); opacity: 0.95; }
+      100% { transform: translate(-52%, var(--float-dist, -145px)) scale(0.82); opacity: 0; }
+    }
+    @keyframes ventPopBurst {
+      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15); opacity: 0; }
+    }
+    @keyframes ventRainDrop {
+      0% { transform: translateY(-14px); opacity: 0; }
+      20% { opacity: 0.85; }
+      100% { transform: translateY(var(--rain-dist, 130px)); opacity: 0; }
+    }
+    @keyframes ventDissolve {
+      0% { opacity: 1; filter: blur(0px); transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; filter: blur(7px); transform: translate(-50%, -44%) scale(0.92); }
+    }
+    .vent-balloon {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 16px;
+      max-width: 84%;
+      border-radius: 9999px;
+      background: rgba(184, 169, 255, 0.22);
+      border: 1px solid rgba(184, 169, 255, 0.5);
+      color: #EDEBE6;
+      font-size: 12px;
+      text-align: center;
+      animation: ventFloat var(--float-dur, 2.5s) ease-in forwards;
+      box-shadow: 0 8px 22px rgba(124, 110, 245, 0.28);
+      backdrop-filter: blur(4px);
+    }
+    .vent-balloon::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -14px;
+      width: 1px;
+      height: 14px;
+      background: rgba(184, 169, 255, 0.5);
+      transform: translateX(-50%);
+    }
+    .vent-particle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      animation: ventPopBurst 0.72s ease-out forwards;
+    }
+    .vent-drop {
+      position: absolute;
+      top: 0;
+      width: 2px;
+      height: 16px;
+      border-radius: 9999px;
+      background: rgba(214, 224, 255, 0.72);
+      animation: ventRainDrop var(--rain-dur, 1.25s) linear forwards;
+    }
+    .vent-dissolve-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 86%;
+      text-align: center;
+      font-size: 13px;
+      color: #EDEBE6;
+      animation: ventDissolve 1.55s ease-out forwards;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Full-Screen Open Field Room */
+    #field-room {
+      position: fixed;
+      inset: 0;
+      z-index: 48;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    #field-room.field-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+    }
+    #field-room.paused * { animation-play-state: paused !important; }
+    .field-sky-layer { position: absolute; inset: 0; pointer-events: none; transition: background 0.8s ease; }
+    .field-weather-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .field-hills {
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: -6%;
+      height: 36%;
+      pointer-events: none;
+      transition: background 0.8s ease;
+    }
+    .field-hill-back {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: 12%;
+      height: 28%;
+      border-radius: 65% 55% 0 0 / 100% 80% 0 0;
+      pointer-events: none;
+      opacity: 0.72;
+      transition: background 0.8s ease;
+    }
+    .field-hill-front {
+      position: absolute;
+      left: -12%;
+      right: -12%;
+      bottom: -8%;
+      height: 26%;
+      border-radius: 45% 65% 0 0 / 70% 95% 0 0;
+      pointer-events: none;
+      transition: background 0.8s ease;
+    }
+    @keyframes fieldPetSway {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .field-companion-bob { animation: fieldPetSway 4.2s ease-in-out infinite; }
+
+    .sheet-backdrop { transition: opacity 0.26s ease; }
+    .sheet-panel { transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    #sleep-veil { position: fixed; inset: 0; z-index: 45; background: rgba(10, 10, 14, 0.9); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); transition: opacity 0.4s ease; }
+    #sleep-veil.hidden-veil { opacity: 0; pointer-events: none; }
+
+    #toast-pill { transition: opacity 0.25s ease, transform 0.25s ease; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sd-accentDeep/40 selection:text-white">
+
+  <div id="weather-layer" aria-hidden="true"></div>
+
+  <!-- Full-Screen Open Field Room (Vent & Release) -->
+  <div id="field-room" class="field-hidden" role="dialog" aria-modal="true" aria-label="Open Field Vent and Release Room">
+    <div id="field-sky" class="field-sky-layer"></div>
+    <div id="field-weather" class="field-weather-layer" aria-hidden="true"></div>
+    <div class="field-hill-back" id="field-hill-back"></div>
+    <div class="field-hill-front" id="field-hill-front"></div>
+
+    <!-- Top Bar -->
+    <div class="relative z-10 mx-auto w-full max-w-md px-4 pt-4 flex items-center justify-between gap-2">
+      <button id="exit-field-btn" type="button" class="px-3.5 py-2 rounded-2xl bg-[#16171C]/75 backdrop-blur-md border border-white/15 text-xs font-medium text-sd-text hover:bg-[#23252C]/90 active:scale-95 transition flex items-center gap-1.5 shadow-lg">
+        <span>←</span><span>Back to Planner</span>
+      </button>
+      <div class="flex items-center gap-1.5">
+        <span id="field-atmosphere-pill" class="px-2.5 py-1.5 rounded-full bg-[#16171C]/70 backdrop-blur-md border border-white/10 text-[10px] text-sd-accent">Twilight • Clear</span>
+        <div class="rounded-2xl bg-[#16171C]/75 backdrop-blur-md border border-sd-accent/25 px-3 py-1.5 text-center">
+          <span id="field-vent-count" class="text-xs font-semibold text-sd-accent">0</span>
+          <span class="text-[9px] text-sd-muted uppercase tracking-wide ml-1">let go</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Release Stage -->
+    <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 pointer-events-none">
+      <div id="field-stage" class="relative w-full max-w-md h-64 sm:h-72 rounded-3xl overflow-hidden"></div>
+      <p id="field-whisper" class="mt-2 text-xs text-sd-text/80 text-center max-w-xs drop-shadow">
+        An open meadow for what you don't need to carry back.
+      </p>
+    </div>
+
+    <!-- Bottom Composer & Companion Edge -->
+    <div class="relative z-10 mx-auto w-full max-w-md px-4 pb-6">
+      <div class="flex items-end justify-between px-2 mb-2">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#16171C]/65 backdrop-blur-md border border-white/10">
+          <span id="field-companion-emoji" class="text-2xl field-companion-bob">🐱</span>
+          <span id="field-companion-note" class="text-[10px] text-sd-muted">Sitting quietly by the grass</span>
+        </div>
+        <span class="text-[10px] text-sd-muted/85 bg-[#16171C]/55 px-2.5 py-1 rounded-full">Nothing saved</span>
+      </div>
+
+      <div class="rounded-3xl bg-[#1E2027]/88 backdrop-blur-md border border-white/12 p-3.5 shadow-2xl">
+        <textarea
+          id="field-vent-input"
+          rows="2"
+          maxlength="300"
+          placeholder="Leave it out in the open field..."
+          class="w-full resize-none rounded-2xl bg-sd-bg/80 border border-white/10 px-3.5 py-2.5 text-xs text-sd-text placeholder:text-sd-muted/55 focus:outline-none focus:border-sd-accent/50"
+        ></textarea>
+        <div class="mt-2.5 grid grid-cols-3 gap-2">
+          <button id="field-balloon-btn" type="button" class="rounded-2xl bg-sd-bg/85 hover:bg-sd-accentDeep/30 border border-white/10 px-2.5 py-2.5 text-[11px] font-medium text-sd-text active:scale-95 transition flex items-center justify-center gap-1">
+            <span>🎈</span><span>Float Away</span>
+          </button>
+          <button id="field-pop-btn" type="button" class="rounded-2xl bg-sd-bg/85 hover:bg-sd-accentDeep/30 border border-white/10 px-2.5 py-2.5 text-[11px] font-medium text-sd-text active:scale-95 transition flex items-center justify-center gap-1">
+            <span>💥</span><span>Pop It</span>
+          </button>
+          <button id="field-rain-btn" type="button" class="rounded-2xl bg-sd-bg/85 hover:bg-sd-accentDeep/30 border border-white/10 px-2.5 py-2.5 text-[11px] font-medium text-sd-text active:scale-95 transition flex items-center justify-center gap-1">
+            <span>🌧️</span><span>Rain Wash</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sleep-veil" class="hidden-veil flex flex-col items-center justify-center px-6 text-center" aria-live="polite">
+    <div class="max-w-xs w-full rounded-3xl bg-[#1B1C23]/95 border border-sd-accent/15 p-6 shadow-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-sd-card border border-white/5 flex items-center justify-center mx-auto mb-3 text-2xl opacity-85">🛌</div>
+      <p id="sleep-veil-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sd-elevated text-sd-accent text-[11px] font-medium mb-2">
+        <span>🌙</span><span>Sleeping until ~5 PM</span>
+      </p>
+      <p class="text-xs text-sd-muted leading-relaxed mb-5">Animations are paused and your companion is resting to keep the screen gentle.</p>
+      <button id="dismiss-sleep-veil-btn" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-sd-elevated hover:bg-sd-accentDeep/30 border border-white/10 text-sd-text text-xs font-medium active:scale-95 transition">
+        Peek / Dismiss Veil
+      </button>
+    </div>
+  </div>
+
+  <div id="toast-pill" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-sd-elevated/95 border border-sd-accent/30 text-sd-text text-xs shadow-2xl opacity-0 pointer-events-none -translate-y-2 whitespace-nowrap max-w-[92vw] truncate"></div>
+
+  <div class="relative z-10 mx-auto max-w-md min-h-screen flex flex-col px-4 pt-4 pb-28">
+
+    <header class="flex items-center justify-between gap-2 mb-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 shrink-0 rounded-2xl bg-sd-card border border-white/5 flex items-center justify-center shadow-lg">
+          <span class="text-lg">🌙</span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-base font-semibold tracking-tight text-sd-text leading-tight">SoftDays</h1>
+            <button id="shift-phase-badge" type="button" title="Tap to toggle Off-Day override (Night Shift Mode)" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-sd-elevated text-sd-accent border border-sd-accent/20 active:scale-95 transition truncate">
+              Night Shift
+            </button>
+            <span id="sync-status-pill" class="text-[9px] px-1.5 py-0.5 rounded-full bg-sd-bg/80 border border-white/10 text-sd-muted shrink-0">Local</span>
+          </div>
+          <p id="today-label" class="text-[11px] text-sd-muted truncate"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="open-shop-btn" type="button" class="px-2.5 py-2 rounded-2xl bg-sd-card border border-sd-amber/25 text-sd-amber hover:bg-sd-elevated active:scale-95 transition flex items-center gap-1 text-xs font-medium shadow-md" title="Open Shop & Treat Pouch">
+          <span>🪙</span><span id="coin-balance-label">25</span>
+        </button>
+        <button id="open-settings-btn" type="button" aria-label="Settings" class="p-2.5 rounded-2xl bg-sd-card border border-white/5 text-sd-muted hover:text-sd-accent hover:bg-sd-elevated active:scale-95 transition shadow-md">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+        </button>
+        <button id="toggle-canvas-btn" type="button" aria-label="Toggle ambient weather canvas" class="p-2.5 rounded-2xl bg-sd-card border border-white/5 text-sd-accent hover:bg-sd-elevated active:scale-95 transition flex items-center gap-1 shadow-md">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/>
+          </svg>
+          <span id="canvas-status-dot" class="w-1.5 h-1.5 rounded-full bg-sd-accent"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. Weather -->
+    <section class="rounded-3xl bg-sd-card/95 border border-white/5 p-3.5 mb-4 shadow-xl">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Weather</span>
+        <input id="temp-note-input" type="text" maxlength="28" placeholder="Temp / feel note..." class="w-36 px-2.5 py-1 rounded-xl bg-sd-bg/80 border border-white/10 text-[11px] text-sd-text placeholder:text-sd-muted/50 focus:outline-none focus:border-sd-accent/50" />
+      </div>
+      <div id="weather-grid" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+    </section>
+
+    <!-- 2. Mood Check-In -->
+    <section class="rounded-3xl bg-sd-card/95 border border-white/5 p-4 mb-4 shadow-xl">
+      <div class="flex items-center justify-between mb-2.5">
+        <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Mood Check-In</span>
+        <span class="text-[10px] text-sd-muted/80">Multi-select • +3 🪙 once/day</span>
+      </div>
+      <div id="mood-grid" class="grid grid-cols-2 gap-2"></div>
+    </section>
+
+    <!-- 3. Energy & Little Wins -->
+    <section class="rounded-3xl bg-sd-card/95 border border-white/5 p-4 mb-4 shadow-xl">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Energy Spoons</span>
+        <span id="spoons-count-label" class="text-xs font-medium text-sd-accent">3 / 5</span>
+      </div>
+      <div id="spoons-selector" class="grid grid-cols-5 gap-1.5 mb-3"></div>
+      <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/5">
+        <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Little Wins</span>
+        <span class="text-[10px] text-sd-muted/80">+5 🪙 once/day</span>
+      </div>
+      <div id="little-wins-list" class="mt-2 space-y-1.5"></div>
+    </section>
+
+    <!-- 4. Hydration -->
+    <section id="hydration-card" class="rounded-3xl bg-sd-card/95 border border-white/5 p-4 mb-4 shadow-xl transition-all duration-500">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h2 class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Hydration</h2>
+          <p id="hydration-hint" class="text-[11px] text-sd-muted/80 mt-0.5">Tap a glass to log water (+1 🪙 each)</p>
+        </div>
+        <span id="water-count-label" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sd-elevated text-sd-accent">0 / 8</span>
+      </div>
+      <div id="water-glass-row" class="grid grid-cols-8 gap-1.5 items-end"></div>
+    </section>
+
+    <!-- 5. Companion Corner -->
+    <section class="rounded-3xl bg-sd-card/95 border border-white/5 p-4 mb-4 shadow-xl">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Companion Corner</span>
+          <span id="companion-state-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-sd-elevated text-sd-accent">Cozy</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="open-toybox-btn" type="button" class="px-2.5 py-1 rounded-xl bg-sd-bg border border-white/10 text-[10px] text-sd-text hover:text-sd-accent active:scale-95 transition">🧸 Toys</button>
+          <button id="open-memories-btn" type="button" class="px-2.5 py-1 rounded-xl bg-sd-bg border border-white/10 text-[10px] text-sd-text hover:text-sd-accent active:scale-95 transition">📖 Memories</button>
+        </div>
+      </div>
+      <div id="companion-dock" class="flex items-center justify-between gap-1.5 mb-3"></div>
+      <div id="companion-stage" class="relative rounded-2xl bg-sd-bg/75 border border-white/5 px-3.5 py-3.5 mb-3 flex items-center justify-between transition-all duration-500">
+        <div id="treat-menu" class="hidden absolute -top-12 left-2 z-30 flex items-center gap-1 p-1 rounded-full bg-sd-elevated/95 border border-sd-accent/30 shadow-2xl">
+          <button data-action="pet" class="treat-action px-2.5 py-1.5 rounded-full text-[11px] font-medium text-sd-text hover:bg-sd-accentDeep/40 active:scale-95 transition">🤍 Pet</button>
+          <button data-action="catnip_cookie" class="treat-action px-2.5 py-1.5 rounded-full text-[11px] font-medium text-sd-text hover:bg-sd-accentDeep/40 active:scale-95 transition">🍪 <span id="menu-cookie-count">0</span></button>
+          <button data-action="moon_berry" class="treat-action px-2.5 py-1.5 rounded-full text-[11px] font-medium text-sd-text hover:bg-sd-accentDeep/40 active:scale-95 transition">🫐 <span id="menu-berry-count">0</span></button>
+        </div>
+        <button id="active-companion-btn" type="button" class="relative shrink-0 flex items-center justify-center w-16 h-16 rounded-2xl bg-sd-card border border-white/5 shadow-inner focus:outline-none select-none" aria-label="Interact with your companion">
+          <span id="active-companion-emoji" class="text-4xl transition-transform duration-300">🐱</span>
+          <span id="particle-anchor" class="absolute inset-0 pointer-events-none"></span>
+        </button>
+        <div class="flex-1 ml-3.5 min-w-0">
+          <div class="flex items-center justify-between gap-2 mb-0.5">
+            <span id="active-companion-name" class="text-sm font-medium text-sd-text truncate">Kitten</span>
+            <span id="companion-unlock-pill" class="text-[10px] px-2 py-0.5 rounded-full shrink-0">Unlocked</span>
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-sd-muted mb-1">
+            <span id="friendship-label">Lv. 1 • 24/100 XP</span>
+            <span id="craving-chip" class="text-sd-amber truncate ml-2"></span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-sd-card overflow-hidden mb-1">
+            <div id="friendship-bar" class="h-full rounded-full bg-gradient-to-r from-sd-accentDeep to-sd-accent transition-all duration-500" style="width: 24%;"></div>
+          </div>
+          <p id="companion-caption" class="text-[10px] text-sd-muted leading-snug truncate">Tap your companion to pet or share a treat.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[10px] uppercase tracking-wider text-sd-muted">Active Toys</span>
+        <div id="active-toys-row" class="flex items-center gap-2 min-h-[38px]"></div>
+      </div>
+    </section>
+
+    <!-- 6. Bookshelf -->
+    <section class="relative rounded-3xl bg-sd-card/95 border border-white/5 p-4 mb-4 shadow-xl">
+      <div id="rain-owl-visitor" class="hidden absolute -top-3 right-4 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sd-elevated border border-sd-accent/35 shadow-lg text-[10px] text-sd-accent">
+        <span>🦉</span><span>Rainy Reading Visitor</span>
+      </div>
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Bookshelf</h2>
+          <p id="chapters-today-label" class="text-[11px] text-sd-amber mt-0.5">0 chapters logged today</p>
+        </div>
+        <button id="open-add-book-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sd-elevated hover:bg-sd-accentDeep/30 text-sd-accent text-xs font-medium transition active:scale-95">+ Add Book</button>
+      </div>
+      <div class="flex items-center gap-1 p-1 rounded-2xl bg-sd-bg/75 mb-3" id="shelf-filter-bar">
+        <button data-filter="reading" class="shelf-filter-btn flex-1 py-1.5 px-2 rounded-xl text-[11px] font-medium transition">Currently Reading</button>
+        <button data-filter="finished" class="shelf-filter-btn flex-1 py-1.5 px-2 rounded-xl text-[11px] font-medium transition">Finished</button>
+        <button data-filter="all" class="shelf-filter-btn flex-1 py-1.5 px-2 rounded-xl text-[11px] font-medium transition">All</button>
+      </div>
+      <div class="relative">
+        <div id="bookshelf-scroll" class="flex items-end gap-3 overflow-x-auto no-scrollbar pb-2 pt-3 px-1 min-h-[184px]"></div>
+        <div class="h-2.5 w-full rounded-full bg-gradient-to-b from-[#343844] to-[#191B22] border-t border-white/10 shadow-inner"></div>
+      </div>
+    </section>
+
+    <!-- 7. Daily Image & Brain Dump -->
+    <section class="rounded-3xl bg-sd-card/95 border border-white/5 p-4 mb-4 shadow-xl">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h2 class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Daily Moment & Notes</h2>
+        <button id="toggle-sticker-bar-btn" type="button" class="px-2.5 py-1 rounded-xl bg-sd-bg border border-white/10 text-[10px] text-sd-accent active:scale-95 transition">✨ Stickers</button>
+      </div>
+      <div id="sticker-bar" class="hidden flex items-center justify-between gap-1.5 p-1.5 rounded-2xl bg-sd-bg/85 border border-sd-accent/20 mb-3">
+        <div class="flex items-center gap-1">
+          <button data-sticker="🌙" class="sticker-pick w-8 h-8 rounded-xl bg-sd-card hover:bg-sd-elevated text-sm transition active:scale-90">🌙</button>
+          <button data-sticker="🍵" class="sticker-pick w-8 h-8 rounded-xl bg-sd-card hover:bg-sd-elevated text-sm transition active:scale-90">🍵</button>
+          <button data-sticker="✨" class="sticker-pick w-8 h-8 rounded-xl bg-sd-card hover:bg-sd-elevated text-sm transition active:scale-90">✨</button>
+          <button data-sticker="🌧️" class="sticker-pick w-8 h-8 rounded-xl bg-sd-card hover:bg-sd-elevated text-sm transition active:scale-90">🌧️</button>
+          <button data-sticker="☁️" class="sticker-pick w-8 h-8 rounded-xl bg-sd-card hover:bg-sd-elevated text-sm transition active:scale-90">☁️</button>
+        </div>
+        <button id="clear-stickers-btn" type="button" class="px-2 py-1 rounded-lg text-[10px] text-sd-muted hover:text-sd-text">Clear</button>
+      </div>
+      <div id="photo-container" class="relative rounded-2xl bg-sd-bg/75 border border-dashed border-white/10 p-3 mb-3 overflow-hidden">
+        <div id="photo-stickers-layer" class="absolute inset-0 pointer-events-none z-10"></div>
+        <div id="photo-preview-wrap" class="hidden relative mb-2">
+          <img id="daily-photo-img" src="" alt="Daily moment" class="w-full max-h-52 object-cover rounded-xl border border-white/10" />
+          <button id="remove-photo-btn" type="button" class="absolute top-2 right-2 z-20 px-2 py-1 rounded-lg bg-black/70 text-[10px] text-sd-text border border-white/10">Remove</button>
+        </div>
+        <div id="photo-controls" class="flex flex-wrap items-center gap-2 relative z-20">
+          <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-sd-elevated text-[11px] text-sd-text border border-white/10 active:scale-95 transition">
+            <span>📷 Upload Photo</span>
+            <input id="photo-upload-input" type="file" accept="image/*" class="hidden" />
+          </label>
+          <input id="photo-url-input" type="url" placeholder="or paste image URL..." class="flex-1 min-w-[140px] px-2.5 py-1.5 rounded-xl bg-sd-card border border-white/10 text-[11px] text-sd-text placeholder:text-sd-muted/50 focus:outline-none focus:border-sd-accent/50" />
+        </div>
+      </div>
+      <div class="relative">
+        <div id="notes-stickers-layer" class="absolute inset-0 pointer-events-none z-10 overflow-hidden rounded-2xl"></div>
+        <textarea id="brain-dump-input" rows="3" placeholder="Brain dump or gentle note for today... (saves automatically)" class="w-full px-3.5 py-2.5 rounded-2xl bg-sd-bg/80 border border-white/10 text-xs text-sd-text placeholder:text-sd-muted/50 focus:outline-none focus:border-sd-accent/50 resize-none"></textarea>
+      </div>
+    </section>
+
+    <!-- 8. Vent & Release (Launcher to Open Field Room) -->
+    <section id="vent-release-card" class="rounded-3xl bg-sd-card/95 border border-white/5 p-4 mb-4 shadow-xl">
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 class="text-[11px] font-medium uppercase tracking-wider text-sd-muted">Vent &amp; Release</h2>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-sd-bg border border-sd-accent/20 text-sd-accent">Open Field</span>
+          </div>
+          <p class="text-[11px] text-sd-muted/80 mt-0.5">Step into a time- &amp; weather-matched meadow to let thoughts go. Nothing is saved.</p>
+        </div>
+        <div class="shrink-0 rounded-2xl bg-sd-bg/85 border border-sd-accent/20 px-3 py-1.5 text-center min-w-[58px]">
+          <div id="vent-count" class="text-sm font-semibold leading-none text-sd-accent">0</div>
+          <div class="text-[9px] text-sd-muted mt-0.5 uppercase tracking-wide">let go</div>
+        </div>
+      </div>
+
+      <button
+        id="enter-field-btn"
+        type="button"
+        class="mt-3 w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-sd-accentDeep/40 via-[#433E7A]/45 to-sd-elevated border border-sd-accent/35 text-sd-text text-xs font-medium hover:border-sd-accent/60 active:scale-[0.98] transition flex items-center justify-center gap-2 shadow-md"
+      >
+        <span>🌾</span>
+        <span>Step into the Open Field</span>
+      </button>
+    </section>
+
+    <footer id="footer-sync-label" class="mt-2 text-center text-[11px] text-sd-muted/70">
+      Saved locally in your browser • SoftDays
+    </footer>
+  </div>
+
+  <div id="resting-dock" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 px-4 py-2 rounded-full bg-sd-card/95 backdrop-blur-md border border-sd-accent/20 shadow-2xl">
+    <span id="resting-dock-emoji" class="text-xl opacity-80">🐱</span>
+    <div class="flex flex-col">
+      <span class="text-[11px] font-medium text-sd-text leading-none">Resting / Low-stim</span>
+      <span class="text-[10px] text-sd-muted mt-0.5">Take it slow</span>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div id="shop-backdrop" class="sheet-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] opacity-0 pointer-events-none flex items-end justify-center">
+    <div id="shop-panel" class="sheet-panel w-full max-w-md rounded-t-3xl bg-[#1E2027] border-t border-sd-accent/20 p-5 pb-7 shadow-2xl translate-y-full max-h-[88vh] overflow-y-auto no-scrollbar">
+      <div class="w-10 h-1 rounded-full bg-white/15 mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-3">
+        <div><h3 class="font-serif text-lg text-sd-text">Cozy Shop & Pouch</h3><p class="text-[11px] text-sd-muted">Earn coins gently by checking in, hydrating & reading.</p></div>
+        <button id="close-shop-btn" type="button" class="p-2 rounded-xl bg-sd-card text-sd-muted">✕</button>
+      </div>
+      <div class="flex items-center justify-between p-3 rounded-2xl bg-sd-bg/85 border border-sd-amber/20 mb-4">
+        <div class="flex items-center gap-2"><span class="text-xl">🪙</span><div><span id="shop-coin-balance" class="text-sm font-semibold text-sd-amber">25 coins</span><p id="shop-last-tx" class="text-[10px] text-sd-muted">No recent transaction</p></div></div>
+        <button id="coin-undo-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sd-card border border-white/10 text-[11px] text-sd-text disabled:opacity-40 active:scale-95 transition" disabled>↶ Undo</button>
+      </div>
+      <h4 class="text-[11px] uppercase tracking-wider text-sd-muted mb-2">Consumable Treats</h4>
+      <div id="shop-treats-list" class="space-y-2 mb-4"></div>
+      <h4 class="text-[11px] uppercase tracking-wider text-sd-muted mb-2">Persistent Toys (Species-Matched)</h4>
+      <div id="shop-toys-list" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <div id="toybox-backdrop" class="sheet-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] opacity-0 pointer-events-none flex items-end justify-center">
+    <div id="toybox-panel" class="sheet-panel w-full max-w-md rounded-t-3xl bg-[#1E2027] border-t border-sd-accent/20 p-5 pb-7 shadow-2xl translate-y-full max-h-[82vh] overflow-y-auto no-scrollbar">
+      <div class="w-10 h-1 rounded-full bg-white/15 mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-3">
+        <div><h3 class="font-serif text-lg text-sd-text">Toy Box</h3><p class="text-[11px] text-sd-muted">Choose up to 3 toys to keep active in Companion Corner.</p></div>
+        <button id="close-toybox-btn" type="button" class="p-2 rounded-xl bg-sd-card text-sd-muted">✕</button>
+      </div>
+      <div id="toybox-list" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <div id="memories-backdrop" class="sheet-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] opacity-0 pointer-events-none flex items-end justify-center">
+    <div id="memories-panel" class="sheet-panel w-full max-w-md rounded-t-3xl bg-[#1E2027] border-t border-sd-accent/20 p-5 pb-7 shadow-2xl translate-y-full max-h-[85vh] overflow-y-auto no-scrollbar">
+      <div class="w-10 h-1 rounded-full bg-white/15 mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-3">
+        <div><h3 class="font-serif text-lg text-sd-text">Memory Shelf</h3><p id="memories-subtitle" class="text-[11px] text-sd-muted">Quiet friendship milestones (Lv. 3, 5, 7)</p></div>
+        <button id="close-memories-btn" type="button" class="p-2 rounded-xl bg-sd-card text-sd-muted">✕</button>
+      </div>
+      <div id="memories-list" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <div id="book-sheet-backdrop" class="sheet-backdrop fixed inset-0 z-40 bg-black/70 backdrop-blur-[2px] opacity-0 pointer-events-none flex items-end justify-center">
+    <div id="book-sheet-panel" class="sheet-panel w-full max-w-md rounded-t-3xl bg-[#1E2027] border-t border-sd-accent/20 p-5 pb-7 shadow-2xl translate-y-full max-h-[88vh] overflow-y-auto no-scrollbar">
+      <div class="w-10 h-1 rounded-full bg-white/15 mx-auto mb-4"></div>
+      <div class="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-dashed border-sd-accent/25">
+        <div><span class="text-[10px] uppercase tracking-[0.2em] text-sd-muted">SoftDays Library Card</span><h3 id="sheet-book-title" class="font-serif text-xl text-sd-text mt-0.5 leading-snug">Book Title</h3><p id="sheet-book-author" class="text-xs text-sd-muted mt-0.5">Author</p></div>
+        <button id="close-sheet-btn" type="button" class="p-2 rounded-xl bg-sd-card text-sd-muted">✕</button>
+      </div>
+      <div class="mb-4">
+        <div class="flex items-center justify-between text-xs mb-1.5"><span class="text-sd-muted">Reading Progress</span><span id="sheet-progress-text" class="text-sd-accent font-medium">0 / 0 chapters</span></div>
+        <div class="w-full h-2.5 rounded-full bg-sd-bg overflow-hidden"><div id="sheet-progress-bar" class="h-full rounded-full bg-gradient-to-r from-sd-accentDeep via-sd-accent to-sd-amber transition-all duration-300" style="width: 0%;"></div></div>
+      </div>
+      <div class="mb-3">
+        <label for="night-note-input" class="block text-[11px] text-sd-muted mb-1">Optional one-line Night Note</label>
+        <input id="night-note-input" type="text" maxlength="90" placeholder="A cozy line, mood, or stopping point..." class="w-full px-3.5 py-2.5 rounded-2xl bg-sd-bg/85 border border-white/10 text-xs text-sd-text placeholder:text-sd-muted/50 focus:outline-none focus:border-sd-accent/50" />
+      </div>
+      <div class="flex items-center gap-2 mb-3">
+        <button id="log-chapter-btn" type="button" class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-sd-accentDeep to-[#6857EA] text-white text-xs font-semibold shadow-lg active:scale-[0.98] transition">🔖 +1 Chapter & Stamp Today</button>
+        <button id="toggle-status-btn" type="button" class="py-3 px-3.5 rounded-2xl bg-sd-card border border-white/10 text-sd-accent text-xs font-medium active:scale-95 transition whitespace-nowrap">Mark Finished</button>
+      </div>
+      <div class="flex items-center justify-end gap-2 mb-4">
+        <button id="remove-book-step1-btn" type="button" class="text-[11px] text-sd-muted hover:text-rose-300 px-2 py-1 rounded-lg">Remove book?</button>
+        <div id="remove-book-confirm-wrap" class="hidden flex items-center gap-1.5">
+          <span class="text-[10px] text-rose-300">Remove this book?</span>
+          <button id="remove-book-yes-btn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-[10px] text-rose-200">Remove</button>
+          <button id="remove-book-keep-btn" type="button" class="px-2.5 py-1 rounded-lg bg-sd-card border border-white/10 text-[10px] text-sd-text">Keep</button>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between mb-2"><span class="text-[11px] uppercase tracking-wider text-sd-muted">Date Stamp Log</span><span id="sheet-stamp-count" class="text-[11px] text-sd-muted">0 stamps</span></div>
+        <div id="stamp-grid" class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-sd-bg/75 border border-dashed border-white/10 min-h-[72px]"></div>
+        <div id="night-notes-list" class="mt-3 space-y-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="add-book-backdrop" class="sheet-backdrop fixed inset-0 z-40 bg-black/70 backdrop-blur-[2px] opacity-0 pointer-events-none flex items-end justify-center">
+    <div id="add-book-panel" class="sheet-panel w-full max-w-md rounded-t-3xl bg-[#1E2027] border-t border-sd-accent/20 p-5 pb-7 shadow-2xl translate-y-full">
+      <div class="w-10 h-1 rounded-full bg-white/15 mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-4"><h3 class="font-serif text-lg text-sd-text">Add to Bookshelf</h3><button id="close-add-book-btn" type="button" class="p-2 rounded-xl bg-sd-card text-sd-muted">✕</button></div>
+      <form id="add-book-form" class="space-y-3">
+        <div><label class="block text-[11px] text-sd-muted mb-1">Title</label><input id="new-book-title" required type="text" placeholder="e.g., Legends & Lattes" class="w-full px-3.5 py-2.5 rounded-2xl bg-sd-bg border border-white/10 text-xs text-sd-text focus:outline-none focus:border-sd-accent/50" /></div>
+        <div><label class="block text-[11px] text-sd-muted mb-1">Author</label><input id="new-book-author" required type="text" placeholder="e.g., Travis Baldree" class="w-full px-3.5 py-2.5 rounded-2xl bg-sd-bg border border-white/10 text-xs text-sd-text focus:outline-none focus:border-sd-accent/50" /></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-[11px] text-sd-muted mb-1">Total Chapters</label><input id="new-book-chapters" required type="number" min="1" max="500" value="20" class="w-full px-3.5 py-2.5 rounded-2xl bg-sd-bg border border-white/10 text-xs text-sd-text focus:outline-none focus:border-sd-accent/50" /></div>
+          <div><label class="block text-[11px] text-sd-muted mb-1">Spine Color</label>
+            <select id="new-book-color" class="w-full px-3 py-2.5 rounded-2xl bg-sd-bg border border-white/10 text-xs text-sd-text focus:outline-none focus:border-sd-accent/50">
+              <option value="#39306B">Twilight Violet</option><option value="#2C4356">Midnight Slate</option><option value="#4F334F">Plum Dusk</option><option value="#2D4C49">Deep Pine</option><option value="#574036">Warm Cedar</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 mt-2 rounded-2xl bg-gradient-to-r from-sd-accentDeep to-[#6857EA] text-white text-xs font-semibold shadow-lg active:scale-[0.98] transition">Place on Shelf</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="settings-backdrop" class="sheet-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-[2px] opacity-0 pointer-events-none flex items-end justify-center">
+    <div id="settings-panel" class="sheet-panel w-full max-w-md rounded-t-3xl bg-[#1E2027] border-t border-sd-accent/20 p-5 pb-7 shadow-2xl translate-y-full max-h-[90vh] overflow-y-auto no-scrollbar">
+      <div class="w-10 h-1 rounded-full bg-white/15 mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-4">
+        <div><h3 class="font-serif text-lg text-sd-text leading-tight">Schedule, Mode & Cloud</h3><p class="text-[11px] text-sd-muted mt-0.5">Day/Night Shift mode, Supabase sync & Google Drive photos.</p></div>
+        <button id="close-settings-btn" type="button" class="p-2 rounded-xl bg-sd-card text-sd-muted">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-sd-bg mb-4">
+        <button id="mode-day-btn" type="button" class="py-2.5 px-2 rounded-xl text-[11px] font-medium transition text-center">☀️ Day Mode<span class="block text-[9px] opacity-75">Midnight reset</span></button>
+        <button id="mode-night-btn" type="button" class="py-2.5 px-2 rounded-xl text-[11px] font-medium transition text-center">🌙 Night Shift Mode<span class="block text-[9px] opacity-75">Custom rollover & veil</span></button>
+      </div>
+
+      <form id="settings-form" class="space-y-3.5 mb-5">
+        <div id="nightshift-controls" class="space-y-3.5">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label for="sleep-start-input" class="block text-[11px] text-sd-muted mb-1">Sleep Start (24h)</label><input id="sleep-start-input" type="number" min="0" max="23" class="w-full px-3.5 py-2.5 rounded-2xl bg-sd-bg border border-white/10 text-xs text-sd-text" /></div>
+            <div><label for="day-boundary-input" class="block text-[11px] text-sd-muted mb-1">Day Rollover (24h)</label><input id="day-boundary-input" type="number" min="0" max="23" class="w-full px-3.5 py-2.5 rounded-2xl bg-sd-bg border border-white/10 text-xs text-sd-text" /></div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5"><span class="text-[11px] text-sd-muted">Weekly Shift Schedule</span><span class="text-[10px] text-sd-muted/70">Tap day to toggle Off</span></div>
+            <div id="schedule-editor-list" class="space-y-1.5"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button id="toggle-offday-override-btn" type="button" class="py-2.5 px-3 rounded-2xl text-[11px] font-medium border transition active:scale-95">Off-Day Override</button>
+            <button id="toggle-sleep-veil-btn" type="button" class="py-2.5 px-3 rounded-2xl text-[11px] font-medium bg-sd-bg border border-sd-accent/25 text-sd-accent active:scale-95">Test Sleep Veil</button>
+          </div>
+          <button id="reset-schedule-btn" type="button" class="w-full py-2 px-3 rounded-2xl text-[11px] font-medium bg-sd-bg/70 border border-white/10 text-sd-muted hover:text-sd-text active:scale-95">Reset to Default Schedule</button>
+        </div>
+        <div id="daymode-note" class="hidden rounded-2xl bg-sd-bg/70 border border-white/5 p-3 text-[11px] text-sd-muted leading-relaxed">
+          <strong class="text-sd-text">Day Mode is active.</strong> Water, moods, coins, and reading stamps reset at <strong>12:00 AM midnight</strong>.
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sd-accentDeep to-[#6857EA] text-white text-xs font-semibold shadow-lg active:scale-[0.98] transition">Save Schedule Settings</button>
+      </form>
+
+      <div class="rounded-2xl bg-sd-bg/80 border border-white/10 p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-medium uppercase tracking-wider text-sd-accent">Supabase Cloud Sync</span>
+          <span id="cloud-user-label" class="text-[10px] text-sd-muted">Not signed in</span>
+        </div>
+        <div class="flex gap-2">
+          <input id="cloud-email-input" type="email" placeholder="you@email.com" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-sd-card border border-white/10 text-xs text-sd-text placeholder:text-sd-muted/50" />
+          <button id="cloud-signin-btn" type="button" class="px-3 py-2 rounded-xl bg-sd-elevated border border-sd-accent/30 text-[11px] font-medium text-sd-accent active:scale-95">Magic Link</button>
+        </div>
+        <div class="flex gap-2">
+          <button id="cloud-sync-now-btn" type="button" class="flex-1 py-2 rounded-xl bg-sd-card border border-white/10 text-[11px] text-sd-text active:scale-95">Sync Now</button>
+          <button id="cloud-signout-btn" type="button" class="px-3 py-2 rounded-xl bg-sd-card border border-white/10 text-[11px] text-sd-muted active:scale-95">Sign Out</button>
+        </div>
+        <div class="pt-2 border-t border-white/5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[11px] font-medium text-sd-text">Google Drive Photos</p>
+            <p id="drive-status-label" class="text-[10px] text-sd-muted truncate">Folder: SoftDays Photos</p>
+          </div>
+          <button id="drive-connect-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-xl bg-sd-elevated border border-white/10 text-[11px] text-sd-amber active:scale-95">Connect Drive</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const CLOUD_CONFIG = {
+        SUPABASE_URL: 'https://htsmwppqxfaldgigunfk.supabase.co',
+        SUPABASE_ANON_KEY: 'sb_publishable_0wNgYKSODecy2015mO7hbQ_wxKMcNO8',
+        GOOGLE_CLIENT_ID: '334134010133-a86jehepvahdi7gvh5iufvctipedkp9v.apps.googleusercontent.com',
+        DRIVE_FOLDER_NAME: 'SoftDays Photos'
+      };
+
+      const sb = (CLOUD_CONFIG.SUPABASE_URL.startsWith('http') && window.supabase)
+        ? window.supabase.createClient(CLOUD_CONFIG.SUPABASE_URL, CLOUD_CONFIG.SUPABASE_ANON_KEY)
+        : null;
+
+      let syncTimer = null;
+      let driveAccessToken = null;
+      let driveFolderId = localStorage.getItem('softdays_drive_folder_id') || null;
+      let tokenClient = null;
+
+      function setSyncStatus(label) {
+        const pill = document.getElementById('sync-status-pill');
+        const foot = document.getElementById('footer-sync-label');
+        if (pill) pill.textContent = label;
+        if (foot) foot.textContent = `${label} • SoftDays`;
+      }
+
+      async function refreshCloudUserLabel() {
+        if (!sb) return;
+        const { data: { user } } = await sb.auth.getUser();
+        const el = document.getElementById('cloud-user-label');
+        if (el) el.textContent = user ? user.email : 'Not signed in';
+      }
+
+      async function signInWithMagicLink(email) {
+        if (!sb || !email) return;
+        const { error } = await sb.auth.signInWithOtp({
+          email,
+          options: { emailRedirectTo: window.location.origin + window.location.pathname }
+        });
+        if (error) return showToast('Sign-in error: ' + error.message);
+        showToast('Magic link sent — check your email!');
+      }
+
+      async function pullCloudState() {
+        if (!sb) return;
+        const { data: { user } } = await sb.auth.getUser();
+        await refreshCloudUserLabel();
+        if (!user) return setSyncStatus('Local');
+
+        const { data, error } = await sb
+          .from('softdays_state')
+          .select('data, updated_at')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (error) return setSyncStatus('Offline');
+        if (data && data.data) {
+          const localUpdated = Number(localStorage.getItem('softdays_updated_at') || 0);
+          const cloudUpdated = new Date(data.updated_at).getTime();
+          if (cloudUpdated > localUpdated) {
+            Object.entries(data.data).forEach(([k, v]) => {
+              localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
+            });
+            localStorage.setItem('softdays_updated_at', String(cloudUpdated));
+            state = loadState();
+            eco = loadEconomy();
+            renderAll();
+          }
+        }
+        setSyncStatus('Synced');
+      }
+
+      async function pushCloudState() {
+        if (!sb) return;
+        const { data: { user } } = await sb.auth.getUser();
+        if (!user) return setSyncStatus('Local');
+
+        const payload = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key || !key.startsWith('softdays_') || key === 'softdays_updated_at') continue;
+          payload[key] = localStorage.getItem(key);
+        }
+
+        const { error } = await sb.from('softdays_state').upsert({
+          user_id: user.id,
+          data: payload,
+          updated_at: new Date().toISOString()
+        });
+        setSyncStatus(error ? 'Offline' : 'Synced');
+      }
+
+      function scheduleCloudPush() {
+        localStorage.setItem('softdays_updated_at', String(Date.now()));
+        if (!sb) return;
+        clearTimeout(syncTimer);
+        setSyncStatus('Saving…');
+        syncTimer = setTimeout(pushCloudState, 2000);
+      }
+
+      function initGoogleDriveAuth() {
+        if (!window.google || !CLOUD_CONFIG.GOOGLE_CLIENT_ID.includes('.apps.googleusercontent.com')) return;
+        tokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: CLOUD_CONFIG.GOOGLE_CLIENT_ID,
+          scope: 'https://www.googleapis.com/auth/drive.file',
+          callback: (resp) => {
+            if (resp.error) return showToast('Drive auth cancelled');
+            driveAccessToken = resp.access_token;
+            const el = document.getElementById('drive-status-label');
+            if (el) el.textContent = 'Connected • SoftDays Photos';
+            showToast('Google Drive connected!');
+          }
+        });
+      }
+
+      function ensureDriveToken() {
+        return new Promise((resolve, reject) => {
+          if (driveAccessToken) return resolve(driveAccessToken);
+          if (!tokenClient) initGoogleDriveAuth();
+          if (!tokenClient) return reject(new Error('No Google Client ID'));
+          tokenClient.callback = (resp) => {
+            if (resp.error) return reject(resp);
+            driveAccessToken = resp.access_token;
+            resolve(driveAccessToken);
+          };
+          tokenClient.requestAccessToken({ prompt: '' });
+        });
+      }
+
+      async function getOrCreateDriveFolder(token) {
+        if (driveFolderId) return driveFolderId;
+        const q = encodeURIComponent(`name = '${CLOUD_CONFIG.DRIVE_FOLDER_NAME}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
+        const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const searchData = await searchRes.json();
+        if (searchData.files?.[0]?.id) {
+          driveFolderId = searchData.files[0].id;
+        } else {
+          const createRes = await fetch('https://www.googleapis.com/drive/v3/files', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: CLOUD_CONFIG.DRIVE_FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder' })
+          });
+          const folder = await createRes.json();
+          driveFolderId = folder.id;
+        }
+        localStorage.setItem('softdays_drive_folder_id', driveFolderId);
+        return driveFolderId;
+      }
+
+      async function uploadPhotoToDrive(blob, fileName = `softdays-${Date.now()}.jpg`) {
+        const token = await ensureDriveToken();
+        const folderId = await getOrCreateDriveFolder(token);
+        const metadata = { name: fileName, parents: [folderId] };
+        const form = new FormData();
+        form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+        form.append('file', blob);
+        const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}` },
+          body: form
+        });
+        const uploaded = await res.json();
+        return `https://lh3.googleusercontent.com/d/${uploaded.id}`;
+      }
+
+      const STATE_KEY = 'softdays_state_v1';
+      const ECO_KEY = 'softdays_economy_v1';
+      const VENT_COUNT_KEY = 'softdays_vent_release_count';
+      const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+      const WEATHER_OPTIONS = [
+        { id: 'clear', label: 'Clear', emoji: '✨', canvas: 'clear' },
+        { id: 'rain', label: 'Rain', emoji: '🌧️', canvas: 'rain' },
+        { id: 'overcast', label: 'Overcast', emoji: '☁️', canvas: 'overcast' },
+        { id: 'freezing', label: 'Freezing', emoji: '❄️', canvas: 'freezing' },
+        { id: 'breezy', label: 'Breezy', emoji: '🍃', canvas: 'overcast' },
+        { id: 'storm', label: 'Storm', emoji: '⛈️', canvas: 'rain' },
+        { id: 'warm', label: 'Warm', emoji: '🌤️', canvas: 'clear' }
+      ];
+
+      const MOOD_OPTIONS = [
+        { id: 'great', label: 'Great', emoji: '😊' },
+        { id: 'good', label: 'Good', emoji: '🙂' },
+        { id: 'okay', label: 'Okay', emoji: '😌' },
+        { id: 'tired', label: 'Tired', emoji: '🥱' },
+        { id: 'overwhelmed', label: 'Overwhelmed', emoji: '🎧' },
+        { id: 'down', label: 'Down', emoji: '🌧️' }
+      ];
+
+      const DEFAULT_SHIFT_CONFIG = {
+        sleepStartHour: 9,
+        dayBoundaryHour: 17,
+        schedule: {
+          0: { enabled: false, start: '23:59', end: '06:00' },
+          1: { enabled: false, start: '23:59', end: '06:00' },
+          2: { enabled: true,  start: '23:59', end: '06:00' },
+          3: { enabled: true,  start: '23:59', end: '06:00' },
+          4: { enabled: true,  start: '23:59', end: '06:00' },
+          5: { enabled: true,  start: '19:00', end: '06:00' },
+          6: { enabled: true,  start: '19:00', end: '06:00' }
+        }
+      };
+
+      const COMPANIONS = [
+        { id: 'kitten', name: 'Kitten', emoji: '🐱', unlocked: true, caption: 'Curled nearby and purring softly.' },
+        { id: 'owl', name: 'Owl', emoji: '🦉', unlocked: true, caption: 'Keeping calm watch through the night.' },
+        { id: 'puppy', name: 'Puppy', emoji: '🐶', unlocked: false, caption: 'Visiting guest — stays once unlocked!' },
+        { id: 'luna_moth', name: 'Luna Moth', emoji: '🦋', unlocked: false, caption: 'Rare full-spoon visitor fluttering by.' },
+        { id: 'snowman', name: 'Snowman', emoji: '⛄', unlocked: false, caption: 'Chilly visitor for freezing weather.' }
+      ];
+
+      const TREAT_CATALOG = [
+        { id: 'catnip_cookie', name: 'Catnip Cookie', emoji: '🍪', cost: 8, xp: 12, desc: 'Consumed on use • +12 XP if unlocked' },
+        { id: 'moon_berry', name: 'Moon Berry', emoji: '🫐', cost: 10, xp: 15, desc: 'Consumed on use • +15 XP if unlocked' }
+      ];
+
+      const TOY_CATALOG = [
+        { id: 'yarn_ball', name: 'Yarn Ball', emoji: '🧶', cost: 25, species: ['kitten'], label: 'For Kitten' },
+        { id: 'cedar_bell', name: 'Cedar Perch Bell', emoji: '🔔', cost: 30, species: ['owl'], label: 'For Owl' },
+        { id: 'plush_rope', name: 'Plush Tug Rope', emoji: '🪢', cost: 30, species: ['puppy', 'fox'], label: 'For Puppy / Fox' },
+        { id: 'lantern_blossom', name: 'Lantern Blossom', emoji: '🏮', cost: 35, species: ['luna_moth', 'butterfly'], label: 'For Luna Moth' }
+      ];
+
+      function cloneDefaultSchedule() {
+        const out = {};
+        for (let d = 0; d < 7; d++) out[d] = { ...DEFAULT_SHIFT_CONFIG.schedule[d] };
+        return out;
+      }
+      function parseTimeToHours(str, fallback = 0) {
+        if (!str || typeof str !== 'string') return fallback;
+        const [hh, mm] = str.split(':').map(Number);
+        return Number.isFinite(hh) ? hh + (Number.isFinite(mm) ? mm / 60 : 0) : fallback;
+      }
+      function formatHourLabel(h) {
+        const hr = ((Number(h) % 24) + 24) % 24;
+        if (hr === 0) return '12 AM';
+        if (hr === 12) return '12 PM';
+        return hr > 12 ? `${hr - 12} PM` : `${hr} AM`;
+      }
+      function isHourInRange(hour, start, end) {
+        if (start === end) return false;
+        return start < end ? (hour >= start && hour < end) : (hour >= start || hour < end);
+      }
+
+      const DEFAULT_STATE = {
+        scheduleMode: 'nightshift', weatherState: 'clear', tempNote: '', canvasPaused: false,
+        moods: [], spoons: 3,
+        littleWins: [
+          { id: 'w1', text: 'Unclench jaw & drop shoulders', done: false },
+          { id: 'w2', text: 'Eat something gentle', done: false },
+          { id: 'w3', text: 'Take a slow breath', done: false }
+        ],
+        companionId: 'kitten', companionXp: { kitten: 24, owl: 10, puppy: 0, luna_moth: 0, snowman: 0 },
+        shiftConfig: { sleepStartHour: 9, dayBoundaryHour: 17, schedule: cloneDefaultSchedule() },
+        offDayOverride: false, manualSleepVeil: false, sleepVeilDismissedKey: null,
+        lastCheckInDate: '', waterCount: 0, chaptersLoggedToday: 0, dailyPhoto: '', brainDump: '',
+        shelfFilter: 'reading', activeBookId: null,
+        books: [
+          { id: 'book-1', title: 'A Psalm for the Wild-Built', author: 'Becky Chambers', currentChapter: 3, totalChapters: 7, status: 'reading', color: '#39306B', stamps: ['2026-12-28', '2026-12-30'], nightNotes: [{ date: '2026-12-30', text: 'Warm tea chapter before rest.' }] },
+          { id: 'book-2', title: 'The House in the Cerulean Sea', author: 'TJ Klune', currentChapter: 9, totalChapters: 19, status: 'reading', color: '#2C4356', stamps: ['2026-12-27'], nightNotes: [] },
+          { id: 'book-3', title: 'Kiki’s Delivery Service', author: 'Eiko Kadono', currentChapter: 11, totalChapters: 11, status: 'finished', color: '#4F334F', stamps: ['2026-12-24'], nightNotes: [] }
+        ]
+      };
+
+      const DEFAULT_ECONOMY = {
+        coins: 25, lastCoinTx: null, earnedToday: {},
+        treats: { catnip_cookie: 1, moon_berry: 0 },
+        ownedToys: ['yarn_ball'], activeToys: ['yarn_ball'],
+        stickers: [], memories: { kitten: [{ milestone: 3, note: 'Curled up softly after a long week.' }] }
+      };
+
+      let state = loadState();
+      let eco = loadEconomy();
+      let toastTimer = null, treatMenuTimer = null, lastStampedBookId = null, fieldVentTimer = null, fieldOpen = false;
+
+      function getActiveBoundaryHour() { return state.scheduleMode === 'day' ? 0 : (state.shiftConfig?.dayBoundaryHour ?? 17); }
+      function getDayKey(date = new Date()) {
+        const shifted = new Date(date.getTime() - getActiveBoundaryHour() * 3600000);
+        return `${shifted.getFullYear()}-${String(shifted.getMonth() + 1).padStart(2, '0')}-${String(shifted.getDate()).padStart(2, '0')}`;
+      }
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STATE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          const p = JSON.parse(raw);
+          return { ...DEFAULT_STATE, ...p, shiftConfig: { ...DEFAULT_SHIFT_CONFIG, ...(p.shiftConfig || {}), schedule: { ...cloneDefaultSchedule(), ...(p.shiftConfig?.schedule || {}) } }, companionXp: { ...DEFAULT_STATE.companionXp, ...(p.companionXp || {}) } };
+        } catch { return structuredClone(DEFAULT_STATE); }
+      }
+      function saveState() {
+        try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch {}
+        scheduleCloudPush();
+      }
+      function loadEconomy() {
+        try {
+          const raw = localStorage.getItem(ECO_KEY);
+          if (!raw) return structuredClone(DEFAULT_ECONOMY);
+          const p = JSON.parse(raw);
+          return { ...DEFAULT_ECONOMY, ...p, treats: { ...DEFAULT_ECONOMY.treats, ...(p.treats || {}) }, earnedToday: p.earnedToday || {}, ownedToys: Array.isArray(p.ownedToys) ? p.ownedToys : ['yarn_ball'], activeToys: Array.isArray(p.activeToys) ? p.activeToys.slice(0, 3) : ['yarn_ball'], stickers: Array.isArray(p.stickers) ? p.stickers : [], memories: p.memories || {} };
+        } catch { return structuredClone(DEFAULT_ECONOMY); }
+      }
+      function saveEconomy() {
+        try { localStorage.setItem(ECO_KEY, JSON.stringify(eco)); } catch {}
+        scheduleCloudPush();
+      }
+
+      // Vent & Release helpers (zero text saved, no coins earned)
+      function getVentCount() {
+        return parseInt(localStorage.getItem(VENT_COUNT_KEY) || '0', 10) || 0;
+      }
+      function renderVentCount() {
+        const count = String(getVentCount());
+        const c1 = document.getElementById('vent-count');
+        const c2 = document.getElementById('field-vent-count');
+        if (c1) c1.textContent = count;
+        if (c2) c2.textContent = count;
+      }
+
+      function getTimeOfDayPalette(date = new Date()) {
+        const h = date.getHours() + date.getMinutes() / 60;
+        if (h >= 5.5 && h < 8.5) {
+          return {
+            name: 'Dawn',
+            sky: 'linear-gradient(180deg, #272542 0%, #5B476B 48%, #C89D8C 100%)',
+            hillBack: '#394652',
+            hillFront: '#22332D',
+            showStars: false
+          };
+        }
+        if (h >= 8.5 && h < 16.5) {
+          return {
+            name: 'Daylight',
+            sky: 'linear-gradient(180deg, #263654 0%, #486488 55%, #8CA7B5 100%)',
+            hillBack: '#345254',
+            hillFront: '#1F3A32',
+            showStars: false
+          };
+        }
+        if (h >= 16.5 && h < 19.5) {
+          return {
+            name: 'Golden Dusk',
+            sky: 'linear-gradient(180deg, #201D38 0%, #5A3A5E 52%, #C97D63 100%)',
+            hillBack: '#34354B',
+            hillFront: '#1B2B2B',
+            showStars: true
+          };
+        }
+        return {
+          name: 'Night Field',
+          sky: 'linear-gradient(180deg, #0D0F18 0%, #1B1E34 56%, #2C294A 100%)',
+          hillBack: '#1B2334',
+          hillFront: '#111E20',
+          showStars: true
+        };
+      }
+
+      function renderFieldAtmosphere() {
+        const room = document.getElementById('field-room');
+        const skyEl = document.getElementById('field-sky');
+        const weatherEl = document.getElementById('field-weather');
+        const hillBack = document.getElementById('field-hill-back');
+        const hillFront = document.getElementById('field-hill-front');
+        const pill = document.getElementById('field-atmosphere-pill');
+        const compEmoji = document.getElementById('field-companion-emoji');
+        const compNote = document.getElementById('field-companion-note');
+        if (!room || !skyEl || !weatherEl) return;
+
+        const tod = getTimeOfDayPalette();
+        const weatherMeta = WEATHER_OPTIONS.find(w => w.id === state.weatherState) || WEATHER_OPTIONS[0];
+        const paused = state.canvasPaused || isSleepVeilActive();
+
+        room.classList.toggle('paused', paused);
+        skyEl.style.background = tod.sky;
+        if (hillBack) hillBack.style.background = tod.hillBack;
+        if (hillFront) hillFront.style.background = tod.hillFront;
+        if (pill) pill.textContent = `${tod.name} • ${weatherMeta.label}`;
+
+        const activeComp = COMPANIONS.find(c => c.id === state.companionId) || COMPANIONS[0];
+        if (compEmoji) compEmoji.textContent = activeComp.emoji;
+        if (compNote) compNote.textContent = paused ? 'Resting quietly in the grass' : 'Sitting quietly by the grass';
+
+        weatherEl.innerHTML = '';
+        const frag = document.createDocumentFragment();
+
+        if (tod.showStars && (weatherMeta.canvas === 'clear' || weatherMeta.canvas === 'overcast')) {
+          const count = weatherMeta.canvas === 'clear' ? 38 : 12;
+          for (let i = 0; i < count; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            const sz = 1.5 + Math.random() * 2.4;
+            s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*62}%;--dur:${3+Math.random()*4}s;--delay:${Math.random()*3}s`;
+            frag.appendChild(s);
+          }
+        }
+        if (weatherMeta.canvas === 'rain') {
+          for (let i = 0; i < 28; i++) {
+            const r = document.createElement('div');
+            r.className = 'raindrop';
+            r.style.cssText = `left:${Math.random()*115}%;--dur:${1.2+Math.random()*1.2}s;--delay:${Math.random()*2.2}s`;
+            frag.appendChild(r);
+          }
+        } else if (weatherMeta.canvas === 'overcast') {
+          for (let i = 0; i < 5; i++) {
+            const c = document.createElement('div');
+            c.className = 'cloud';
+            const w = 200 + Math.random() * 140;
+            c.style.cssText = `width:${w}px;height:${w*0.48}px;top:${6+i*12}%;--dur:${26+Math.random()*18}s;--delay:${-Math.random()*24}s`;
+            frag.appendChild(c);
+          }
+        } else if (weatherMeta.canvas === 'freezing') {
+          for (let i = 0; i < 30; i++) {
+            const f = document.createElement('div');
+            f.className = 'frost';
+            const sz = 2.5 + Math.random() * 4;
+            f.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;--dur:${5.5+Math.random()*5.5}s;--delay:${Math.random()*5}s`;
+            frag.appendChild(f);
+          }
+        }
+        weatherEl.appendChild(frag);
+      }
+
+      function openFieldRoom() {
+        fieldOpen = true;
+        renderFieldAtmosphere();
+        renderVentCount();
+        document.getElementById('field-room').classList.remove('field-hidden');
+        setTimeout(() => document.getElementById('field-vent-input')?.focus(), 180);
+      }
+
+      function closeFieldRoom() {
+        fieldOpen = false;
+        const inp = document.getElementById('field-vent-input');
+        if (inp) inp.value = '';
+        document.getElementById('field-room').classList.add('field-hidden');
+      }
+
+      function releaseVentInField(mode) {
+        const input = document.getElementById('field-vent-input');
+        const stage = document.getElementById('field-stage');
+        const whisper = document.getElementById('field-whisper');
+        if (!input || !stage) return;
+
+        const text = input.value.trim();
+        if (!text) {
+          showToast('Write a thought first to let it go.');
+          return;
+        }
+
+        // Clear immediately so nothing written is ever stored
+        input.value = '';
+        stage.innerHTML = '';
+        clearTimeout(fieldVentTimer);
+
+        const snippet = text.length > 48 ? text.slice(0, 48) + '…' : text;
+
+        if (mode === 'balloon') {
+          const b = document.createElement('div');
+          b.className = 'vent-balloon';
+          b.style.setProperty('--float-dist', '-210px');
+          b.style.setProperty('--float-dur', '3.1s');
+          b.textContent = snippet;
+          stage.appendChild(b);
+          if (whisper) whisper.textContent = 'Drifting higher into the open sky…';
+        } else if (mode === 'pop') {
+          const colors = ['#B8A9FF', '#9FD3B8', '#F3C68F', '#f9a8d4', '#93c5fd'];
+          for (let i = 0; i < 22; i++) {
+            const p = document.createElement('span');
+            const angle = (Math.PI * 2 * i) / 22;
+            const dist = 54 + Math.random() * 54;
+            p.className = 'vent-particle';
+            p.style.background = colors[i % colors.length];
+            p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+            p.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+            stage.appendChild(p);
+          }
+          if (whisper) whisper.textContent = 'Let go in a quiet burst.';
+        } else if (mode === 'rain') {
+          const msg = document.createElement('div');
+          msg.className = 'vent-dissolve-text';
+          msg.textContent = snippet;
+          stage.appendChild(msg);
+
+          for (let i = 0; i < 32; i++) {
+            const d = document.createElement('span');
+            d.className = 'vent-drop';
+            d.style.left = `${Math.random() * 100}%`;
+            d.style.setProperty('--rain-dist', '250px');
+            d.style.setProperty('--rain-dur', `${1.05 + Math.random() * 0.65}s`);
+            d.style.animationDelay = `${Math.random() * 0.55}s`;
+            stage.appendChild(d);
+          }
+          if (whisper) whisper.textContent = 'Washed into the meadow.';
+        }
+
+        // Increment count only (no coins earned)
+        localStorage.setItem(VENT_COUNT_KEY, String(getVentCount() + 1));
+        scheduleCloudPush();
+        renderVentCount();
+
+        fieldVentTimer = setTimeout(() => {
+          stage.innerHTML = '';
+          if (whisper) whisper.textContent = "An open meadow for what you don't need to carry back.";
+        }, 3100);
+      }
+
+      function reconcileDayRollover() {
+        const key = getDayKey();
+        if (state.lastCheckInDate && state.lastCheckInDate !== key) {
+          state.waterCount = 0; state.chaptersLoggedToday = 0; state.moods = [];
+          state.littleWins.forEach(w => (w.done = false));
+          state.offDayOverride = false; state.sleepVeilDismissedKey = null;
+        }
+        state.lastCheckInDate = key;
+        try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch {}
+      }
+      reconcileDayRollover();
+
+      function showToast(msg) {
+        const el = document.getElementById('toast-pill');
+        el.textContent = msg;
+        el.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none'); el.classList.remove('opacity-100', 'translate-y-0'); }, 2300);
+      }
+
+      function earnCoins(amount, label, bucket) {
+        const dk = getDayKey();
+        eco.earnedToday[dk] = eco.earnedToday[dk] || { mood: false, water: 0, wins: false, chapter: false };
+        const rec = eco.earnedToday[dk];
+        if (bucket === 'mood' && rec.mood) return;
+        if (bucket === 'wins' && rec.wins) return;
+        if (bucket === 'chapter' && rec.chapter) return;
+        if (bucket === 'water' && rec.water >= 8) return;
+        if (bucket === 'water') rec.water += 1; else rec[bucket] = true;
+        eco.coins += amount;
+        eco.lastCoinTx = { type: 'earn', amount, label };
+        saveEconomy();
+        renderCoinUI();
+        showToast(`+${amount} 🪙 ${label}`);
+      }
+      function spendCoins(amount, label) {
+        if (eco.coins < amount) { showToast('Not enough coins yet — no rush!'); return false; }
+        eco.coins -= amount;
+        eco.lastCoinTx = { type: 'spend', amount, label };
+        saveEconomy();
+        renderCoinUI();
+        return true;
+      }
+      function undoLastCoinTx() {
+        const tx = eco.lastCoinTx;
+        if (!tx) return;
+        eco.coins = tx.type === 'spend' ? eco.coins + tx.amount : Math.max(0, eco.coins - tx.amount);
+        const undone = tx.label;
+        eco.lastCoinTx = null;
+        saveEconomy();
+        renderCoinUI(); renderShop();
+        showToast(`Undid: ${undone}`);
+      }
+
+      function getShiftPhase(date = new Date()) {
+        if (state.scheduleMode === 'day') return { key: 'day-mode', label: 'Day Mode' };
+        const cfg = state.shiftConfig || DEFAULT_SHIFT_CONFIG;
+        const schedule = cfg.schedule || DEFAULT_SHIFT_CONFIG.schedule;
+        const h = date.getHours() + date.getMinutes() / 60;
+        const day = date.getDay(), prevDay = (day + 6) % 7;
+        if (isHourInRange(h, cfg.sleepStartHour, cfg.dayBoundaryHour)) return { key: 'sleep-window', label: 'Sleep Window' };
+        if (state.offDayOverride) return { key: 'off-day', label: 'Off-Day' };
+        const prevShift = schedule[prevDay], prevEnd = prevShift ? parseTimeToHours(prevShift.end, 6) : 6;
+        if (h < prevEnd) return prevShift?.enabled ? { key: 'on-shift', label: 'On Shift' } : { key: 'off-day', label: 'Off-Day' };
+        if (h >= prevEnd && h < cfg.sleepStartHour) return prevShift?.enabled ? { key: 'wind-down', label: 'Wind-Down' } : { key: 'off-day', label: 'Off-Day' };
+        const todayShift = schedule[day];
+        if (!todayShift?.enabled) return { key: 'off-day', label: 'Off-Day' };
+        return h >= parseTimeToHours(todayShift.start, 19) ? { key: 'on-shift', label: 'On Shift' } : { key: 'pre-shift', label: 'Pre-Shift' };
+      }
+      function isSleepVeilActive() {
+        if (state.scheduleMode === 'day') return false;
+        return state.manualSleepVeil || (getShiftPhase().key === 'sleep-window' && state.sleepVeilDismissedKey !== getDayKey());
+      }
+      function isLowStimState() { return state.spoons <= 2 || state.moods.includes('overwhelmed') || isSleepVeilActive(); }
+      function getPetLevel(xp) { return Math.min(7, Math.floor(xp / 100) + 1); }
+      function addCompanionXp(petId, amount) {
+        const comp = COMPANIONS.find(c => c.id === petId);
+        if (!comp || !comp.unlocked) return false;
+        state.companionXp[petId] = (state.companionXp[petId] || 0) + amount;
+        saveState();
+        return true;
+      }
+      function getDailyCraving(petId) {
+        const options = ['Cookie 🍪', 'Moon Berry 🫐', 'Yarn Ball 🧶', 'Cozy Pet 🤍'];
+        const seed = (getDayKey() + petId).split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+        return options[seed % options.length];
+      }
+
+      function renderHeaderAndMode() {
+        const phase = getShiftPhase();
+        document.getElementById('shift-phase-badge').textContent = phase.label;
+        const dateStr = new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+        document.getElementById('today-label').textContent = `${dateStr} • ${state.scheduleMode === 'day' ? '12 AM reset' : `rollover ${formatHourLabel(state.shiftConfig.dayBoundaryHour)}`}`;
+        const veilActive = isSleepVeilActive();
+        document.getElementById('sleep-veil').classList.toggle('hidden-veil', !veilActive);
+        document.getElementById('sleep-veil-badge').innerHTML = `<span>🌙</span><span>Sleeping until ~${formatHourLabel(state.shiftConfig.dayBoundaryHour)}</span>`;
+      }
+      function renderCoinUI() {
+        document.getElementById('coin-balance-label').textContent = eco.coins;
+        document.getElementById('shop-coin-balance').textContent = `${eco.coins} coins`;
+        document.getElementById('shop-last-tx').textContent = eco.lastCoinTx ? `${eco.lastCoinTx.type === 'spend' ? '−' : '+'}${eco.lastCoinTx.amount} • ${eco.lastCoinTx.label}` : 'No recent transaction';
+        document.getElementById('coin-undo-btn').disabled = !eco.lastCoinTx;
+        document.getElementById('menu-cookie-count').textContent = eco.treats.catnip_cookie || 0;
+        document.getElementById('menu-berry-count').textContent = eco.treats.moon_berry || 0;
+      }
+      function renderWeatherLayer() {
+        const layer = document.getElementById('weather-layer'); layer.innerHTML = '';
+        const paused = state.canvasPaused || isSleepVeilActive();
+        layer.classList.toggle('paused', paused);
+        document.getElementById('canvas-status-dot').className = paused ? 'w-1.5 h-1.5 rounded-full bg-sd-muted/40' : 'w-1.5 h-1.5 rounded-full bg-sd-accent';
+        const meta = WEATHER_OPTIONS.find(w => w.id === state.weatherState) || WEATHER_OPTIONS[0];
+        const frag = document.createDocumentFragment();
+        if (meta.canvas === 'clear') { for (let i = 0; i < 34; i++) { const s = document.createElement('div'); s.className = 'star'; const sz = 1.5 + Math.random() * 2.5; s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${3+Math.random()*4}s;--delay:${Math.random()*3}s`; frag.appendChild(s); } }
+        else if (meta.canvas === 'rain') { for (let i = 0; i < 22; i++) { const r = document.createElement('div'); r.className = 'raindrop'; r.style.cssText = `left:${Math.random()*115}%;--dur:${1.4+Math.random()*1.4}s;--delay:${Math.random()*2.5}s`; frag.appendChild(r); } }
+        else if (meta.canvas === 'overcast') { for (let i = 0; i < 5; i++) { const c = document.createElement('div'); c.className = 'cloud'; const w = 180 + Math.random() * 140; c.style.cssText = `width:${w}px;height:${w*0.5}px;top:${8+i*16}%;--dur:${28+Math.random()*18}s;--delay:${-Math.random()*25}s`; frag.appendChild(c); } }
+        else if (meta.canvas === 'freezing') { for (let i = 0; i < 26; i++) { const f = document.createElement('div'); f.className = 'frost'; const sz = 2.5 + Math.random() * 4; f.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;--dur:${6+Math.random()*6}s;--delay:${Math.random()*6}s`; frag.appendChild(f); } }
+        layer.appendChild(frag);
+        const grid = document.getElementById('weather-grid'); grid.innerHTML = '';
+        WEATHER_OPTIONS.forEach(w => {
+          const active = state.weatherState === w.id;
+          const btn = document.createElement('button'); btn.type = 'button';
+          btn.className = `shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-medium flex items-center gap-1 border transition active:scale-95 ${active ? 'bg-sd-accentDeep/35 border-sd-accent/40 text-sd-accent' : 'bg-sd-bg/70 border-white/5 text-sd-muted'}`;
+          btn.innerHTML = `<span>${w.emoji}</span><span>${w.label}</span>`;
+          btn.addEventListener('click', () => { state.weatherState = w.id; if (w.id === 'freezing') state.companionId = 'snowman'; saveState(); renderWeatherLayer(); renderHydration(); renderCompanions(); renderBookshelf(); if (fieldOpen) renderFieldAtmosphere(); });
+          grid.appendChild(btn);
+        });
+        document.getElementById('temp-note-input').value = state.tempNote || '';
+      }
+      function renderMoods() {
+        const grid = document.getElementById('mood-grid'); grid.innerHTML = '';
+        MOOD_OPTIONS.forEach(m => {
+          const selected = state.moods.includes(m.id);
+          const btn = document.createElement('button'); btn.type = 'button';
+          btn.className = `min-w-0 w-full px-3 py-2.5 rounded-2xl text-xs font-medium border transition active:scale-95 flex items-center justify-center gap-1.5 text-center leading-tight break-words ${selected ? 'bg-sd-accentDeep/35 border-sd-accent/45 text-sd-text shadow-inner' : 'bg-sd-bg/70 border-white/5 text-sd-muted hover:text-sd-text'}`;
+          btn.innerHTML = `<span class="shrink-0">${m.emoji}</span><span class="min-w-0 break-words">${m.label}</span>`;
+          btn.addEventListener('click', () => { state.moods = selected ? state.moods.filter(x => x !== m.id) : [...state.moods, m.id]; saveState(); earnCoins(3, 'Mood check-in', 'mood'); renderMoods(); renderCompanions(); });
+          grid.appendChild(btn);
+        });
+      }
+      function renderEnergyAndWins() {
+        document.getElementById('spoons-count-label').textContent = `${state.spoons} / 5`;
+        const row = document.getElementById('spoons-selector'); row.innerHTML = '';
+        for (let level = 1; level <= 5; level++) {
+          const active = level <= state.spoons;
+          const btn = document.createElement('button'); btn.type = 'button';
+          btn.className = `min-w-0 py-2 px-1 rounded-2xl border transition active:scale-95 flex flex-col items-center justify-center gap-0.5 ${active ? 'bg-sd-accentDeep/30 border-sd-accent/45 text-sd-amber shadow-sm' : 'bg-sd-bg/70 border-white/5 text-sd-muted/45'}`;
+          btn.innerHTML = `<span class="${level >= 4 ? 'text-[10px]' : 'text-xs'} leading-tight tracking-tighter break-all text-center">${'🥄'.repeat(level)}</span><span class="text-[10px] font-medium text-sd-text/80">${level}</span>`;
+          btn.addEventListener('click', () => { state.spoons = level; saveState(); renderEnergyAndWins(); renderCompanions(); });
+          row.appendChild(btn);
+        }
+        const winsWrap = document.getElementById('little-wins-list'); winsWrap.innerHTML = '';
+        state.littleWins.forEach(w => {
+          const btn = document.createElement('button'); btn.type = 'button';
+          btn.className = `w-full px-3 py-2 rounded-2xl border text-left text-xs transition active:scale-[0.99] flex items-center gap-2.5 ${w.done ? 'bg-sd-sage/15 border-sd-sage/35 text-sd-sage' : 'bg-sd-bg/65 border-white/5 text-sd-text/90'}`;
+          btn.innerHTML = `<span class="text-sm">${w.done ? '✓' : '○'}</span><span class="min-w-0 break-words">${w.text}</span>`;
+          btn.addEventListener('click', () => { w.done = !w.done; saveState(); if (w.done) earnCoins(5, 'Little Win', 'wins'); renderEnergyAndWins(); });
+          winsWrap.appendChild(btn);
+        });
+      }
+      function renderHydration(rippledIndex = -1) {
+        const card = document.getElementById('hydration-card'), hint = document.getElementById('hydration-hint');
+        card.classList.remove('hydration-frost', 'hydration-warm');
+        if (state.weatherState === 'freezing') { card.classList.add('hydration-frost'); hint.textContent = 'Frosted rims • freezing air'; }
+        else if (state.weatherState === 'clear' || state.weatherState === 'warm') { card.classList.add('hydration-warm'); hint.textContent = 'Light condensation bubbles'; }
+        else hint.textContent = 'Tap a glass to log water (+1 🪙 each)';
+        document.getElementById('water-count-label').textContent = `${state.waterCount} / 8`;
+        const row = document.getElementById('water-glass-row'); row.innerHTML = '';
+        for (let i = 0; i < 8; i++) {
+          const filled = i < state.waterCount, btn = document.createElement('button');
+          btn.type = 'button'; btn.className = `water-glass${filled ? ' filled' : ''}`;
+          const fill = document.createElement('div'); fill.className = 'water-fill'; btn.appendChild(fill);
+          if (filled) for (let b = 0; b < 2; b++) { const bub = document.createElement('span'); bub.className = 'water-bubble'; bub.style.left = `${28 + b * 40}%`; bub.style.setProperty('--bdur', `${2.4 + b * 0.9}s`); bub.style.setProperty('--bdelay', `${(i * 0.25 + b * 0.7).toFixed(2)}s`); btn.appendChild(bub); }
+          if (i === rippledIndex) { const rip = document.createElement('span'); rip.className = 'water-ripple'; btn.appendChild(rip); }
+          btn.addEventListener('click', () => {
+            const next = (i + 1 === state.waterCount) ? i : i + 1, increased = next > state.waterCount;
+            state.waterCount = next; saveState();
+            if (increased) earnCoins(1, 'Hydration sip', 'water');
+            renderHydration(increased ? i : -1);
+          });
+          row.appendChild(btn);
+        }
+      }
+      function spawnParticle(emoji) { const el = document.createElement('span'); el.className = 'pop-particle'; el.textContent = emoji; document.getElementById('particle-anchor').appendChild(el); setTimeout(() => el.remove(), 900); }
+      function triggerBounce() { const el = document.getElementById('active-companion-emoji'); el.classList.remove('bounce-tap'); void el.offsetWidth; el.classList.add('bounce-tap'); }
+      function renderCompanions() {
+        const lowStim = isLowStimState(), active = COMPANIONS.find(c => c.id === state.companionId) || COMPANIONS[0], dock = document.getElementById('companion-dock');
+        dock.innerHTML = '';
+        COMPANIONS.forEach(c => {
+          const sel = c.id === active.id, btn = document.createElement('button');
+          btn.type = 'button'; btn.className = `flex-1 py-2 rounded-2xl text-lg border transition active:scale-95 relative ${sel ? 'bg-sd-accentDeep/30 border-sd-accent/45 shadow-md' : 'bg-sd-bg/65 border-white/5 opacity-75'}`;
+          btn.innerHTML = `<span>${c.emoji}</span>${!c.unlocked ? '<span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-sd-amber/80"></span>' : ''}`;
+          btn.addEventListener('click', () => { state.companionId = c.id; saveState(); renderCompanions(); triggerBounce(); if (fieldOpen) renderFieldAtmosphere(); });
+          dock.appendChild(btn);
+        });
+        const xp = state.companionXp[active.id] || 0, lv = getPetLevel(xp), pct = xp % 100;
+        document.getElementById('active-companion-emoji').textContent = active.emoji;
+        document.getElementById('active-companion-name').textContent = active.name;
+        const pill = document.getElementById('companion-unlock-pill');
+        pill.textContent = active.unlocked ? 'Unlocked' : 'Visiting';
+        pill.className = active.unlocked ? 'text-[10px] px-2 py-0.5 rounded-full bg-sd-sage/15 text-sd-sage border border-sd-sage/30 shrink-0' : 'text-[10px] px-2 py-0.5 rounded-full bg-sd-amber/15 text-sd-amber border border-sd-amber/30 shrink-0';
+        document.getElementById('friendship-label').textContent = active.unlocked ? `Lv. ${lv} • ${pct}/100 XP` : 'Friendship starts when unlocked';
+        document.getElementById('friendship-bar').style.width = active.unlocked ? `${pct}%` : '0%';
+        document.getElementById('craving-chip').textContent = `Craving: ${getDailyCraving(active.id)}`;
+        document.getElementById('companion-caption').textContent = lowStim ? `${active.name} is resting quietly with you.` : active.caption;
+        const stage = document.getElementById('companion-stage'), badge = document.getElementById('companion-state-badge'), restDock = document.getElementById('resting-dock');
+        if (lowStim) { stage.classList.add('companion-resting'); document.getElementById('active-companion-emoji').classList.remove('companion-active'); badge.textContent = 'Resting'; restDock.classList.remove('hidden'); document.getElementById('resting-dock-emoji').textContent = active.emoji; }
+        else { stage.classList.remove('companion-resting'); document.getElementById('active-companion-emoji').classList.add('companion-active'); badge.textContent = 'Cozy'; restDock.classList.add('hidden'); }
+        const toysRow = document.getElementById('active-toys-row'); toysRow.innerHTML = '';
+        if (!eco.activeToys.length) toysRow.innerHTML = '<span class="text-[10px] text-sd-muted/70">None placed yet</span>';
+        else eco.activeToys.forEach(tid => {
+          const toy = TOY_CATALOG.find(t => t.id === tid); if (!toy) return;
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'w-9 h-9 rounded-xl bg-sd-bg border border-white/10 text-base flex items-center justify-center active:scale-90 transition';
+          btn.textContent = toy.emoji;
+          btn.addEventListener('click', () => {
+            btn.classList.remove('toy-playing'); void btn.offsetWidth; btn.classList.add('toy-playing');
+            if (toy.species.includes(active.id)) { triggerBounce(); spawnParticle('✨'); if (active.unlocked) { addCompanionXp(active.id, 3); renderCompanions(); showToast(`${active.name} played with ${toy.name}! +3 XP`); } else showToast(`${active.name} loves ${toy.name}!`); }
+            else showToast(`${active.name} sniffed ${toy.name}.`);
+          });
+          toysRow.appendChild(btn);
+        });
+      }
+      function renderBookshelf() {
+        document.getElementById('chapters-today-label').textContent = `${state.chaptersLoggedToday} chapter${state.chaptersLoggedToday === 1 ? '' : 's'} logged today`;
+        document.getElementById('rain-owl-visitor').classList.toggle('hidden', !(state.weatherState === 'rain' && state.chaptersLoggedToday > 0));
+        document.querySelectorAll('.shelf-filter-btn').forEach(btn => {
+          btn.className = btn.dataset.filter === state.shelfFilter ? 'shelf-filter-btn flex-1 py-1.5 px-2 rounded-xl text-[11px] font-medium transition bg-sd-accentDeep/35 text-sd-accent border border-sd-accent/25' : 'shelf-filter-btn flex-1 py-1.5 px-2 rounded-xl text-[11px] font-medium transition text-sd-muted';
+        });
+        const list = state.books.filter(b => state.shelfFilter === 'all' ? true : b.status === state.shelfFilter), shelf = document.getElementById('bookshelf-scroll');
+        shelf.innerHTML = '';
+        if (!list.length) { shelf.innerHTML = '<div class="w-full text-center text-xs text-sd-muted py-12">No books on this shelf yet.</div>'; return; }
+        list.forEach(book => {
+          const pct = book.totalChapters > 0 ? Math.round((book.currentChapter / book.totalChapters) * 100) : 0, btn = document.createElement('button');
+          btn.type = 'button'; btn.className = `shrink-0 w-12 rounded-t-lg rounded-b-sm border border-white/15 flex flex-col items-center justify-between py-2.5 px-1 transition hover:-translate-y-1 active:scale-95 ${book.currentChapter > 0 ? 'spine-glow' : ''}`;
+          btn.style.cssText = `height:${136 + (book.title.length % 4) * 10}px;background:linear-gradient(135deg,${book.color},#16171C)`;
+          btn.innerHTML = `<span class="w-6 h-0.5 rounded-full bg-sd-amber/50"></span><span class="text-[10px] font-serif text-sd-text/95 leading-none truncate max-w-[96px]" style="writing-mode:vertical-rl;transform:rotate(180deg);">${book.title}</span><span class="text-[9px] text-sd-muted">${pct}%</span>`;
+          btn.addEventListener('click', () => openBookSheet(book.id));
+          shelf.appendChild(btn);
+        });
+      }
+      function openBookSheet(id) { state.activeBookId = id; document.getElementById('remove-book-confirm-wrap').classList.add('hidden'); document.getElementById('remove-book-step1-btn').classList.remove('hidden'); renderBookSheet(); setSheet('book-sheet-backdrop', 'book-sheet-panel', true); }
+      function closeBookSheet() { setSheet('book-sheet-backdrop', 'book-sheet-panel', false); }
+      function renderBookSheet() {
+        const book = state.books.find(b => b.id === state.activeBookId); if (!book) return;
+        document.getElementById('sheet-book-title').textContent = book.title; document.getElementById('sheet-book-author').textContent = book.author;
+        const pct = book.totalChapters > 0 ? Math.min(100, Math.round((book.currentChapter / book.totalChapters) * 100)) : 0;
+        document.getElementById('sheet-progress-text').textContent = `${book.currentChapter} / ${book.totalChapters} chapters`;
+        document.getElementById('sheet-progress-bar').style.width = `${pct}%`;
+        document.getElementById('toggle-status-btn').textContent = book.status === 'finished' ? 'Move to Reading' : 'Mark Finished';
+        document.getElementById('sheet-stamp-count').textContent = `${book.stamps.length} stamps`;
+        const grid = document.getElementById('stamp-grid'); grid.innerHTML = '';
+        if (!book.stamps.length) grid.innerHTML = '<div class="col-span-3 text-center text-[11px] text-sd-muted/70 py-3">No date stamps yet.</div>';
+        else book.stamps.slice(-9).forEach((s, idx, arr) => { const d = document.createElement('div'); d.className = `stamp-badge rounded-lg px-2 py-1.5 text-center text-[10px] font-medium${lastStampedBookId === book.id && idx === arr.length - 1 ? ' ink-stamp-anim' : ''}`; d.textContent = s.slice(5); grid.appendChild(d); });
+        document.getElementById('night-notes-list').innerHTML = (book.nightNotes || []).slice(-3).reverse().map(n => `<div class="text-[11px] px-3 py-1.5 rounded-xl bg-sd-bg/60 border border-white/5 text-sd-text/85"><span class="text-sd-muted mr-1.5">${n.date.slice(5)}</span>${n.text}</div>`).join('');
+      }
+      function renderPhotoAndNotes() {
+        const hasPhoto = Boolean(state.dailyPhoto);
+        document.getElementById('photo-preview-wrap').classList.toggle('hidden', !hasPhoto);
+        if (hasPhoto) document.getElementById('daily-photo-img').src = state.dailyPhoto;
+        document.getElementById('brain-dump-input').value = state.brainDump || '';
+        const pLayer = document.getElementById('photo-stickers-layer'), nLayer = document.getElementById('notes-stickers-layer');
+        pLayer.innerHTML = ''; nLayer.innerHTML = '';
+        eco.stickers.forEach(st => { const el = document.createElement('span'); el.textContent = st.emoji; el.className = 'absolute text-lg opacity-85 drop-shadow'; el.style.left = `${st.xPct}%`; el.style.top = `${st.yPct}%`; (st.target === 'notes' ? nLayer : pLayer).appendChild(el); });
+      }
+      function renderShop() {
+        renderCoinUI();
+        const treatsEl = document.getElementById('shop-treats-list'); treatsEl.innerHTML = '';
+        TREAT_CATALOG.forEach(t => {
+          const row = document.createElement('div'); row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-sd-bg/75 border border-white/5';
+          row.innerHTML = `<div class="flex items-center gap-2.5 min-w-0"><span class="text-2xl">${t.emoji}</span><div class="min-w-0"><p class="text-xs font-medium text-sd-text">${t.name} <span class="text-[10px] text-sd-accent ml-1">x${eco.treats[t.id] || 0}</span></p><p class="text-[10px] text-sd-muted truncate">${t.desc}</p></div></div><button type="button" class="shrink-0 px-3 py-1.5 rounded-xl bg-sd-elevated border border-sd-amber/30 text-[11px] font-medium text-sd-amber active:scale-95 transition">${t.cost} 🪙</button>`;
+          row.querySelector('button').addEventListener('click', () => { if (!spendCoins(t.cost, `Bought ${t.name}`)) return; eco.treats[t.id] = (eco.treats[t.id] || 0) + 1; saveEconomy(); renderShop(); showToast(`Added ${t.name} to pouch!`); });
+          treatsEl.appendChild(row);
+        });
+        const toysEl = document.getElementById('shop-toys-list'); toysEl.innerHTML = '';
+        TOY_CATALOG.forEach(toy => {
+          const owned = eco.ownedToys.includes(toy.id), row = document.createElement('div'); row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-sd-bg/75 border border-white/5';
+          row.innerHTML = `<div class="flex items-center gap-2.5 min-w-0"><span class="text-2xl">${toy.emoji}</span><div class="min-w-0"><p class="text-xs font-medium text-sd-text">${toy.name}</p><p class="text-[10px] text-sd-muted">${toy.label} • Persistent toy</p></div></div><button type="button" ${owned ? 'disabled' : ''} class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-medium border active:scale-95 transition ${owned ? 'bg-sd-sage/15 border-sd-sage/30 text-sd-sage' : 'bg-sd-elevated border-sd-amber/30 text-sd-amber'}">${owned ? 'Owned' : `${toy.cost} 🪙`}</button>`;
+          if (!owned) row.querySelector('button').addEventListener('click', () => { if (!spendCoins(toy.cost, `Bought ${toy.name}`)) return; eco.ownedToys.push(toy.id); if (eco.activeToys.length < 3) eco.activeToys.push(toy.id); saveEconomy(); renderShop(); renderCompanions(); showToast(`Unlocked ${toy.name}!`); });
+          toysEl.appendChild(row);
+        });
+      }
+      function renderToyBox() {
+        const list = document.getElementById('toybox-list'); list.innerHTML = '';
+        eco.ownedToys.forEach(tid => {
+          const toy = TOY_CATALOG.find(t => t.id === tid); if (!toy) return;
+          const active = eco.activeToys.includes(tid), row = document.createElement('div'); row.className = 'flex items-center justify-between p-2.5 rounded-2xl bg-sd-bg/75 border border-white/5';
+          row.innerHTML = `<div class="flex items-center gap-2.5"><span class="text-2xl">${toy.emoji}</span><div><p class="text-xs font-medium text-sd-text">${toy.name}</p><p class="text-[10px] text-sd-muted">${toy.label}</p></div></div><button type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-medium border active:scale-95 transition ${active ? 'bg-sd-accentDeep/35 border-sd-accent/45 text-sd-accent' : 'bg-sd-card border-white/10 text-sd-muted'}">${active ? 'Active' : 'Place'}</button>`;
+          row.querySelector('button').addEventListener('click', () => { const idx = eco.activeToys.indexOf(tid); if (idx >= 0) eco.activeToys.splice(idx, 1); else if (eco.activeToys.length < 3) eco.activeToys.push(tid); else { eco.activeToys.shift(); eco.activeToys.push(tid); } saveEconomy(); renderToyBox(); renderCompanions(); });
+          list.appendChild(row);
+        });
+      }
+      function renderMemories() {
+        const comp = COMPANIONS.find(c => c.id === state.companionId) || COMPANIONS[0], lv = getPetLevel(state.companionXp[comp.id] || 0);
+        document.getElementById('memories-subtitle').textContent = `${comp.emoji} ${comp.name} • Lv. ${lv} milestones`;
+        const wrap = document.getElementById('memories-list'); wrap.innerHTML = '';
+        [3, 5, 7].forEach(ms => {
+          const unlocked = comp.unlocked && lv >= ms, saved = (eco.memories[comp.id] || []).find(m => m.milestone === ms);
+          const card = document.createElement('div'); card.className = `p-3 rounded-2xl border ${unlocked ? 'bg-sd-bg/85 border-sd-accent/25' : 'bg-sd-bg/40 border-white/5 opacity-60'}`;
+          card.innerHTML = `<div class="flex items-center justify-between mb-1"><span class="text-xs font-medium text-sd-accent">Milestone Lv. ${ms}</span><span class="text-[10px] text-sd-muted">${unlocked ? 'Unlocked' : 'Keep spending time'}</span></div><p class="text-[11px] text-sd-text/90">${saved ? saved.note : (unlocked ? 'Milestone reached!' : 'Locked until Lv. ' + ms)}</p>`;
+          wrap.appendChild(card);
+        });
+      }
+      function renderScheduleEditor() {
+        const wrap = document.getElementById('schedule-editor-list'); wrap.innerHTML = '';
+        DAY_NAMES.forEach((label, idx) => {
+          const entry = state.shiftConfig.schedule[idx] || { enabled: false, start: '23:59', end: '06:00' };
+          const row = document.createElement('div'); row.className = `flex items-center gap-2 p-2 rounded-2xl border ${entry.enabled ? 'bg-sd-bg/85 border-sd-accent/20' : 'bg-sd-bg/40 border-white/5 opacity-70'}`;
+          const toggleBtn = document.createElement('button'); toggleBtn.type = 'button'; toggleBtn.className = `w-12 shrink-0 py-1.5 rounded-xl text-[11px] font-medium border ${entry.enabled ? 'bg-sd-accentDeep/40 border-sd-accent/45 text-sd-accent' : 'bg-sd-card border-white/10 text-sd-muted'}`;
+          toggleBtn.textContent = label; toggleBtn.addEventListener('click', () => { state.shiftConfig.schedule[idx].enabled = !entry.enabled; renderScheduleEditor(); });
+          const right = document.createElement('div'); right.className = 'flex-1 flex items-center justify-end gap-1';
+          if (entry.enabled) {
+            const s = document.createElement('input'); s.type = 'time'; s.value = entry.start; s.className = 'w-[90px] px-2 py-1 rounded-xl bg-sd-card border border-white/10 text-[11px] text-sd-text'; s.addEventListener('change', e => (state.shiftConfig.schedule[idx].start = e.target.value || '23:59'));
+            const eIn = document.createElement('input'); eIn.type = 'time'; eIn.value = entry.end; eIn.className = 'w-[90px] px-2 py-1 rounded-xl bg-sd-card border border-white/10 text-[11px] text-sd-text'; eIn.addEventListener('change', e => (state.shiftConfig.schedule[idx].end = e.target.value || '06:00'));
+            right.append(s, Object.assign(document.createElement('span'), { className: 'text-[10px] text-sd-muted', textContent: '–' }), eIn);
+          } else right.innerHTML = '<span class="text-[11px] text-sd-muted pr-2">Off</span>';
+          row.append(toggleBtn, right); wrap.appendChild(row);
+        });
+      }
+      function renderSettingsModeUI() {
+        const isDay = state.scheduleMode === 'day';
+        document.getElementById('mode-day-btn').className = isDay ? 'py-2.5 px-2 rounded-xl text-[11px] font-medium bg-sd-accentDeep/40 border border-sd-accent/45 text-sd-accent text-center' : 'py-2.5 px-2 rounded-xl text-[11px] font-medium text-sd-muted border border-transparent text-center';
+        document.getElementById('mode-night-btn').className = !isDay ? 'py-2.5 px-2 rounded-xl text-[11px] font-medium bg-sd-accentDeep/40 border border-sd-accent/45 text-sd-accent text-center' : 'py-2.5 px-2 rounded-xl text-[11px] font-medium text-sd-muted border border-transparent text-center';
+        document.getElementById('nightshift-controls').classList.toggle('hidden', isDay);
+        document.getElementById('daymode-note').classList.toggle('hidden', !isDay);
+        document.getElementById('toggle-offday-override-btn').className = state.offDayOverride ? 'py-2.5 px-3 rounded-2xl text-[11px] font-medium border bg-sd-accentDeep/35 border-sd-accent/45 text-sd-accent' : 'py-2.5 px-3 rounded-2xl text-[11px] font-medium border bg-sd-bg border-white/10 text-sd-muted';
+      }
+      function setSheet(backdropId, panelId, open) {
+        document.getElementById(backdropId).classList.toggle('opacity-0', !open);
+        document.getElementById(backdropId).classList.toggle('pointer-events-none', !open);
+        document.getElementById(panelId).classList.toggle('translate-y-full', !open);
+      }
+      function renderAll() {
+        renderHeaderAndMode(); renderCoinUI(); renderWeatherLayer(); renderMoods();
+        renderEnergyAndWins(); renderHydration(); renderCompanions(); renderBookshelf(); renderPhotoAndNotes(); renderVentCount();
+        if (fieldOpen) renderFieldAtmosphere();
+      }
+
+      document.getElementById('temp-note-input').addEventListener('input', e => { state.tempNote = e.target.value; saveState(); });
+      document.getElementById('toggle-canvas-btn').addEventListener('click', () => { state.canvasPaused = !state.canvasPaused; saveState(); renderWeatherLayer(); if (fieldOpen) renderFieldAtmosphere(); });
+      document.getElementById('shift-phase-badge').addEventListener('click', () => { if (state.scheduleMode === 'day') return; state.offDayOverride = !state.offDayOverride; saveState(); renderHeaderAndMode(); });
+      document.getElementById('dismiss-sleep-veil-btn').addEventListener('click', () => { state.manualSleepVeil = false; state.sleepVeilDismissedKey = getDayKey(); saveState(); renderAll(); });
+      document.getElementById('active-companion-btn').addEventListener('click', e => { e.stopPropagation(); triggerBounce(); const m = document.getElementById('treat-menu'); m.classList.toggle('hidden'); clearTimeout(treatMenuTimer); if (!m.classList.contains('hidden')) treatMenuTimer = setTimeout(() => m.classList.add('hidden'), 4500); });
+      document.addEventListener('click', () => document.getElementById('treat-menu').classList.add('hidden'));
+      document.querySelectorAll('.treat-action').forEach(btn => btn.addEventListener('click', e => {
+        e.stopPropagation(); const action = btn.dataset.action, comp = COMPANIONS.find(c => c.id === state.companionId) || COMPANIONS[0];
+        if (action === 'pet') { spawnParticle('💜'); if (comp.unlocked) { addCompanionXp(comp.id, 4); showToast(`${comp.name} loved that! +4 XP`); } else showToast(`${comp.name} smiled!`); }
+        else { const c = eco.treats[action] || 0; if (c <= 0) showToast('Out of that treat — visit the Shop!'); else { eco.treats[action] -= 1; saveEconomy(); renderCoinUI(); spawnParticle('✨'); const xp = action === 'moon_berry' ? 15 : 12; if (comp.unlocked) { addCompanionXp(comp.id, xp); showToast(`${comp.name} munched it! +${xp} XP`); } else showToast(`Visiting ${comp.name} munched it!`); } }
+        renderCompanions(); document.getElementById('treat-menu').classList.add('hidden');
+      }));
+
+      // Open Field Room controls
+      document.getElementById('enter-field-btn').addEventListener('click', openFieldRoom);
+      document.getElementById('exit-field-btn').addEventListener('click', closeFieldRoom);
+      document.getElementById('field-balloon-btn').addEventListener('click', () => releaseVentInField('balloon'));
+      document.getElementById('field-pop-btn').addEventListener('click', () => releaseVentInField('pop'));
+      document.getElementById('field-rain-btn').addEventListener('click', () => releaseVentInField('rain'));
+
+      document.getElementById('open-shop-btn').addEventListener('click', () => { renderShop(); setSheet('shop-backdrop', 'shop-panel', true); });
+      document.getElementById('close-shop-btn').addEventListener('click', () => setSheet('shop-backdrop', 'shop-panel', false));
+      document.getElementById('coin-undo-btn').addEventListener('click', undoLastCoinTx);
+      document.getElementById('open-toybox-btn').addEventListener('click', () => { renderToyBox(); setSheet('toybox-backdrop', 'toybox-panel', true); });
+      document.getElementById('close-toybox-btn').addEventListener('click', () => setSheet('toybox-backdrop', 'toybox-panel', false));
+      document.getElementById('open-memories-btn').addEventListener('click', () => { renderMemories(); setSheet('memories-backdrop', 'memories-panel', true); });
+      document.getElementById('close-memories-btn').addEventListener('click', () => setSheet('memories-backdrop', 'memories-panel', false));
+
+      document.querySelectorAll('.shelf-filter-btn').forEach(btn => btn.addEventListener('click', () => { state.shelfFilter = btn.dataset.filter; saveState(); renderBookshelf(); }));
+      document.getElementById('close-sheet-btn').addEventListener('click', closeBookSheet);
+      document.getElementById('log-chapter-btn').addEventListener('click', () => {
+        const book = state.books.find(b => b.id === state.activeBookId); if (!book) return;
+        const dk = getDayKey(); if (book.currentChapter < book.totalChapters) book.currentChapter += 1; if (book.currentChapter >= book.totalChapters) book.status = 'finished';
+        book.stamps.push(dk); lastStampedBookId = book.id;
+        const note = document.getElementById('night-note-input').value.trim();
+        if (note) { book.nightNotes = book.nightNotes || []; book.nightNotes.push({ date: dk, text: note }); document.getElementById('night-note-input').value = ''; }
+        state.chaptersLoggedToday += 1; saveState(); earnCoins(5, 'Reading chapter', 'chapter'); renderBookSheet(); renderBookshelf();
+      });
+      document.getElementById('toggle-status-btn').addEventListener('click', () => { const b = state.books.find(x => x.id === state.activeBookId); if (!b) return; b.status = b.status === 'finished' ? 'reading' : 'finished'; saveState(); renderBookSheet(); renderBookshelf(); });
+      document.getElementById('remove-book-step1-btn').addEventListener('click', () => { document.getElementById('remove-book-step1-btn').classList.add('hidden'); document.getElementById('remove-book-confirm-wrap').classList.remove('hidden'); });
+      document.getElementById('remove-book-keep-btn').addEventListener('click', () => { document.getElementById('remove-book-confirm-wrap').classList.add('hidden'); document.getElementById('remove-book-step1-btn').classList.remove('hidden'); });
+      document.getElementById('remove-book-yes-btn').addEventListener('click', () => { state.books = state.books.filter(x => x.id !== state.activeBookId); state.activeBookId = null; saveState(); closeBookSheet(); renderBookshelf(); showToast('Book removed.'); });
+      document.getElementById('open-add-book-btn').addEventListener('click', () => setSheet('add-book-backdrop', 'add-book-panel', true));
+      document.getElementById('close-add-book-btn').addEventListener('click', () => setSheet('add-book-backdrop', 'add-book-panel', false));
+      document.getElementById('add-book-form').addEventListener('submit', e => {
+        e.preventDefault();
+        state.books.unshift({ id: `book-${Date.now()}`, title: document.getElementById('new-book-title').value.trim(), author: document.getElementById('new-book-author').value.trim(), currentChapter: 0, totalChapters: Math.max(1, parseInt(document.getElementById('new-book-chapters').value, 10) || 10), status: 'reading', color: document.getElementById('new-book-color').value, stamps: [], nightNotes: [] });
+        state.shelfFilter = 'reading'; e.target.reset(); saveState(); renderBookshelf(); setSheet('add-book-backdrop', 'add-book-panel', false);
+      });
+
+      document.getElementById('photo-upload-input').addEventListener('change', e => {
+        const file = e.target.files?.[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = async () => {
+            const max = 900, scale = Math.min(1, max / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width * scale; canvas.height = img.height * scale;
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            const fallbackDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            canvas.toBlob(async blob => {
+              if (blob && CLOUD_CONFIG.GOOGLE_CLIENT_ID.includes('.apps.googleusercontent.com')) {
+                try {
+                  showToast('Uploading to Google Drive…');
+                  state.dailyPhoto = await uploadPhotoToDrive(blob);
+                  saveState(); renderPhotoAndNotes(); showToast('Saved to Google Drive!');
+                  return;
+                } catch { /* fall through to local */ }
+              }
+              state.dailyPhoto = fallbackDataUrl;
+              saveState(); renderPhotoAndNotes();
+            }, 'image/jpeg', 0.78);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById('photo-url-input').addEventListener('change', e => { state.dailyPhoto = e.target.value.trim(); saveState(); renderPhotoAndNotes(); });
+      document.getElementById('remove-photo-btn').addEventListener('click', () => { state.dailyPhoto = ''; saveState(); renderPhotoAndNotes(); });
+      document.getElementById('brain-dump-input').addEventListener('input', e => { state.brainDump = e.target.value; saveState(); });
+      document.getElementById('toggle-sticker-bar-btn').addEventListener('click', () => document.getElementById('sticker-bar').classList.toggle('hidden'));
+      document.querySelectorAll('.sticker-pick').forEach(btn => btn.addEventListener('click', () => { eco.stickers.push({ id: `st-${Date.now()}`, emoji: btn.dataset.sticker, xPct: 8 + Math.round(Math.random() * 76), yPct: 10 + Math.round(Math.random() * 62), target: state.dailyPhoto ? 'photo' : 'notes', shiftDayKey: getDayKey() }); saveEconomy(); renderPhotoAndNotes(); }));
+      document.getElementById('clear-stickers-btn').addEventListener('click', () => { eco.stickers = []; saveEconomy(); renderPhotoAndNotes(); });
+
+      document.getElementById('open-settings-btn').addEventListener('click', () => { document.getElementById('sleep-start-input').value = state.shiftConfig.sleepStartHour; document.getElementById('day-boundary-input').value = state.shiftConfig.dayBoundaryHour; renderScheduleEditor(); renderSettingsModeUI(); refreshCloudUserLabel(); setSheet('settings-backdrop', 'settings-panel', true); });
+      document.getElementById('close-settings-btn').addEventListener('click', () => setSheet('settings-backdrop', 'settings-panel', false));
+      document.getElementById('mode-day-btn').addEventListener('click', () => { state.scheduleMode = 'day'; state.manualSleepVeil = false; renderSettingsModeUI(); });
+      document.getElementById('mode-night-btn').addEventListener('click', () => { state.scheduleMode = 'nightshift'; renderSettingsModeUI(); });
+      document.getElementById('toggle-offday-override-btn').addEventListener('click', () => { state.offDayOverride = !state.offDayOverride; saveState(); renderSettingsModeUI(); renderHeaderAndMode(); });
+      document.getElementById('toggle-sleep-veil-btn').addEventListener('click', () => { state.manualSleepVeil = !state.manualSleepVeil; saveState(); setSheet('settings-backdrop', 'settings-panel', false); renderAll(); });
+      document.getElementById('reset-schedule-btn').addEventListener('click', () => { state.shiftConfig = { sleepStartHour: 9, dayBoundaryHour: 17, schedule: cloneDefaultSchedule() }; document.getElementById('sleep-start-input').value = 9; document.getElementById('day-boundary-input').value = 17; saveState(); renderScheduleEditor(); showToast('Schedule reset.'); });
+      document.getElementById('settings-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const clamp = (v, fb) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.max(0, Math.min(23, n)) : fb; };
+        state.shiftConfig.sleepStartHour = clamp(document.getElementById('sleep-start-input').value, 9);
+        state.shiftConfig.dayBoundaryHour = clamp(document.getElementById('day-boundary-input').value, 17);
+        saveState(); renderAll(); setSheet('settings-backdrop', 'settings-panel', false); showToast('Settings saved.');
+      });
+
+      document.getElementById('cloud-signin-btn').addEventListener('click', () => signInWithMagicLink(document.getElementById('cloud-email-input').value.trim()));
+      document.getElementById('cloud-sync-now-btn').addEventListener('click', async () => { await pushCloudState(); await pullCloudState(); showToast('Cloud sync checked.'); });
+      document.getElementById('cloud-signout-btn').addEventListener('click', async () => { if (sb) await sb.auth.signOut(); refreshCloudUserLabel(); setSyncStatus('Local'); showToast('Signed out.'); });
+      document.getElementById('drive-connect-btn').addEventListener('click', () => {
+        if (!CLOUD_CONFIG.GOOGLE_CLIENT_ID.includes('.apps.googleusercontent.com')) return showToast('Add your Google OAuth Client ID first.');
+        ensureDriveToken().then(() => { document.getElementById('drive-status-label').textContent = 'Connected • SoftDays Photos'; showToast('Google Drive connected!'); }).catch(() => showToast('Drive sign-in cancelled.'));
+      });
+
+      renderAll();
+      initGoogleDriveAuth();
+      pullCloudState();
+    })();
+  </script>
+</body>
+</html>
